@@ -1,0 +1,2 @@
+$ docker compose logs --no-color --since 2026-12-28T18:03:37Z onos
+[exit 0]

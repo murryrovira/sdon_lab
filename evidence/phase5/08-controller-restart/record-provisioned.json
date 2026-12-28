@@ -5,6 +5,7 @@
   "slot": 2,
   "channel": 2,
   "freq_hz": 191400000000000,
+  "route_variant": "",
   "route": [
     [
       "R1",
@@ -23,8 +24,8 @@
     ]
   ],
   "state": "PROVISIONED",
-  "created_utc": "2026-12-17T00:34:37Z",
-  "updated_utc": "2026-12-17T00:34:37Z",
+  "created_utc": "2026-12-28T18:01:08Z",
+  "updated_utc": "2026-12-28T18:01:08Z",
   "reason": "emulator + ONOS state verified",
   "onos_sync": "OK",
   "verify": {

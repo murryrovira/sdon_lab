@@ -1,0 +1,37 @@
+{
+  "gnpy_worker": {
+    "image_id": "sha256:bcf766a27de16ea27589e87e24564a028ec910724957dcc7d70f7c68e108ca60",
+    "ref": "sdon-lab/gnpy:local",
+    "repo_digests": [
+      "sdon-lab/gnpy@sha256:bcf766a27de16ea27589e87e24564a028ec910724957dcc7d70f7c68e108ca60"
+    ]
+  },
+  "grafana": {
+    "image_id": "sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2",
+    "ref": "grafana/grafana@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2",
+    "repo_digests": [
+      "grafana/grafana@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2"
+    ]
+  },
+  "onos": {
+    "image_id": "sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2",
+    "ref": "onosproject/onos@sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2",
+    "repo_digests": [
+      "onosproject/onos@sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2"
+    ]
+  },
+  "optical_emulator": {
+    "image_id": "sha256:eb5977592e9ba9963a022cc5c038208974b3958d467f7638ce1f5588992ffa7d",
+    "ref": "sdon-lab/optical-emulator:local",
+    "repo_digests": [
+      "sdon-lab/optical-emulator@sha256:eb5977592e9ba9963a022cc5c038208974b3958d467f7638ce1f5588992ffa7d"
+    ]
+  },
+  "prometheus": {
+    "image_id": "sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+    "ref": "prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c",
+    "repo_digests": [
+      "prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c"
+    ]
+  }
+}

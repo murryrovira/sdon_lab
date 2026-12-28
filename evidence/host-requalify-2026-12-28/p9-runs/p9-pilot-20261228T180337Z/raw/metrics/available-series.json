@@ -1,0 +1,9 @@
+{
+  "captured_utc": "2026-12-28T18:04:33Z",
+  "note": "Foundation state: NO scrape targets configured (infra/prometheus/prometheus.yml) \u2014 an empty series list is the truthful state, recorded not faked (\u00a79.4; DATA_DICTIONARY.md \u00a73.9).",
+  "query": "GET /api/v1/label/__name__/values",
+  "result": {
+    "data": [],
+    "status": "success"
+  }
+}

@@ -1,0 +1,75 @@
+=== adapter up ===
+[2026-12-28T17:57:36Z] adapter: healthy after ~10s
+[2026-12-28T17:57:36Z] adapter: up (northbound http://127.0.0.1:8090/api/v1, emulator REST http://127.0.0.1:8080, events /workspaces/sdon_lab/runtime/emulator/events.jsonl)
+up exit=0
+
+=== adapter status ===
+NAMES              STATUS
+sdon-lab-adapter   Up 5 seconds
+[2026-12-28T17:57:36Z] adapter: northbound /api/v1/health -> HTTP 200
+{
+  "paths": 0,
+  "states": [],
+  "onos_reachable": true,
+  "emulator_rest_reachable": true,
+  "fault_mode": "none"
+}
+status exit=0
+
+=== adapter dump (summary) ===
+{
+  "paths": 1,
+  "states": [
+    "PROVISIONED"
+  ],
+  "onos_reachable": true,
+  "emulator_rest_reachable": true
+}
+dump exit=0
+
+=== adapter events 10 ===
+2026-12-28T17:57:32Z - ADAPTER_START INFO topology up; REST http://127.0.0.1:8080; northbound 127.0.0.1:8090
+2026-12-28T17:57:32Z - DEVICE_CONFIGS_PUSHED INFO {"pushed": ["rest:127.0.0.1:9001", "rest:127.0.0.1:9002", "rest:127.0.0.1:9003", "rest:127.0.0.1:9004"], "errors": []}
+2026-12-28T17:57:43Z nb-20261228175743 PATH_ACCEPTED PENDING T-R1->T-R4 slot=1 (191350000000000 Hz)
+2026-12-28T17:57:43Z nb-20261228175743 PATH_PROVISIONING PROVISIONING 
+2026-12-28T17:57:43Z nb-20261228175743 ONOS_SYNC_OK PROVISIONING {"present": ["rest:127.0.0.1:9001", "rest:127.0.0.1:9002", "rest:127.0.0.1:9003", "rest:127.0.0.1:9004"], "missing": []}
+2026-12-28T17:57:43Z nb-20261228175743 PATH_PROVISIONED PROVISIONED emulator + ONOS state verified
+events exit=0
+
+=== adapter cancel nb-20261228175743 ===
+{
+  "correlation_id": "nb-20261228175743",
+  "state": "CANCELLED"
+}
+cancel exit=0
+
+=== status after cancel ===
+NAMES              STATUS
+sdon-lab-adapter   Up 20 seconds
+[2026-12-28T17:57:52Z] adapter: northbound /api/v1/health -> HTTP 200
+{
+  "paths": 1,
+  "states": [
+    "CANCELLED"
+  ],
+  "onos_reachable": true,
+  "emulator_rest_reachable": true,
+  "fault_mode": "none"
+}
+status exit=0
+
+=== cancel + down + leaks ===
+CANCELLED
+[2026-12-28T17:58:48Z] adapter: down complete — no lab bridges/container remain
+down exit=0
+
+=== adapter leaks ===
+
+
+0
+sdon-lab-prometheus-1 Up 3 minutes (healthy)
+sdon-lab-grafana-1 Up 3 minutes (healthy)
+sdon-lab-gnpy-1 Up 3 minutes (healthy)
+sdon-lab-optical-emulator-1 Up 3 minutes (healthy)
+sdon-lab-onos-1 Up 3 minutes (healthy)
+leaks exit=0

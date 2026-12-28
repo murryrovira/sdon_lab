@@ -1,0 +1,15 @@
+$ docker compose logs --no-color --since 2026-12-28T18:03:37Z
+[exit 0]
+grafana-1  | logger=bleve-backend namespace=default group=provisioning.grafana.app resource=repositories reason=getStats t=2026-12-28T18:03:45.085750507Z level=info msg="Building index using memory"
+grafana-1  | logger=resource-search namespace=default group=provisioning.grafana.app resource=repositories t=2026-12-28T18:03:45.086479659Z level=info msg="Listed documents for index" documents=map[provisioning.grafana.app/repositories:0]
+grafana-1  | logger=bleve-backend namespace=default group=provisioning.grafana.app resource=repositories reason=getStats t=2026-12-28T18:03:45.087426234Z level=info msg="Finished building index" elapsed=1.542759ms listRV=1
+grafana-1  | logger=bleve-backend namespace=default group=provisioning.grafana.app resource=repositories reason=getStats t=2026-12-28T18:03:45.087453925Z level=info msg="Storing index in cache" key="{Namespace:default Group:provisioning.grafana.app Resource:repositories}" expiration=2026-12-28T18:13:45.087452192Z
+grafana-1  | logger=bleve-backend namespace=default group=playlist.grafana.app resource=playlists reason=getStats t=2026-12-28T18:03:45.088361732Z level=info msg="Building index using memory"
+grafana-1  | logger=resource-search namespace=default group=playlist.grafana.app resource=playlists t=2026-12-28T18:03:45.088937396Z level=info msg="Listed documents for index" documents=map[playlist.grafana.app/playlists:0]
+grafana-1  | logger=bleve-backend namespace=default group=playlist.grafana.app resource=playlists reason=getStats t=2026-12-28T18:03:45.090204286Z level=info msg="Finished building index" elapsed=1.748615ms listRV=1
+grafana-1  | logger=bleve-backend namespace=default group=playlist.grafana.app resource=playlists reason=getStats t=2026-12-28T18:03:45.090237205Z level=info msg="Storing index in cache" key="{Namespace:default Group:playlist.grafana.app Resource:playlists}" expiration=2026-12-28T18:13:45.090235172Z
+grafana-1  | logger=bleve-backend namespace=default group=folder.grafana.app resource=folders reason=getStats t=2026-12-28T18:03:45.091504245Z level=info msg="Building index using memory"
+grafana-1  | logger=resource-search namespace=default group=folder.grafana.app resource=folders t=2026-12-28T18:03:45.092321818Z level=info msg="Listed documents for index" documents=map[folder.grafana.app/folders:0]
+grafana-1  | logger=bleve-backend namespace=default group=folder.grafana.app resource=folders reason=getStats t=2026-12-28T18:03:45.093660555Z level=info msg="Finished building index" elapsed=1.981741ms listRV=1798480936348003
+grafana-1  | logger=bleve-backend namespace=default group=folder.grafana.app resource=folders reason=getStats t=2026-12-28T18:03:45.093736157Z level=info msg="Storing index in cache" key="{Namespace:default Group:folder.grafana.app Resource:folders}" expiration=2026-12-28T18:13:45.093733473Z
+grafana-1  | logger=infra.usagestats t=2026-12-28T18:03:45.097486372Z level=info msg="Usage stats are ready to report"

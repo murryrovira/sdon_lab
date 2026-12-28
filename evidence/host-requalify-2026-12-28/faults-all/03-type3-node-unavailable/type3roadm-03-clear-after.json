@@ -1,0 +1,210 @@
+{
+  "commands_executed": [
+    "net['R2'].connect(1, 2, channels=[1])  # reinstall R2 cross-connect (mirror auto-installed)",
+    "net['R4'].connect(1, 3, channels=[1])  # reinstall R4 cross-connect (cascade artifact: R4's table was cleared too)",
+    "net['T-R4'].connect(ethPort=1, wdmPort=2, channel=1)  # RE-ASSOCIATE the receiver (cascade artifact: R2 reset also cleared T-R4's rx_to_channel; without this the receiver stays unconfigured -> blocked -> dataplane down)",
+    "net['T-R1'].turn_on()"
+  ],
+  "monitor_reacquired": true,
+  "ping": {
+    "ok": true,
+    "output": "RC=0"
+  },
+  "probe": {
+    "definition": "probe-icmp-echo-v1",
+    "measurements": {
+      "first_loss_mono_ns": 15232607040920,
+      "first_loss_utc": "2026-12-28T18:06:25Z",
+      "interruption_duration_ms": 10525.055,
+      "last_loss_mono_ns": 15242129328552,
+      "last_loss_utc": "2026-12-28T18:06:35Z",
+      "lost_probes": 11,
+      "recovery_mono_ns": 15243132096337,
+      "recovery_utc": "2026-12-28T18:06:36Z",
+      "service_up_at_start": true,
+      "total_probes": 16
+    },
+    "params": {
+      "count": 400,
+      "dst_ip": "10.0.0.4",
+      "interval_s": 0.5,
+      "loss_threshold": 3,
+      "src_host": "H-R1",
+      "timeout_s": 1.0
+    },
+    "per_probe": [
+      {
+        "ok": true,
+        "rtt_ms": 0.075,
+        "seq": 0,
+        "t_mono_ns": 15231606822403,
+        "t_utc": "2026-12-28T18:06:24Z"
+      },
+      {
+        "ok": true,
+        "rtt_ms": 0.087,
+        "seq": 1,
+        "t_mono_ns": 15232106917082,
+        "t_utc": "2026-12-28T18:06:25Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 2,
+        "t_mono_ns": 15232607040920,
+        "t_utc": "2026-12-28T18:06:25Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 3,
+        "t_mono_ns": 15233609774083,
+        "t_utc": "2026-12-28T18:06:26Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 4,
+        "t_mono_ns": 15234612294425,
+        "t_utc": "2026-12-28T18:06:27Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 5,
+        "t_mono_ns": 15235614811778,
+        "t_utc": "2026-12-28T18:06:28Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 6,
+        "t_mono_ns": 15236617174332,
+        "t_utc": "2026-12-28T18:06:29Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 7,
+        "t_mono_ns": 15237619641089,
+        "t_utc": "2026-12-28T18:06:30Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 8,
+        "t_mono_ns": 15238622143630,
+        "t_utc": "2026-12-28T18:06:31Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 9,
+        "t_mono_ns": 15239624534695,
+        "t_utc": "2026-12-28T18:06:32Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 10,
+        "t_mono_ns": 15240626824966,
+        "t_utc": "2026-12-28T18:06:33Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 11,
+        "t_mono_ns": 15241629220463,
+        "t_utc": "2026-12-28T18:06:34Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 12,
+        "t_mono_ns": 15242129328552,
+        "t_utc": "2026-12-28T18:06:35Z"
+      },
+      {
+        "ok": true,
+        "rtt_ms": 45.3,
+        "seq": 13,
+        "t_mono_ns": 15243132096337,
+        "t_utc": "2026-12-28T18:06:36Z"
+      },
+      {
+        "ok": true,
+        "rtt_ms": 0.078,
+        "seq": 14,
+        "t_mono_ns": 15243632185768,
+        "t_utc": "2026-12-28T18:06:36Z"
+      },
+      {
+        "ok": true,
+        "rtt_ms": 0.077,
+        "seq": 15,
+        "t_mono_ns": 15244132276011,
+        "t_utc": "2026-12-28T18:06:37Z"
+      }
+    ]
+  },
+  "receiver": {
+    "block_flow_present": false,
+    "failedChannels": []
+  },
+  "recovery_path": "rules_reinstall_plus_rx_reassociation",
+  "rules": {
+    "R1": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    },
+    "R2": {
+      "(1, 1)": "2",
+      "(2, 1)": "1"
+    },
+    "R3": {},
+    "R4": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    }
+  },
+  "snapshot": {
+    "label": "type3 after clear",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {
+        "ch1": {
+          "freq_hz": 191350000000000.0,
+          "gosnr_db": 26.799,
+          "osnr_db": 27.526,
+          "power_db": -32.451
+        }
+      }
+    },
+    "receiver_T-R4": {
+      "block_flow_present": false,
+      "failedChannels": []
+    },
+    "rules": {
+      "R1": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      },
+      "R2": {
+        "(1, 1)": "2",
+        "(2, 1)": "1"
+      },
+      "R3": {},
+      "R4": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      }
+    },
+    "ts": "2026-12-28T18:06:37+0000"
+  },
+  "ts": {
+    "mono_ns": 15242231646454,
+    "utc": "2026-12-28T18:06:35Z"
+  }
+}

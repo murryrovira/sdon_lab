@@ -1,0 +1,17 @@
+{
+  "end": "2026-12-28T18:04:33Z",
+  "queries": [
+    {
+      "note": "honest empty expected: no scrape targets configured (A1 foundation state)",
+      "query": "up",
+      "result": {
+        "data": {
+          "result": [],
+          "resultType": "matrix"
+        },
+        "status": "success"
+      }
+    }
+  ],
+  "start": "2026-12-28T18:03:37Z"
+}

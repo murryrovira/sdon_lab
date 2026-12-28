@@ -1,0 +1,9 @@
+$ /usr/bin/python3 orchestrator/experiments/run_restoration.py --runstamp 20261228T180337Z run --request-id p9p-happy-20261228T180337Z (in-process; EVIDENCE_ROOT redirected to runtime/p9-pilot-staging/20261228T180337Z)
+[exit 0]
+RUN: service p9p-happy-20261228T180337Z cid=p9p-happy-20261228T180337Z slot=1 mode=sdon-lab-trx/QPSK-32GBd
+RUN: fault injected at 2026-12-28T18:03:54Z
+RUN: fault detected at 2026-12-28T18:03:55Z
+RUN: restore outcome=awaiting_probe: alternate ['R1', 'R3', 'R4'] (via-r3) provisioned + emulator verified; awaiting probe recovery edge
+RUN: validator PASS
+RUN: no-preemption PASS: service=active request=RESTORED adapter cid=p9p-happy-20261228T180337Z-rst-85b7b364 state=PROVISIONED variant='via-r3'
+RUN PASS: outcome=restored detection=500.472 ms interruption=717.174 ms total=38060.484 ms

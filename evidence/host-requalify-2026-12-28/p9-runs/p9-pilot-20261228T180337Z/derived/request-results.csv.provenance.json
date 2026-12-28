@@ -1,0 +1,30 @@
+{
+  "generated_by": {
+    "note": "versioned analysis script \u2014 this hash identifies the exact code that produced the artifacts (\u00a79.4)",
+    "script": "observability/analysis/reanalyze.py",
+    "script_sha256": "17ca1863bec4bbd3ba6dce8fbaafb505af66710f06c98d44b587b60d1ac3b6be"
+  },
+  "generated_utc": "2026-12-28T18:04:41Z",
+  "inputs": [
+    {
+      "file": "manifest.yaml",
+      "sha256": "e9540e21134a562b3a5fcc4bd143fa867fad348bd1cbf55f0526c3c3b36de7de"
+    },
+    {
+      "file": "raw/canonical-events.jsonl",
+      "sha256": "206162187877c87283115fa8cde1c2a2a788919079983cff3d9f73da95417af2"
+    },
+    {
+      "file": "raw/measurement.json",
+      "sha256": "fbaf77e2cf671f8feef68f1c3bc0e4c4abc2c8eeb4ed3aad8fc9e2ececb65d33"
+    },
+    {
+      "file": "raw/traffic-probes.csv",
+      "sha256": "ea6c39730a26a75634c9d904afa633f744b6fa19469d704077a37fa047c67fe9"
+    },
+    {
+      "file": "SHA256SUMS",
+      "sha256": null
+    }
+  ]
+}

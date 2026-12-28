@@ -1,5 +1,5 @@
 {
-  "ts_utc": "2026-12-17T00:33:34Z",
+  "ts_utc": "2026-12-28T18:00:05Z",
   "adapter": {
     "emu_rest": "http://127.0.0.1:8080",
     "fault_mode": "none",
@@ -26,6 +26,7 @@
       "slot": 1,
       "channel": 1,
       "freq_hz": 191350000000000,
+      "route_variant": "",
       "route": [
         [
           "R1",
@@ -44,8 +45,8 @@
         ]
       ],
       "state": "PROVISIONED",
-      "created_utc": "2026-12-17T00:33:31Z",
-      "updated_utc": "2026-12-17T00:33:31Z",
+      "created_utc": "2026-12-28T18:00:02Z",
+      "updated_utc": "2026-12-28T18:00:03Z",
       "reason": "emulator + ONOS state verified",
       "onos_sync": "OK",
       "verify": {
@@ -91,11 +92,11 @@
     "last_reconcile": null,
     "lab_apps": [
       {
-        "name": "org.onosproject.drivers.opticalemulator.roadm",
+        "name": "org.onosproject.emulatorConfig.app",
         "state": "ACTIVE"
       },
       {
-        "name": "org.onosproject.emulatorConfig.app",
+        "name": "org.onosproject.drivers.opticalemulator.roadm",
         "state": "ACTIVE"
       }
     ]

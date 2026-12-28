@@ -1,0 +1,6 @@
+$ python3 observability/analysis/reanalyze.py evidence/host-requalify-2026-12-28/p9-runs/p9-pilot-20261228T180337Z
+[exit 0]
+CHECKSUMS: NOT SEALED (no SHA256SUMS yet — pre-seal derivation; finalize() will checksum everything incl. derived/)
+DERIVED: evidence/host-requalify-2026-12-28/p9-runs/p9-pilot-20261228T180337Z/derived/request-results.csv + evidence/host-requalify-2026-12-28/p9-runs/p9-pilot-20261228T180337Z/derived/run-summary.json (+ provenance sidecars)
+RUN SUMMARY: run_id=p9-pilot-20261228T180337Z status=PASSED requests=2 interruption_ms=717.174 total_restoration_ms=38060.484
+REANALYZE: PASS

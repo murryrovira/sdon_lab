@@ -1,0 +1,7 @@
+"fault_id": "F-P8-001"
+"fault_type": "span_cut"
+"instance_citation": "inputs/fault-schedule-F-P8-001.json (experiments/instances/F-P8-001.json, sha256 in manifest)"
+"protocol_schema": "observability/fault_protocol.schema.json"
+"schedule": "event-triggered (no time schedule): injected mid-run by the A5 driver via the A6 F-P8-001 primitive"
+"target_ids":
+  - "L-R2-R4"

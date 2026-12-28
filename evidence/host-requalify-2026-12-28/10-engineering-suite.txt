@@ -1,0 +1,26 @@
+=== LE-007 offline engineering test campaign ===
+UTC start:        2026-12-28T18:10:43Z
+Repository root:  /workspaces/sdon_lab
+Python:           Python 3.12.3
+pytest:           pytest 7.4.4
+Docker required:  NO  (adapter Docker probes skip with reason if images absent)
+
+SUITE                      EXIT   PASSED   FAILED   SKIPPED  XFAILED  ERRORS   RESULT
+----------------------------------------------------------------------------------------------------
+catalog                    0      41       0        0        0        0        PASS
+unit                       0      130      0        0        0        0        PASS
+golden                     0      67       0        0        0        0        PASS
+properties                 0      88       0        0        0        0        PASS
+scenarios                  0      37       0        0        0        0        PASS
+cli                        0      42       0        0        0        0        PASS
+integration/adapters       0      45       0        0        0        0        PASS
+----------------------------------------------------------------------------------------------------
+TOTAL                      0      450      0        0        0        0        PASS
+
+Notes:
+  * SKIPPED tests are NOT counted as passed. Skip reasons (short test summary info):
+  * XFAILED tests carry an explicit strict reason (known open defect); they are NOT passed.
+  * XPASS (unexpected pass of a strict xfail) is treated as FAIL.
+
+UTC end: 2026-12-28T18:11:03Z
+OVERALL EXIT CODE: 0

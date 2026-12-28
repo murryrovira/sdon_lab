@@ -1,0 +1,18 @@
+"cases":
+  - "reset"
+  - "baseline"
+  - "run"
+"description": "G9 pilot: re-run of the A5 Phase 8b happy restoration (TASK-A5-002, evidence/phase8b/20261217T031735Z) as a recorded run through the Phase 9 evidence subsystem. Driver: orchestrator/experiments/run_restoration.py (read-only reuse; EVIDENCE_ROOT redirected to runtime/p9-pilot-staging/, output ingested verbatim into raw/a5-driver/)."
+"driver": "orchestrator/experiments/run_restoration.py (read-only; EVIDENCE_ROOT redirected)"
+"expected_outcome": "restoration restored; probe-verified interruption; no-preemption reversion; measurement record validates"
+"experiment_id": "p9-pilot-001"
+"probe":
+  "cadence_ruling": "A0-ratified (TASK-A5-002 handoff)"
+  "count": 400
+  "definition": "probe-icmp-echo-v1"
+  "interval_s": 0.1
+  "loss_threshold": 3
+  "timeout_s": 0.1
+
+"request_id": "p9p-happy-20261228T180337Z"
+"stack": "orchestrator/experiments/phase8b_stack.sh up/down (A5 precedent)"

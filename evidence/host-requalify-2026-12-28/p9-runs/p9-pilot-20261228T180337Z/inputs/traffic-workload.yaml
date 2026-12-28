@@ -1,0 +1,6 @@
+"arrival_process": null
+"demand_size_distribution": null
+"holding_time_distribution": null
+"note": "Pilot = single admitted service + fault + restoration; no traffic model consumed. Fields reserved per \u00a79.2, null \u2014 never fabricated (DATA_DICTIONARY.md \u00a72.1)."
+"offered_load": null
+"status": "PLACEHOLDER \u2014 Phase 10 owns traffic generation"

@@ -1,0 +1,12 @@
+{
+  "cpu_count": 4,
+  "disk_free_gb": 20.0,
+  "host_label": "codespaces-01 (cited: evidence/environment/codespaces-01/assessment.md \u2014 devcontainer, Docker-in-Docker, privileged; resources below plan minimum, deviations recorded there)",
+  "hostname": "codespaces-c6fbf9",
+  "kernel": "Linux codespaces-c6fbf9 6.8.0-1073-azure #82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026 x86_64",
+  "mem_total_mb": 15994,
+  "openvswitch_modules_loaded": 1,
+  "os_pretty": "Ubuntu 24.04.5 LTS",
+  "ovs_vsctl_version": "ovs-vsctl (Open vSwitch) 3.3.9\nDB Schema 8.5.1",
+  "platform": "linux"
+}

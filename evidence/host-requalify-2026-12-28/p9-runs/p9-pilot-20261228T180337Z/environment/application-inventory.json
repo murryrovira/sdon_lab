@@ -1,0 +1,63 @@
+{
+  "captured_utc": "2026-12-28T18:03:38Z",
+  "compose_services": [
+    {
+      "health": "healthy",
+      "publishers": [
+        {
+          "Protocol": "tcp",
+          "PublishedPort": 8077,
+          "TargetPort": 8077,
+          "URL": "127.0.0.1"
+        }
+      ],
+      "service": "gnpy",
+      "state": "running"
+    },
+    {
+      "health": "healthy",
+      "publishers": [
+        {
+          "Protocol": "tcp",
+          "PublishedPort": 3000,
+          "TargetPort": 3000,
+          "URL": "127.0.0.1"
+        }
+      ],
+      "service": "grafana",
+      "state": "running"
+    },
+    {
+      "health": "healthy",
+      "publishers": [],
+      "service": "onos",
+      "state": "running"
+    },
+    {
+      "health": "healthy",
+      "publishers": [],
+      "service": "optical-emulator",
+      "state": "running"
+    },
+    {
+      "health": "healthy",
+      "publishers": [
+        {
+          "Protocol": "tcp",
+          "PublishedPort": 9090,
+          "TargetPort": 9090,
+          "URL": "127.0.0.1"
+        }
+      ],
+      "service": "prometheus",
+      "state": "running"
+    }
+  ],
+  "lab_oars_active": [],
+  "local_images": {
+    "gnpy_worker": "sdon-lab/gnpy:local",
+    "optical_emulator": "sdon-lab/optical-emulator:local"
+  },
+  "note": "ONOS auth is the documented PUBLIC default (runbook \u00a7Credentials); the credential itself is never written (sanitize.py enforces at finalize).",
+  "onos_applications": {}
+}

@@ -5,6 +5,7 @@
   "slot": 1,
   "channel": 1,
   "freq_hz": 191350000000000,
+  "route_variant": "",
   "route": [
     [
       "R1",
@@ -23,8 +24,8 @@
     ]
   ],
   "state": "FAILED",
-  "created_utc": "2026-12-17T00:34:36Z",
-  "updated_utc": "2026-12-17T00:34:36Z",
+  "created_utc": "2026-12-28T18:01:08Z",
+  "updated_utc": "2026-12-28T18:01:08Z",
   "reason": "unreachable http://127.0.0.1:9/connect?node=T-R1&ethPort=1&wdmPort=2&channel=1&power=0.0: <urlopen error [Errno 111] Connection refused>",
   "onos_sync": "PENDING",
   "verify": {},

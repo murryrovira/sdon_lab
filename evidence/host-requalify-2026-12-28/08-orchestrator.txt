@@ -1,0 +1,196 @@
+=== stack up (again, post-phase5-teardown) ===
+prometheus         sdon-lab-prometheus-1        prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c a6f2ddb4d32d         healthy    running 
+grafana            sdon-lab-grafana-1           grafana/grafana@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2 0dcf4655bb13         healthy    running 
+[2026-12-28T18:02:33Z] == image identities ==
+onos               onosproject/onos@sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2 sha256:bc844aaafd64e6b3834c7043bad83fa1eecc6afb6984e9b4887c12e1a307a7c2
+optical-emulator   sdon-lab/optical-emulator:local sha256:eb5977592e9ba9963a022cc5c038208974b3958d467f7638ce1f5588992ffa7d
+gnpy               sdon-lab/gnpy:local sha256:bcf766a27de16ea27589e87e24564a028ec910724957dcc7d70f7c68e108ca60
+prometheus         prom/prometheus@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+grafana            grafana/grafana@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2 sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2
+up exit=0
+
+=== adapter up ===
+[2026-12-28T18:02:42Z] adapter: healthy after ~10s
+[2026-12-28T18:02:42Z] adapter: up (northbound http://127.0.0.1:8090/api/v1, emulator REST http://127.0.0.1:8080, events /workspaces/sdon_lab/runtime/emulator/events.jsonl)
+adapter-up exit=0
+
+=== orchestrate submit (exit 0) ===
+{
+  "request_id": "req-c688102e7a044ff2",
+  "run_id": "run-20261228180245-3e73bebd",
+  "final_state": "ACTIVE",
+  "reason": "active",
+  "selected": {
+    "roadms": [
+      "R1",
+      "R2",
+      "R4"
+    ],
+    "links": [
+      "L-R1-R2",
+      "L-R2-R4"
+    ],
+    "slot": 1,
+    "center_frequency_hz": 191350000000000,
+    "mode": "sdon-lab-trx/QPSK-32GBd"
+  },
+  "cleanup_actions": [],
+  "events": [
+    {
+      "id": 1,
+      "run_id": "run-20261228180245-3e73bebd",
+      "request_id": "req-c688102e7a044ff2",
+      "previous_state": null,
+      "new_state": "RECEIVED",
+      "reason": "request received",
+      "utc_timestamp": "2026-12-28T18:02:45Z",
+      "monotonic_timestamp": 15012.592360133,
+      "correlation_id": "req-0c6503cb03e9465c"
+    },
+    {
+      "id": 2,
+      "run_id": "run-20261228180245-3e73bebd",
+      "request_id": "req-c688102e7a044ff2",
+      "previous_state": "RECEIVED",
+      "new_state": "VALIDATED",
+      "reason": "validation passed (endpoints, modes, directionality, hold time, grid)",
+      "utc_timestamp": "2026-12-28T18:02:45Z",
+      "monotonic_timestamp": 15012.617663672,
+      "correlation_id": "req-0c6503cb03e9465c"
+    },
+    {
+      "id": 3,
+      "run_id": "run-20261228180245-3e73bebd",
+      "request_id": "req-c688102e7a044ff2",
+      "previous_state": "VALIDATED",
+      "new_state": "CANDIDATES_COMPUTED",
+      "reason": "K_config=3 loop_free=4 provisionable=2 K_effective=2",
+      "utc_timestamp": "2026-12-28T18:02:45Z",
+      "monotonic_timestamp": 15012.62140946,
+      "correlation_id": "req-0c6503cb03e9465c"
+    },
+    {
+      "id": 4,
+      "run_id": "run-20261228180245-3e73bebd",
+      "request_id": "req-c688102e7a044ff2",
+      "previous_state": "CANDIDATES_COMPUTED",
+      "new_state": "QOT_EVALUATED",
+      "reason": "selected ['R1', 'R2', 'R4'] slot=1 mode=sdon-lab-trx/QPSK-32GBd (K_effective=2; ranked=['R1-R2-R4', 'R1-R3-R4'])",
+      "utc_timestamp": "2026-12-28T18:02:45Z",
+      "monotonic_timestamp": 15012.674152351,
+      "correlation_id": "req-0c6503cb03e9465c"
+    },
+    {
+      "id": 5,
+      "run_id": "run-20261228180245-3e73bebd",
+      "request_id": "req-c688102e7a044ff2",
+      "previous_state": "QOT_EVALUATED",
+      "new_state": "RESOURCE_RESERVED",
+      "reason": "reserved slot 1 on ['L-R1-R2', 'L-R2-R4'] (committed before ONOS call)",
+      "utc_timestamp": "2026-12-28T18:02:45Z",
+      "monotonic_timestamp": 15012.678561644,
+      "correlation_id": "req-0c6503cb03e9465c"
+    },
+    {
+      "id": 6,
+      "run_id": "run-20261228180245-3e73bebd",
+      "request_id": "req-c688102e7a044ff2",
+      "previous_state": "RESOURCE_RESERVED",
+      "new_state": "PROVISIONING",
+      "reason": "submitting to adapter cid=req-0c6503cb03e9465c slot=1 (serialized single-lightpath lock)",
+      "utc_timestamp": "2026-12-28T18:02:45Z",
+      "monotonic_timestamp": 15012.680898241,
+      "correlation_id": "req-0c6503cb03e9465c"
+    },
+    {
+      "id": 7,
+      "run_id": "run-20261228180245-3e73bebd",
+      "request_id": "req-c688102e7a044ff2",
+      "previous_state": "PROVISIONING",
+      "new_state": "ACTIVE",
+      "reason": "adapter PROVISIONED + emulator verified (signal + ROADM rules); reservation active",
+      "utc_timestamp": "2026-12-28T18:02:46Z",
+      "monotonic_timestamp": 15013.72414649,
+      "correlation_id": "req-0c6503cb03e9465c"
+    }
+  ]
+}
+
+=== orchestrate status (post-submit, exit 0) ===
+{
+  "db_path": "runtime/orchestrator/orchestrator.db",
+  "requests": [
+    {
+      "request_id": "req-c688102e7a044ff2",
+      "run_id": "run-20261228180245-3e73bebd",
+      "source": "T-R1",
+      "destination": "T-R4",
+      "mode": "(first-feasible)",
+      "directionality": "bidirectional",
+      "bit_rate_bps": null,
+      "state": "ACTIVE",
+      "slot": 1,
+      "center_frequency_hz": 191350000000000.0,
+      "correlation_id": "req-0c6503cb03e9465c",
+      "candidate_path_json": "[\"R1\", \"R2\", \"R4\"]",
+      "reason": "adapter PROVISIONED + emulator verified (signal + ROADM rules); reservation active",
+      "created_utc": "2026-12-28T18:02:45Z",
+      "updated_utc": "2026-12-28T18:02:46Z"
+    }
+  ],
+  "services": [
+    {
+      "request_id": "req-c688102e7a044ff2",
+      "source": "T-R1",
+      "destination": "T-R4",
+      "slot": 1,
+      "center_frequency_hz": 191350000000000.0,
+      "mode": "sdon-lab-trx/QPSK-32GBd",
+      "correlation_id": "req-0c6503cb03e9465c",
+      "state": "active",
+      "provisioned_utc": "2026-12-28T18:02:46Z",
+      "released_utc": null
+    }
+  ],
+  "live_reservations": [
+    {
+      "id": 1,
+      "request_id": "req-c688102e7a044ff2",
+      "link_id": "L-R1-R2",
+
+=== orchestrate release (exit 0) ===
+{
+  "request_id": "req-c688102e7a044ff2",
+  "actions": [
+    {
+      "step": "cancel",
+      "ok": true,
+      "code": 200
+    }
+  ]
+}
+
+=== orchestrate status (post-release, exit 0) ===
+{"services":["released"],"live_reservations":0}
+
+=== orchestrate reconcile (exit 0) ===
+{
+  "run_id": "reconcile-20261228180303-bb9dadb6",
+  "started_utc": "2026-12-28T18:03:03Z",
+  "verdict": "coherent",
+  "onos_netcfg": {
+    "expected_registrations": 4,
+    "found": 4,
+    "ok": true,
+    "detail": "4 ROADM registrations present",
+    "registrations": [
+      "rest:127.0.0.1:9001",
+      "rest:127.0.0.1:9002",
+      "rest:127.0.0.1:9003",
+      "rest:127.0.0.1:9004"
+    ]
+  },
+  "actions": [],
+  "errors": [],
+  "finished_utc": "2026-12-28T18:03:03Z"
+}

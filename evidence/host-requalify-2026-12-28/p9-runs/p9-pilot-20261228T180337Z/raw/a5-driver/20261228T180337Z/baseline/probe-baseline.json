@@ -1,0 +1,95 @@
+{
+  "definition": "probe-icmp-echo-v1",
+  "params": {
+    "count": 10,
+    "interval_s": 0.5,
+    "timeout_s": 1.0,
+    "loss_threshold": 3,
+    "src_host": "H-R1",
+    "dst_ip": "10.0.0.4"
+  },
+  "measurements": {
+    "service_up_at_start": true,
+    "first_loss_mono_ns": null,
+    "first_loss_utc": null,
+    "last_loss_mono_ns": null,
+    "last_loss_utc": null,
+    "recovery_mono_ns": null,
+    "recovery_utc": null,
+    "lost_probes": 0,
+    "total_probes": 10,
+    "interruption_duration_ms": null
+  },
+  "per_probe": [
+    {
+      "seq": 0,
+      "t_mono_ns": 15073214234518,
+      "t_utc": "2026-12-28T18:03:46Z",
+      "ok": true,
+      "rtt_ms": 0.897
+    },
+    {
+      "seq": 1,
+      "t_mono_ns": 15073714380248,
+      "t_utc": "2026-12-28T18:03:46Z",
+      "ok": true,
+      "rtt_ms": 0.099
+    },
+    {
+      "seq": 2,
+      "t_mono_ns": 15074214470696,
+      "t_utc": "2026-12-28T18:03:47Z",
+      "ok": true,
+      "rtt_ms": 0.084
+    },
+    {
+      "seq": 3,
+      "t_mono_ns": 15074714565936,
+      "t_utc": "2026-12-28T18:03:47Z",
+      "ok": true,
+      "rtt_ms": 0.071
+    },
+    {
+      "seq": 4,
+      "t_mono_ns": 15075214652743,
+      "t_utc": "2026-12-28T18:03:48Z",
+      "ok": true,
+      "rtt_ms": 0.082
+    },
+    {
+      "seq": 5,
+      "t_mono_ns": 15075714737908,
+      "t_utc": "2026-12-28T18:03:48Z",
+      "ok": true,
+      "rtt_ms": 0.074
+    },
+    {
+      "seq": 6,
+      "t_mono_ns": 15076214810575,
+      "t_utc": "2026-12-28T18:03:49Z",
+      "ok": true,
+      "rtt_ms": 0.086
+    },
+    {
+      "seq": 7,
+      "t_mono_ns": 15076714917963,
+      "t_utc": "2026-12-28T18:03:49Z",
+      "ok": true,
+      "rtt_ms": 0.098
+    },
+    {
+      "seq": 8,
+      "t_mono_ns": 15077215039868,
+      "t_utc": "2026-12-28T18:03:50Z",
+      "ok": true,
+      "rtt_ms": 0.097
+    },
+    {
+      "seq": 9,
+      "t_mono_ns": 15077715145518,
+      "t_utc": "2026-12-28T18:03:50Z",
+      "ok": true,
+      "rtt_ms": 0.086
+    }
+  ]
+}

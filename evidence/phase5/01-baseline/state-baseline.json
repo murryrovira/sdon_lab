@@ -1,5 +1,5 @@
 {
-  "ts_utc": "2026-12-17T00:32:32Z",
+  "ts_utc": "2026-12-28T17:59:03Z",
   "adapter": {
     "emu_rest": "http://127.0.0.1:8080",
     "fault_mode": "none",
@@ -29,11 +29,11 @@
     "last_reconcile": null,
     "lab_apps": [
       {
-        "name": "org.onosproject.drivers.opticalemulator.roadm",
+        "name": "org.onosproject.emulatorConfig.app",
         "state": "ACTIVE"
       },
       {
-        "name": "org.onosproject.emulatorConfig.app",
+        "name": "org.onosproject.drivers.opticalemulator.roadm",
         "state": "ACTIVE"
       }
     ]

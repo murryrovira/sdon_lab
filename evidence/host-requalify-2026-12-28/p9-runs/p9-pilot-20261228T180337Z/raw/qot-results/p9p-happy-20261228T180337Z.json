@@ -1,0 +1,62 @@
+{
+  "evaluations": [
+    {
+      "candidate_path_json": "[\"roadm R1\", \"roadm R2\", \"roadm R4\"]",
+      "center_frequency_hz": 191350000000000.0,
+      "created_utc": "2026-12-28T18:03:45Z",
+      "feasible": 1,
+      "id": 49,
+      "metrics_json": "{\"osnr_db\": 21.90556317230515, \"gsnr_db\": 21.72431839679117, \"pre_fec_ber\": null, \"q_margin_db\": null, \"received_power_dbm\": -20.0}",
+      "mode": "sdon-lab-trx/QPSK-32GBd",
+      "rejection_reasons_json": "[]",
+      "request_id": "p9p-happy-20261228T180337Z",
+      "run_id": "run-20261228180345-7fb643ae",
+      "slot": 1,
+      "snapshot_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "candidate_path_json": "[\"roadm R1\", \"roadm R3\", \"roadm R4\"]",
+      "center_frequency_hz": 191350000000000.0,
+      "created_utc": "2026-12-28T18:03:45Z",
+      "feasible": 1,
+      "id": 50,
+      "metrics_json": "{\"osnr_db\": 20.937226342076617, \"gsnr_db\": 20.7016645324235, \"pre_fec_ber\": null, \"q_margin_db\": null, \"received_power_dbm\": -20.000000000000004}",
+      "mode": "sdon-lab-trx/QPSK-32GBd",
+      "rejection_reasons_json": "[]",
+      "request_id": "p9p-happy-20261228T180337Z",
+      "run_id": "run-20261228180345-7fb643ae",
+      "slot": 1,
+      "snapshot_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "candidate_path_json": "[\"roadm R1\", \"roadm R2\", \"roadm R3\", \"roadm R4\"]",
+      "center_frequency_hz": 191350000000000.0,
+      "created_utc": "2026-12-28T18:03:45Z",
+      "feasible": 1,
+      "id": 51,
+      "metrics_json": "{\"osnr_db\": 20.265186815196117, \"gsnr_db\": 20.08969108012206, \"pre_fec_ber\": null, \"q_margin_db\": null, \"received_power_dbm\": -20.000000000000004}",
+      "mode": "sdon-lab-trx/QPSK-32GBd",
+      "rejection_reasons_json": "[]",
+      "request_id": "p9p-happy-20261228T180337Z",
+      "run_id": "run-20261228180345-7fb643ae",
+      "slot": 1,
+      "snapshot_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "candidate_path_json": "[\"roadm R1\", \"roadm R3\", \"roadm R4\"]",
+      "center_frequency_hz": 191350000000000.0,
+      "created_utc": "2026-12-28T18:03:55Z",
+      "feasible": 1,
+      "id": 52,
+      "metrics_json": "{\"schema_version\": 1, \"request_id\": \"p9p-happy-20261228T180337Z\", \"candidate_path\": [\"roadm R1\", \"roadm R3\", \"roadm R4\"], \"mode\": \"sdon-lab-trx/QPSK-32GBd\", \"feasible\": true, \"osnr_db\": 20.937226342076617, \"gsnr_db\": 20.7016645324235, \"pre_fec_ber\": null, \"q_margin_db\": null, \"received_power_dbm\": -20.000000000000004, \"gnpy_version\": \"3.0.1\", \"model_sha256\": \"7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217\", \"raw_result_file\": null}",
+      "mode": "sdon-lab-trx/QPSK-32GBd",
+      "rejection_reasons_json": "[]",
+      "request_id": "p9p-happy-20261228T180337Z",
+      "run_id": "restore-20261228T180355Z-382f2a",
+      "slot": 1,
+      "snapshot_sha256": "8d012d73590339c13645da241e62c0022b585393e6026685a9b5bbcbbfad9841"
+    }
+  ],
+  "request_id": "p9p-happy-20261228T180337Z",
+  "source": "orchestrator qot_evaluations (SQLite, read-only)"
+}

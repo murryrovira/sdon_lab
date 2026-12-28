@@ -1,0 +1,7 @@
+{
+  "captured_utc": "2026-12-28T18:03:38Z",
+  "docker_compose": "2.40.3",
+  "docker_server": "29.10.2-3",
+  "ovs": "ovs-vsctl (Open vSwitch) 3.3.9\nDB Schema 8.5.1",
+  "python": "3.12.3"
+}

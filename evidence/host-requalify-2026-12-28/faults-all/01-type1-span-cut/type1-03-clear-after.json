@@ -1,0 +1,203 @@
+{
+  "commands_executed": [
+    "net['R2'].connect(1, 2, channels=[1])  # reinstall cross-connect (mirror rule auto-installed by connect()); REST-equivalent: GET /connect?node=R2&port1=1&port2=2&channels=1",
+    "net['T-R1'].turn_on()  # re-propagate end to end"
+  ],
+  "monitor_reacquired": true,
+  "ping": {
+    "ok": true,
+    "output": "RC=0"
+  },
+  "probe": {
+    "definition": "probe-icmp-echo-v1",
+    "measurements": {
+      "first_loss_mono_ns": 15200363558863,
+      "first_loss_utc": "2026-12-28T18:05:53Z",
+      "interruption_duration_ms": 10025.235,
+      "last_loss_mono_ns": 15209386480172,
+      "last_loss_utc": "2026-12-28T18:06:02Z",
+      "lost_probes": 10,
+      "recovery_mono_ns": 15210388794223,
+      "recovery_utc": "2026-12-28T18:06:03Z",
+      "service_up_at_start": true,
+      "total_probes": 16
+    },
+    "params": {
+      "count": 400,
+      "dst_ip": "10.0.0.4",
+      "interval_s": 0.5,
+      "loss_threshold": 3,
+      "src_host": "H-R1",
+      "timeout_s": 1.0
+    },
+    "per_probe": [
+      {
+        "ok": true,
+        "rtt_ms": 1.0,
+        "seq": 0,
+        "t_mono_ns": 15199363346681,
+        "t_utc": "2026-12-28T18:05:52Z"
+      },
+      {
+        "ok": true,
+        "rtt_ms": 0.07,
+        "seq": 1,
+        "t_mono_ns": 15199863444821,
+        "t_utc": "2026-12-28T18:05:53Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 2,
+        "t_mono_ns": 15200363558863,
+        "t_utc": "2026-12-28T18:05:53Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 3,
+        "t_mono_ns": 15201366346827,
+        "t_utc": "2026-12-28T18:05:54Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 4,
+        "t_mono_ns": 15202369087872,
+        "t_utc": "2026-12-28T18:05:55Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 5,
+        "t_mono_ns": 15203371583152,
+        "t_utc": "2026-12-28T18:05:56Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 6,
+        "t_mono_ns": 15204374185481,
+        "t_utc": "2026-12-28T18:05:57Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 7,
+        "t_mono_ns": 15205376607923,
+        "t_utc": "2026-12-28T18:05:58Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 8,
+        "t_mono_ns": 15206379078036,
+        "t_utc": "2026-12-28T18:05:59Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 9,
+        "t_mono_ns": 15207381403410,
+        "t_utc": "2026-12-28T18:06:00Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 10,
+        "t_mono_ns": 15208383890658,
+        "t_utc": "2026-12-28T18:06:01Z"
+      },
+      {
+        "ok": false,
+        "rtt_ms": null,
+        "seq": 11,
+        "t_mono_ns": 15209386480172,
+        "t_utc": "2026-12-28T18:06:02Z"
+      },
+      {
+        "ok": true,
+        "rtt_ms": 0.969,
+        "seq": 12,
+        "t_mono_ns": 15210388794223,
+        "t_utc": "2026-12-28T18:06:03Z"
+      },
+      {
+        "ok": true,
+        "rtt_ms": 0.082,
+        "seq": 13,
+        "t_mono_ns": 15210888896584,
+        "t_utc": "2026-12-28T18:06:04Z"
+      },
+      {
+        "ok": true,
+        "rtt_ms": 0.092,
+        "seq": 14,
+        "t_mono_ns": 15211388984703,
+        "t_utc": "2026-12-28T18:06:04Z"
+      },
+      {
+        "ok": true,
+        "rtt_ms": 0.07,
+        "seq": 15,
+        "t_mono_ns": 15211889083399,
+        "t_utc": "2026-12-28T18:06:05Z"
+      }
+    ]
+  },
+  "rules": {
+    "R1": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    },
+    "R2": {
+      "(1, 1)": "2",
+      "(2, 1)": "1"
+    },
+    "R3": {},
+    "R4": {
+      "(1, 1)": "3",
+      "(3, 1)": "1"
+    }
+  },
+  "snapshot": {
+    "label": "type1 after clear",
+    "monitors": {
+      "T-R1-monitor": {},
+      "T-R2-monitor": {},
+      "T-R3-monitor": {},
+      "T-R4-monitor": {
+        "ch1": {
+          "freq_hz": 191350000000000.0,
+          "gosnr_db": 26.799,
+          "osnr_db": 27.526,
+          "power_db": -32.451
+        }
+      }
+    },
+    "receiver_T-R4": {
+      "block_flow_present": false,
+      "failedChannels": []
+    },
+    "rules": {
+      "R1": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      },
+      "R2": {
+        "(1, 1)": "2",
+        "(2, 1)": "1"
+      },
+      "R3": {},
+      "R4": {
+        "(1, 1)": "3",
+        "(3, 1)": "1"
+      }
+    },
+    "ts": "2026-12-28T18:06:05+0000"
+  },
+  "ts": {
+    "mono_ns": 15209983238843,
+    "utc": "2026-12-28T18:06:03Z"
+  }
+}

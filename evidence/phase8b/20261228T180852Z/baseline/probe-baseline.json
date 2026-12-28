@@ -1,0 +1,95 @@
+{
+  "definition": "probe-icmp-echo-v1",
+  "params": {
+    "count": 10,
+    "interval_s": 0.5,
+    "timeout_s": 1.0,
+    "loss_threshold": 3,
+    "src_host": "H-R1",
+    "dst_ip": "10.0.0.4"
+  },
+  "measurements": {
+    "service_up_at_start": true,
+    "first_loss_mono_ns": null,
+    "first_loss_utc": null,
+    "last_loss_mono_ns": null,
+    "last_loss_utc": null,
+    "recovery_mono_ns": null,
+    "recovery_utc": null,
+    "lost_probes": 0,
+    "total_probes": 10,
+    "interruption_duration_ms": null
+  },
+  "per_probe": [
+    {
+      "seq": 0,
+      "t_mono_ns": 15453316943533,
+      "t_utc": "2026-12-28T18:10:06Z",
+      "ok": true,
+      "rtt_ms": 0.479
+    },
+    {
+      "seq": 1,
+      "t_mono_ns": 15453817048002,
+      "t_utc": "2026-12-28T18:10:07Z",
+      "ok": true,
+      "rtt_ms": 0.072
+    },
+    {
+      "seq": 2,
+      "t_mono_ns": 15454317147478,
+      "t_utc": "2026-12-28T18:10:07Z",
+      "ok": true,
+      "rtt_ms": 0.077
+    },
+    {
+      "seq": 3,
+      "t_mono_ns": 15454817233254,
+      "t_utc": "2026-12-28T18:10:08Z",
+      "ok": true,
+      "rtt_ms": 0.078
+    },
+    {
+      "seq": 4,
+      "t_mono_ns": 15455317329475,
+      "t_utc": "2026-12-28T18:10:08Z",
+      "ok": true,
+      "rtt_ms": 0.08
+    },
+    {
+      "seq": 5,
+      "t_mono_ns": 15455817424430,
+      "t_utc": "2026-12-28T18:10:09Z",
+      "ok": true,
+      "rtt_ms": 0.076
+    },
+    {
+      "seq": 6,
+      "t_mono_ns": 15456317510677,
+      "t_utc": "2026-12-28T18:10:09Z",
+      "ok": true,
+      "rtt_ms": 0.092
+    },
+    {
+      "seq": 7,
+      "t_mono_ns": 15456817595827,
+      "t_utc": "2026-12-28T18:10:10Z",
+      "ok": true,
+      "rtt_ms": 0.076
+    },
+    {
+      "seq": 8,
+      "t_mono_ns": 15457317689174,
+      "t_utc": "2026-12-28T18:10:10Z",
+      "ok": true,
+      "rtt_ms": 0.078
+    },
+    {
+      "seq": 9,
+      "t_mono_ns": 15457817796497,
+      "t_utc": "2026-12-28T18:10:11Z",
+      "ok": true,
+      "rtt_ms": 0.075
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+PASS: ovs-kernel-modules — rc=0 loader script (idempotent)
+PASS: env-file — .env (pins)
+PASS: onos-rest — ONOS REST authenticated (171 app entries)
+PASS: qot-worker — worker /health: gnpy 3.0.1
+PASS: image:sdon-lab/optical-emulator:local — rc=0
+PASS: image:sdon-lab/gnpy:local — rc=0
+PRECONDITIONS: PASS
+RUN DIR: evidence/host-requalify-2026-12-28/p9-runs/p9-pilot-20261228T180337Z
+A5 DRIVER reset: rc=0
+  | RESET: cleared 0 failed-resource mark(s); live reservations: 0
+A5 DRIVER baseline: rc=0
+  | BASELINE PASS: service ACTIVE (cid=p9p-happy-20261228T180337Z, route=['R1', 'R2', 'R4'], slot=1, mode=sdon-lab-trx/QPSK-32GBd); probe up_at_start=True lost=0/10
+A5 DRIVER run: rc=0
+  | RUN: fault injected at 2026-12-28T18:03:54Z
+  | RUN: fault detected at 2026-12-28T18:03:55Z
+  | RUN: restore outcome=awaiting_probe: alternate ['R1', 'R3', 'R4'] (via-r3) provisioned + emulator verified; awaiting probe recovery edge
+  | RUN: validator PASS
+  | RUN: no-preemption PASS: service=active request=RESTORED adapter cid=p9p-happy-20261228T180337Z-rst-85b7b364 state=PROVISIONED variant='via-r3'
+  | RUN PASS: outcome=restored detection=500.472 ms interruption=717.174 ms total=38060.484 ms
+FINALIZE: status=PASSED sanitize=82 files scanned, 0 redacted; SHA256SUMS verify: OK
+RUN DIR: evidence/host-requalify-2026-12-28/p9-runs/p9-pilot-20261228T180337Z
+PILOT: PASS — run recorded, sealed, checksum-verified
+p9-pilot exit=0

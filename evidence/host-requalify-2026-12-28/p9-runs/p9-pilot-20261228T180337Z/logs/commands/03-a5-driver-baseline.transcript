@@ -1,0 +1,3 @@
+$ /usr/bin/python3 orchestrator/experiments/run_restoration.py --runstamp 20261228T180337Z baseline --request-id p9p-happy-20261228T180337Z (in-process; EVIDENCE_ROOT redirected to runtime/p9-pilot-staging/20261228T180337Z)
+[exit 0]
+BASELINE PASS: service ACTIVE (cid=p9p-happy-20261228T180337Z, route=['R1', 'R2', 'R4'], slot=1, mode=sdon-lab-trx/QPSK-32GBd); probe up_at_start=True lost=0/10

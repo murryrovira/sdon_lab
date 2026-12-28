@@ -1,2 +1,2 @@
-$ python3 -m pytest orchestrator/tests/test_unit.py -q
+$ python3 -m pytest orchestrator/tests/test_unit.py orchestrator/tests/test_build_deltas.py orchestrator/tests/test_admission_hard_guard.py -q
 [exit 0]

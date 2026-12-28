@@ -1,0 +1,59 @@
+[2026-12-28T17:58:57Z] == 00 preconditions ==
+PASS: precondition: ONOS REST authenticated
+PASS: precondition: org.onosproject.drivers.opticalemulator.roadm ACTIVE
+PASS: precondition: org.onosproject.emulatorConfig.app ACTIVE
+PASS: precondition: host OVS reachable
+[2026-12-28T17:58:57Z] == 01 adapter baseline ==
+PASS: adapter up (health + emulator REST)
+PASS: device registration observed (bounded wait)
+PASS: baseline: no ROADM rules installed
+PASS: baseline: T-R4 monitor shows no signal
+[2026-12-28T18:00:01Z] == 02 app inventory + CLI surface ==
+PASS: CLI: oe-config show-nodes lists diamond nodes
+PASS: CLI: bundle:list shows lab OARs
+[2026-12-28T18:00:02Z] == 03 integration: T-R1 -> T-R4 slot 1 ==
+PASS: integration: reached PROVISIONED
+PASS: integration: emulator receiver sees the signal (REST /monitor)
+PASS: integration: ROADM cross-connect rules installed (in-process switch_table; REST /rules 500 workaround)
+PASS: integration: ONOS netcfg devices class holds all 4 registered ROADM subjects (ONOS REST readback)
+[2026-12-28T18:00:05Z] == 04 idempotent re-submission ==
+PASS: idempotent: duplicate request recognised (HTTP 200, no new state)
+PASS: idempotent: emulator rules unchanged
+PASS: idempotent: no duplicate provisioning cycle
+[2026-12-28T18:00:05Z] == 05 cancellation ==
+PASS: cancel: CANCELLED
+PASS: cancel: emulator rules back to baseline (diff clean)
+PASS: cancel: receiver signal cleared
+PASS: cancel: no zombie ONOS state (netcfg devices class unchanged)
+[2026-12-28T18:00:05Z] == 06 timeout (blackhole fault) + mid-provision failure ==
+PASS: timeout: FAILED within bounded wait (60s)
+PASS: timeout: rollback steps recorded
+PASS: timeout: emulator back to baseline (no partial state)
+PASS: mid_fail: partial state fully rolled back
+[2026-12-28T18:01:08Z] == 07 southbound disconnect (emulator REST refused) ==
+PASS: southbound: clean FAILED (connection refused)
+PASS: southbound: emulator back to baseline
+PASS: southbound: no zombie ONOS state (netcfg devices class unchanged)
+[2026-12-28T18:01:08Z] == 08 controller restart + reconciliation ==
+[2026-12-28T18:01:10Z] restart ONOS container (docker restart; volumes kept — runbook §9 semantics)
+PASS: restart: ONOS REST healthy again (21s)
+PASS: restart: adapter reconciled (ONOS_RECONCILED event)
+PASS: restart: ONOS_DOWN observed
+PASS: restart: ONOS device registrations intact (persisted volume and/or re-pushed by reconciler)
+PASS: restart: emulator optical path intact across ONOS restart
+[2026-12-28T18:01:37Z] == 09 audit events ==
+PASS: events: file non-empty + JSON lines
+PASS: events: failure events carry reason + UTC ts
+[2026-12-28T18:01:37Z] == 10 adapter teardown + leak surface ==
+PASS: leak: no adapter container
+PASS: leak: no lab OVS bridges
+PASS: leak: no lab veths
+[2026-12-28T18:01:39Z] == 11 full teardown (labctl down) ==
+PASS: teardown: compose stack gone
+PASS: teardown: no lab OVS bridges
+PHASE 5 SUITE SUMMARY — 2026-12-28T18:01:51Z
+PASS: 40
+FAIL: 0
+RESULT: PASS
+[2026-12-28T18:01:51Z] evidence: evidence/phase5/
+phase5-suite exit=0

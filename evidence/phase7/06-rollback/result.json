@@ -1,5 +1,5 @@
 {
-  "request_id": "it-rollback-d54fae77",
+  "request_id": "it-rollback-afeb6868",
   "final_state": "RELEASED",
   "reason": "adapter terminal state FAILED (reason: fault injected: mid-provision failure (mode=mid_fail))",
   "states": [
@@ -47,19 +47,20 @@
       "ok": true,
       "code": 200,
       "payload": {
-        "correlation_id": "it-rollback-d54fae77",
+        "correlation_id": "it-rollback-afeb6868",
         "state": "FAILED",
         "note": "terminal state; nothing to cancel"
       }
     }
   ],
   "adapter_record": {
-    "correlation_id": "it-rollback-d54fae77",
+    "correlation_id": "it-rollback-afeb6868",
     "source": "T-R1",
     "destination": "T-R4",
     "slot": 1,
     "channel": 1,
     "freq_hz": 191350000000000,
+    "route_variant": "",
     "route": [
       [
         "R1",
@@ -78,8 +79,8 @@
       ]
     ],
     "state": "FAILED",
-    "created_utc": "2026-12-17T01:15:03Z",
-    "updated_utc": "2026-12-17T01:15:03Z",
+    "created_utc": "2026-12-28T18:09:03Z",
+    "updated_utc": "2026-12-28T18:09:03Z",
     "reason": "fault injected: mid-provision failure (mode=mid_fail)",
     "onos_sync": "PENDING",
     "verify": {},

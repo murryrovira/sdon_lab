@@ -93,18 +93,18 @@ START LEVEL 100 , List Threshold: 50
 195 │ Active │  80 │ 2.7.0              │ onos-core-primitives
 196 │ Active │  80 │ 2.7.0              │ onos-core-serializers
 197 │ Active │  80 │ 2.7.0              │ onos-rest
-198 │ Active │  80 │ 2.7.0              │ onos-apps-optical-model
-199 │ Active │  80 │ 2.7.0              │ _onos-gui2-base-jar
-200 │ Active │  80 │ 4.5.1              │ Apache Apache HttpClient OSGi bundle
-201 │ Active │  80 │ 4.4.4              │ Apache Apache HttpCore OSGi bundle
-202 │ Active │  80 │ 2.27.0             │ jersey-media-sse
-203 │ Active │  80 │ 2.27               │ org.glassfish.jersey.security.oauth2-client
-204 │ Active │  80 │ 2.7.0              │ onos-protocols-rest-api
-205 │ Active │  80 │ 2.7.0              │ onos-protocols-rest-ctl
-206 │ Active │  80 │ 2.7.0              │ onos-providers-rest-device
-207 │ Active │  80 │ 2.7.0              │ onos-drivers-default
-208 │ Active │  80 │ 2.7.0              │ onos-protocols-openflow-api
-209 │ Active │  80 │ 3.2.1.onos         │ OpenFlowJ-Loxi
+198 │ Active │  80 │ 2.7.0              │ _onos-gui2-base-jar
+199 │ Active │  80 │ 2.7.0              │ onos-drivers-default
+200 │ Active │  80 │ 2.7.0              │ onos-protocols-openflow-api
+201 │ Active │  80 │ 3.2.1.onos         │ OpenFlowJ-Loxi
+202 │ Active │  80 │ 4.5.1              │ Apache Apache HttpClient OSGi bundle
+203 │ Active │  80 │ 4.4.4              │ Apache Apache HttpCore OSGi bundle
+204 │ Active │  80 │ 2.27.0             │ jersey-media-sse
+205 │ Active │  80 │ 2.27               │ org.glassfish.jersey.security.oauth2-client
+206 │ Active │  80 │ 2.7.0              │ onos-protocols-rest-api
+207 │ Active │  80 │ 2.7.0              │ onos-protocols-rest-ctl
+208 │ Active │  80 │ 2.7.0              │ onos-providers-rest-device
+209 │ Active │  80 │ 2.7.0              │ onos-apps-optical-model
 210 │ Active │  80 │ 2.7.0              │ onos-drivers-optical
 211 │ Active │  80 │ 2.7.0              │ onos-drivers-opticalemulator-roadm
 212 │ Active │  80 │ 2.7.0              │ onos-drivers-utilities

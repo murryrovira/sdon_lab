@@ -1,0 +1,26 @@
+{
+  "canonical_total": 39,
+  "field_mapping": "observability/DATA_DICTIONARY.md \u00a73.6",
+  "schema_violations": [],
+  "sources": {
+    "adapter_events_run_window": {
+      "normalized": 18,
+      "rows": 18,
+      "slice_rule": "lines after pre-run offset 49 (adapter appends across container runs; verbatim full file kept at raw/adapter-events-raw.jsonl)"
+    },
+    "measurement_record": {
+      "rows": 8
+    },
+    "orchestrator_events": {
+      "normalized_for_request": 10,
+      "rows": 71
+    },
+    "pilot_injection_clear": {
+      "rows": 2
+    },
+    "probe_result": {
+      "rows": 1
+    }
+  },
+  "validator": "observability/validate_schemas.py (canonical event schema)"
+}

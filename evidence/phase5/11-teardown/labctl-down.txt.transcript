@@ -1,9 +1,9 @@
 $ ./scripts/labctl down
- Container sdon-lab-gnpy-1  Stopping
  Container sdon-lab-prometheus-1  Stopping
- Container sdon-lab-grafana-1  Stopping
- Container sdon-lab-onos-1  Stopping
  Container sdon-lab-optical-emulator-1  Stopping
+ Container sdon-lab-onos-1  Stopping
+ Container sdon-lab-grafana-1  Stopping
+ Container sdon-lab-gnpy-1  Stopping
  Container sdon-lab-prometheus-1  Stopped
  Container sdon-lab-prometheus-1  Removing
  Container sdon-lab-prometheus-1  Removed

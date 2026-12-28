@@ -5,6 +5,7 @@
   "slot": 1,
   "channel": 1,
   "freq_hz": 191350000000000,
+  "route_variant": "",
   "route": [
     [
       "R1",
@@ -23,8 +24,8 @@
     ]
   ],
   "state": "FAILED",
-  "created_utc": "2026-12-17T00:34:34Z",
-  "updated_utc": "2026-12-17T00:34:34Z",
+  "created_utc": "2026-12-28T18:01:05Z",
+  "updated_utc": "2026-12-28T18:01:06Z",
   "reason": "fault injected: mid-provision failure (mode=mid_fail)",
   "onos_sync": "PENDING",
   "verify": {},

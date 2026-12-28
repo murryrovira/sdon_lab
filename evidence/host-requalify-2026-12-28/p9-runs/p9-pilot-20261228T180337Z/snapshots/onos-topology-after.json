@@ -1,0 +1,13 @@
+{
+  "captured_utc": "2026-12-28T18:04:33Z",
+  "devices": {
+    "error": "HTTP Error 404: Not Found"
+  },
+  "intents": {
+    "intents": []
+  },
+  "links": {
+    "error": "HTTP Error 404: Not Found"
+  },
+  "source": "ONOS 2.7 REST (authenticated; credential never written)"
+}

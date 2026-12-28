@@ -1,7 +1,7 @@
 ============================= test session starts ==============================
 platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /usr/bin/python3
 cachedir: .pytest_cache
-rootdir: /workspaces/sdon_lab-wt/phase7-a5
+rootdir: /workspaces/sdon_lab
 collecting ... collected 8 items
 
 orchestrator/tests/test_integration.py::test_grid_enforcement_offgrid PASSED [ 12%]
@@ -13,4 +13,4 @@ orchestrator/tests/test_integration.py::test_reconcile_ghost_restore PASSED [ 75
 orchestrator/tests/test_integration.py::test_reconcile_orphan PASSED     [ 87%]
 orchestrator/tests/test_integration.py::test_reconcile_coherent_noop PASSED [100%]
 
-============================== 8 passed in 7.81s ===============================
+============================== 8 passed in 7.74s ===============================

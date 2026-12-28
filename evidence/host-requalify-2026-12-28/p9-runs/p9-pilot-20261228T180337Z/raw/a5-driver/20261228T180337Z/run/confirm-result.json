@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "outcome": "restored",
+  "reason": "RESTORED on ['R1', 'R3', 'R4'] (via-r3); interruption 717.174 ms (probe)",
+  "timestamps": {
+    "t_fault_injected": {
+      "mono_ns": 15081760470080,
+      "utc": "2026-12-28T18:03:54Z"
+    },
+    "t_fault_detected": {
+      "mono_ns": 15082260941603,
+      "utc": "2026-12-28T18:03:55Z"
+    },
+    "t_recompute_started": {
+      "mono_ns": 15082305029887,
+      "utc": "2026-12-28T18:03:55Z"
+    },
+    "t_recompute_finished": {
+      "mono_ns": 15082305195082,
+      "utc": "2026-12-28T18:03:55Z"
+    },
+    "t_provision_started": {
+      "mono_ns": 15082395087315,
+      "utc": "2026-12-28T18:03:55Z"
+    },
+    "t_service_restored": {
+      "mono_ns": 15119820954467,
+      "utc": "2026-12-28T18:04:33Z"
+    },
+    "t_fault_cleared": null
+  },
+  "new_cid": "p9p-happy-20261228T180337Z-rst-85b7b364",
+  "candidate": {
+    "roadms": [
+      "R1",
+      "R3",
+      "R4"
+    ],
+    "links": [
+      "L-R1-R3",
+      "L-R3-R4"
+    ],
+    "slot": 1,
+    "center_frequency_hz": 191350000000000,
+    "mode": "sdon-lab-trx/QPSK-32GBd",
+    "variant": "via-r3"
+  },
+  "qot_feasible": true,
+  "qot_reasons": [],
+  "excluded_candidates": [
+    {
+      "roadms": [
+        "R1",
+        "R2",
+        "R4"
+      ],
+      "links": [
+        "L-R1-R2",
+        "L-R2-R4"
+      ]
+    }
+  ]
+}

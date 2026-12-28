@@ -1,5 +1,5 @@
 {
-  "ts_utc": "2026-12-17T00:34:34Z",
+  "ts_utc": "2026-12-28T18:01:05Z",
   "adapter": {
     "emu_rest": "http://127.0.0.1:8080",
     "fault_mode": "none",
@@ -26,6 +26,7 @@
       "slot": 1,
       "channel": 1,
       "freq_hz": 191350000000000,
+      "route_variant": "",
       "route": [
         [
           "R1",
@@ -44,8 +45,8 @@
         ]
       ],
       "state": "CANCELLED",
-      "created_utc": "2026-12-17T00:33:31Z",
-      "updated_utc": "2026-12-17T00:33:34Z",
+      "created_utc": "2026-12-28T18:00:02Z",
+      "updated_utc": "2026-12-28T18:00:05Z",
       "reason": "released (emulator); state is adapter-side",
       "onos_sync": "OK",
       "verify": {
@@ -115,6 +116,7 @@
       "slot": 1,
       "channel": 1,
       "freq_hz": 191350000000000,
+      "route_variant": "",
       "route": [
         [
           "R1",
@@ -133,8 +135,8 @@
         ]
       ],
       "state": "FAILED",
-      "created_utc": "2026-12-17T00:33:34Z",
-      "updated_utc": "2026-12-17T00:34:34Z",
+      "created_utc": "2026-12-28T18:00:05Z",
+      "updated_utc": "2026-12-28T18:01:05Z",
       "reason": "unreachable http://192.0.2.1:8080/connect?node=T-R1&ethPort=1&wdmPort=2&channel=1&power=0.0: <urlopen error timed out>",
       "onos_sync": "PENDING",
       "verify": {},
@@ -164,11 +166,11 @@
     "last_reconcile": null,
     "lab_apps": [
       {
-        "name": "org.onosproject.drivers.opticalemulator.roadm",
+        "name": "org.onosproject.emulatorConfig.app",
         "state": "ACTIVE"
       },
       {
-        "name": "org.onosproject.emulatorConfig.app",
+        "name": "org.onosproject.drivers.opticalemulator.roadm",
         "state": "ACTIVE"
       }
     ]

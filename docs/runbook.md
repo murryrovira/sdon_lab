@@ -1,5 +1,11 @@
 # SDON Lab Runbook — Phase 2 foundation (host preparation + deployment)
 
+> **Feature catalog:** for per-feature procedures covering the WHOLE lab
+> (topology, linkcalc, emulation, adapter, QoT worker, orchestrator,
+> experiments, observability, test suites), see
+> [`docs/lab-features-runbook.md`](lab-features-runbook.md). This document
+> remains the authoritative Phase 1/2 host-preparation + deployment runbook.
+
 Task: TASK-A1-001. Gate: G2. Owner agent: A1, branch `a1-foundation`.
 Host reference: `codespaces-01` (GitHub Codespace devcontainer, Ubuntu
 24.04.5 LTS, kernel 6.8.0-1073-azure, docker-in-docker, privileged dev

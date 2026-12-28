@@ -1,0 +1,29 @@
+[2026-12-28T18:08:52Z] == 00 preconditions ==
+PASS: precondition: ONOS REST authenticated
+PASS: precondition: QoT worker reachable
+[2026-12-28T18:08:52Z] == 01 phase7 acceptance (suite re-run, unmodified) ==
+PASS: phase7: canonical adapter up
+PASS: phase7: suite re-run passed (backward compatible)
+[2026-12-28T18:09:10Z] == 02 phase8b adapter (artifact swap) ==
+PASS: phase8b: adapter up with probe hosts (H-R1/H-R4)
+PASS: phase8b: reset (fresh-state guard)
+[2026-12-28T18:09:16Z] == 03 baseline: service under test via FULL Phase 7 pipeline ==
+PASS: baseline: service ACTIVE + probe up (full admission pipeline)
+[2026-12-28T18:09:23Z] == 04 run: fault -> detect -> restore via R3 -> probe recovery -> switch ==
+PASS: run: restoration sequence complete (evidence evidence/phase8b/20261228T180852Z/run/)
+PASS: run: measurement record validates against the A6 schema
+PASS: release: happy service released
+[2026-12-28T18:10:05Z] == 05 baseline: second service (restore-failed case) ==
+PASS: baseline(2): service ACTIVE
+[2026-12-28T18:10:11Z] == 06 restore-failed: compound fault -> RESTORE_FAILED with clean state ==
+PASS: restore-failed: RESTORE_FAILED + zero zombie reservations
+[2026-12-28T18:10:20Z] == 07 leak check (pre-teardown) ==
+PASS: leak: no live reservations/services
+PASS: leak: no PROVISIONED adapter paths
+PASS: leak: destination monitor silent (no signal)
+[2026-12-28T18:10:20Z] == 08 teardown ==
+PASS: teardown: phase8b adapter down, no lab bridges/veths/container remain
+PASS: teardown: canonical adapter restored for the rest of the lab
+[2026-12-28T18:10:27Z] == summary: 17 passed, 0 failed (run stamp 20261228T180852Z) ==
+[2026-12-28T18:10:27Z] PHASE 8B SUITE: ALL CHECKS PASSED
+phase8b-suite exit=0
