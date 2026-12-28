@@ -142,3 +142,13 @@ checkout). Branch: `phase10-campaign-execution`.
   the full grid). Decision by: A0-session agent (this session), 19:57Z.
 - Launch: detached `e3` (setsid nohup, no internal timeout; resume-safe via
   sealed-cell manifest; flock held for the grid's lifetime).
+
+### Open cross-check item (recorded 20:0xZ, awaiting full grid)
+- December corrected sp×ll profile: setup latency p50 2.43 s (~2x the qk
+  arms' 1.19-1.20 s), utilization mean 0.565. Campaign 1-R pilot: ALL arms
+  p50 1.086-1.133 s, sp×ll util 0.732 — the ~2x sp×ll latency signature did
+  NOT reproduce. December's sp×ll gen-2 re-run happened immediately after
+  the 23:06Z machine restart (cold ONOS/adapter state plausible); 1-R pilot
+  ran warm. NOT concluded: the 30-seed grid will decide (if p50 stays ~1.1 s
+  across 30 seeds, December's 2.43 s was a post-restart artifact; record as
+  such in RESULTS.md cross-check).
