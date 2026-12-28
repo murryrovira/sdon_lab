@@ -1,0 +1,31 @@
+fiber_profile_schema_version: 1
+profile_id: vendor-x-smf-1550
+display_name: "Vendor X SMF @ 1550 nm (SYNTHETIC worked example — invented study values)"
+standard:
+  organization: "Vendor X (fictional; documentation example)"
+  recommendation: null   # no real recommendation cited — never infer one
+  variant: null
+fiber_class: single-mode
+wavelength_coverage_nm: [1530.0, 1570.0]
+spectral_properties:
+  interpolation: linear   # bracketed requests interpolate; outside coverage fails
+  attenuation_db_per_km:
+    - {wavelength_nm: 1540.0, value: 0.32, basis: course_input, source: prov-vendorx}
+    - {wavelength_nm: 1560.0, value: 0.34, basis: course_input, source: prov-vendorx}
+  chromatic_dispersion_ps_nm_km:
+    - {wavelength_nm: 1550.0, value: 4.5, basis: course_input, source: prov-vendorx}  # SIGNED
+pmd_coefficient: null
+effective_area_m2: null
+nonlinear_parameters: {}
+validity_conditions:
+  - "SYNTHETIC documentation example; invented values; not normative, not a real product"
+provenance:
+  - id: prov-vendorx
+    source_type: synthetic
+    title: "Vendor X SMF worked example (PROFILES.md)"
+    extraction_note: "invented study values for documentation; proves data-only profile addition; not a real fiber"
+    access_date: "2026-12-28"
+    sha256: null
+limitations:
+  - "synthetic worked example; values are invented; not normative and not vendor data"
+extensions: {}

@@ -3,7 +3,7 @@
 **Task ID:** TASK-LE-007-system-test-campaign
 **Owner agent:** A5 (independent-verification subagent). Execution support: A2/A3/A4. Approval: A0.
 **Dependencies:** TASK-LE-003..006
-**Status:** PENDING
+**Status:** COMPLETE — 2026-12-28 `./engineering/tests/run_all.sh` exit 0 (445 passed, 2 skipped, 3 strict xfailed; simulator/QoT execution BLOCKED with exact environment reasons). Evidence `engineering/evidence/implementation/LE-007-system-test-campaign.md`, `LE-007-findings.md`, `*-test-report.txt`, `simulator-integration-report.md`. Two MEDIUM boundary defects (F-LE007-01/02) queued for A2 remediation + A5 XFAIL conversion (TASK-LE-007-R1) before final acceptance.
 
 ## Writable paths (exclusive)
 - `engineering/tests/{golden,properties,scenarios}/`, `engineering/tests/fixtures/golden/`

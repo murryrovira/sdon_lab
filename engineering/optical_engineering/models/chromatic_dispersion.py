@@ -26,7 +26,12 @@ Frozen formula conventions (each is a COURSE convention, documented in
 Null semantics (CONTRACTS.md §5.1, amendment A0-5): null = "not provided",
 never zero. A null edge length makes ``D_total_ps_nm`` null (partial sums are
 not reported) while length-free per-km forms still compute; a null spectral
-width makes broadening and every Δλ-dependent reach null.
+width makes broadening and every Δλ-dependent reach null. A validated scenario
+with ``spectral_width_nm == 0.0`` or ``bit_rate_gbps == 0.0`` (scenario.py
+``minimum=0.0``) likewise leaves the dependent forms null with a
+``non_physical_value:`` reason rather than raising a length-prefixed error;
+the pure cores still reject non-positive arguments directly with
+``UnitError`` (frozen boundary semantics).
 """
 
 from __future__ import annotations
@@ -198,6 +203,36 @@ def calculate_dispersion(scenario, catalog) -> DispersionResult:
     operating_point = scenario.operating_point
     width_nm = operating_point.get("spectral_width_nm")
     rate_gbps = operating_point.get("bit_rate_gbps")
+    # Preserve frozen invalid-unit rejections even for directly constructed
+    # scenarios: NaN / inf / bool / negative values are never silently skipped.
+    if width_nm is not None:
+        width_nm = check_number(
+            width_nm, "operating_point.spectral_width_nm", minimum=0.0
+        )
+    if rate_gbps is not None:
+        rate_gbps = check_number(
+            rate_gbps, "operating_point.bit_rate_gbps", minimum=0.0
+        )
+
+    # scenario.py accepts 0.0 for spectral width / bit rate (minimum=0.0). Zero
+    # has no finite course-form limit (Δλ in the numerator of sigma, denominator
+    # of 440/(B·Δλ·|D|)); report not_evaluated with correctly prefixed reasons
+    # (§8 non_physical_value:) rather than crashing with a length-prefixed error.
+    zero_inputs = tuple(
+        name
+        for name, value in (
+            ("operating_point.spectral_width_nm", width_nm),
+            ("operating_point.bit_rate_gbps", rate_gbps),
+        )
+        if value == 0.0
+    )
+    for name in zero_inputs:
+        reasons.append(
+            f"non_physical_value: {name} is 0.0 — dispersion forms depending on it "
+            "not_evaluated (zero has no finite course-form limit)"
+        )
+    width_positive = width_nm is not None and width_nm > 0.0
+    rate_positive = rate_gbps is not None and rate_gbps > 0.0
 
     per_edge: list[dict] = []
     pairs: list[tuple[float | None, float | None]] = []
@@ -236,13 +271,14 @@ def calculate_dispersion(scenario, catalog) -> DispersionResult:
     d_total = signed_dispersion_total_ps_nm(pairs)
 
     sigma_ps: float | None = None
-    if d_total is not None and width_nm is not None:
+    if d_total is not None and width_positive:
         sigma_ps = gaussian_broadening_ps(d_total, width_nm)
-    elif d_total is not None:
+    elif d_total is not None and width_nm is None:
         reasons.append(
             "missing_input: operating_point.spectral_width_nm not provided — "
             "pulse broadening not_evaluated (never invented)"
         )
+    # width_nm == 0.0: reason already recorded above; sigma stays None.
 
     # Course reach + A0-3 inverse: uniform-D rule (frozen field semantics).
     dispersions = [
@@ -274,7 +310,7 @@ def calculate_dispersion(scenario, catalog) -> DispersionResult:
         )
 
     lmax_km: float | None = None
-    if uniform_d is not None and width_nm is not None and rate_gbps is not None:
+    if uniform_d is not None and width_positive and rate_positive:
         lmax_km = dispersion_reach_km(rate_gbps, width_nm, uniform_d)
 
     total_length_km: float | None = None
@@ -282,13 +318,14 @@ def calculate_dispersion(scenario, catalog) -> DispersionResult:
         total_length_km = sum(edge.length_km for edge in scenario.edges)
 
     max_rate_gbps: float | None = None
-    if uniform_d is not None and width_nm is not None and total_length_km is not None:
+    if uniform_d is not None and width_positive and total_length_km is not None:
         max_rate_gbps = max_bit_rate_gbps(total_length_km, width_nm, uniform_d)
 
-    # Feasibility: only against a declared pulse-broadening budget.
+    # Feasibility: only against a declared pulse-broadening budget (and never
+    # feasible while a zero operating-point input leaves a reach form unevaluated).
     budget = scenario.dispersion_budget or {}
     permitted_ps = budget.get("max_pulse_broadening_ps")
-    if sigma_ps is not None and permitted_ps is not None:
+    if sigma_ps is not None and permitted_ps is not None and not zero_inputs:
         status = STATUS_FEASIBLE if sigma_ps <= permitted_ps else STATUS_INFEASIBLE
         if status == STATUS_INFEASIBLE:
             reasons.append(
@@ -298,7 +335,10 @@ def calculate_dispersion(scenario, catalog) -> DispersionResult:
     else:
         status = STATUS_INDETERMINATE
         if sigma_ps is None:
-            if not any(reason.startswith("missing_input") for reason in reasons):
+            if not any(
+                reason.startswith(("missing_input", "non_physical_value"))
+                for reason in reasons
+            ):
                 reasons.append(
                     "missing_input: dispersion impairment not fully evaluated — "
                     "feasibility not_evaluated"

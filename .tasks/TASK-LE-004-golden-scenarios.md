@@ -8,7 +8,7 @@ golden DERIVATION starts immediately from plan §Phase-4 inputs (no code depende
 **Status:** WAVE 1 (independent golden derivation) COMPLETE 2026-12-21 —
 `engineering/tests/fixtures/golden/{DERIVATION.md,expected-values.json,derive_golden.py}` (fixture self-check PASS exit 0).
 All plan-stated values MATCH except T2.3-P4 "350 km gain = 135.9 dB" → UNRECONCILABLE (A0 ruling R-LE004-1 below).
-WAVE 2 (pytest authoring against live API) PENDING — after LE-003.
+WAVE 2 (pytest authoring against live API) COMPLETE 2026-12-21 — G4 PASS (`python3 -m pytest engineering/tests/golden -q` → 67 passed, exit 0; A0 re-verified 2026-12-28). Evidence `engineering/evidence/implementation/LE-004-golden-scenarios.md`.
 
 ## A0 rulings (2026-12-21, on A5 wave-1 findings)
 - **R-LE004-1 (F-A5-1, HIGH):** RATIFIED. 135.9 dB is recorded as a flagged course claim with A5's candidate list; never a derived result. The 0.9 dB shortfall is asserted ONLY against that stated claim (plan §12.4 requires exactly this flag). Engine computes required gain from the declared policy; the scenario note + report warning carry the claim-vs-computation gap.

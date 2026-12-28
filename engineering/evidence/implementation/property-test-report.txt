@@ -1,0 +1,104 @@
+LE-007 — Property, sensitivity and reproducibility test report
+==============================================================
+UTC captured: 2026-12-28T16:06:40Z
+Repository:   /workspaces/sdon_lab  HEAD 09e0eddc292f0887de9292da94e14a83a1279f89
+Runtime:      Python 3.12.16, pytest 9.2.0, PyYAML 6.0.5
+PATH:         export PATH="/tmp/opencode/le-venv/bin:$PATH"
+Tolerance:    rel 1e-9 (frozen arithmetic tolerance, CONTRACTS §11).
+Method:       deterministic parameter sweeps over REAL landed scenarios, using
+              dataclasses.replace / in-memory document mutation and temporary
+              COPIES of engineering/profiles under tmp_path. No implementation
+              edit; no landed YAML/profile edited; no external dependency added.
+
+1. Exact commands and outcomes
+------------------------------
+$ python3 -m pytest engineering/tests/properties -q
+........................................................................ [ 81%]
+................                                                         [100%]
+88 passed in 4.76s
+EXIT CODE: 0   PASS=88 FAIL=0 SKIP=0 XFAIL=0 ERRORS=0
+
+Files:
+  engineering/tests/properties/property_helpers.py  (shared builders; not collected)
+  engineering/tests/properties/test_monotonic_invariants.py  (78 passed)
+  engineering/tests/properties/test_reproducibility.py       (10 passed)
+
+2. Plan §9.4 invariant coverage (all 11 invariants)
+---------------------------------------------------
+1. attenuation up -> attenuation reach not increased:
+   test_attenuation_up_monotone_decreases_attenuation_reach (alpha 0.25..0.50 dB/km,
+   derived L=(17-1.4)/(alpha+0.05+0.02)), plus 7-point strictly decreasing sweep
+   test_attenuation_sweep_is_strictly_non_increasing.
+2. connector/splice/splitter loss up -> received power & residual margin not increased:
+   connector loss 0.6..1.5 dB (derived physical 21.6+7c, residual 4.4-7c), 5-point
+   monotone sweep; splice loss 0.1..0.5 dB (6*splices, residual 1.4-6s); splitter
+   explicit per-output loss 9..12 dB via temp catalog copy (2 outputs, residual
+   18.2-2L, ideal 10*log10(8) never added), 5-point monotone sweep.
+3. Tx power up -> margin not reduced: PT -4..5 dBm, derived residual = PT+0.2 dB.
+4. more sensitive Rx -> budget not reduced: sensitivity -25..-40 dBm, derived
+   available = -sens, residual = -29.8 - sens.
+5. dλ up -> chromatic reach not improved: 0.02..1.0 nm, Lmax = 8.8/dλ km.
+6. |D| up -> reach not improved: D = 2..20 ps/(nm*km), Lmax = 440/|D| km;
+   limiting impairment transitions at |D| = 10.435897... as derived.
+7. signed DCF reduces residual accumulated dispersion: D_total = 17*20 - 80*L_dcf
+   (L_dcf 0..4.25 km -> 340..0 ps/nm); forbidden abs-per-segment sum 680 ps/nm
+   asserted as non-cancelling; compensation solver checked against 17.2794117647 km
+   SMF / 3.671875 km DCF.
+8. changing profile changes outputs only through changed properties: identical
+   numeric properties under a renamed data-only profile -> identical numeric
+   results (only provenance profile_ids/hashes differ); one attenuation edit
+   0.30 -> 0.35 dB/km at 10 km changes only +0.5 dB loss/margin, leaving
+   dispersion, PMD and their provenance resolved dispersion/PMD traces identical.
+9. reordering independent passive losses leaves total path loss unchanged: all
+   6 permutations of three other_passive entries -> 29.8 dB physical, -29.8 dBm
+   received, -3.8 dB residual; series fiber-span order reversal also checked.
+10. adding a 3R resets only declared impairment types: profile-declared
+    ['chromatic_dispersion'] echoed in assumptions; EDFA never resets dispersion;
+    widening resets_impairments in a temp catalog copy widens only the declared
+    set; no silent arithmetic reset of dispersion or PMD (v1 limitation).
+11. changing a non-limiting parameter must not flip limiting impairment:
+    spectral width sweep (0.02..0.2 nm) keeps attenuation-limiting on G.652B@1310
+    (dispersion 110..1100 km >> 33.191 km); equipment aging sweep (0..5 dB) keeps
+    chromatic-dispersion-limiting at 100 Gbps on G.655 (8.8 km << attenuation).
+
+Separate constraints (plan §5.6): PMD threshold sweep (None / 4.2 / 0.42 / 0.0 ps)
+verifies L_pmd = (threshold/0.1)^2 = 1764 / 17.64 / 0 km, not_evaluated without a
+threshold, and independent limiting-impairment competition with attenuation
+(42.162 km) and chromatic dispersion (88 km).
+
+Unit / conversion / wavelength-resolution checks (plan §9.1/§9.2):
+  exact/interpolated/absent resolution at 1300/1550/1400 nm on course-g652,
+  out-of-coverage rejection at 1279.9/1580.1/900 nm, interpolation_undeclared
+  rejection, dimensional guards (NaN/inf/bool/negative-length -> UnitError prefixes),
+  unknown_unit rejection, stale fiber profile schema version rejection.
+
+3. Plan §9.8 reproducibility checks (test_reproducibility.py)
+--------------------------------------------------------------
+* Byte-identical canonical JSON across repeated runs for all 12 scenarios x all
+  applicable calculators, excluding ONLY provenance.timestamp_utc (and
+  generated_utc in the `all` envelope); 72 result pairs compared.
+* Result manifest verified on every result: scenario_sha256 = sha256 of canonical
+  source document; profile_sha256 / component_profile_sha256 = sha256 of raw YAML
+  bytes; engine_version = 1.0.0; formula_id@model_version list; resolved_inputs
+  (resolution traces); assumptions/warnings; UTC timestamp; canonical units map.
+* Single profile value edit (course-g655-1550 attenuation 0.35 -> 0.36 dB/km)
+  changes profile_sha256, resolved_inputs attenuation trace and +7.0 dB fiber
+  loss on a 700 km route while scenario_sha256 stays unchanged.
+* Stale/missing fiber, component and scenario schema versions and missing catalog
+  root fail clearly with typed errors and rule-class prefixes (`unsupported_schema_version:`,
+  `missing_field:`); CLI exit 2 on missing `--catalog`.
+* Markdown report regenerated from stored input JSON + stored result JSON via
+  presentation-only `render_report` with NO calculator and NO GNPy; PON values
+  25.80 dB / -25.80 dBm / 30.00 dB / FEC 0.20 & 4.20 dB reproduced; no simulator
+  labels present.
+* No unrecorded defaults: all 12 scenarios checked for full §5.9 envelope, explicit
+  FEC handling (ambiguous -> both interpretations + warning; no FEC -> declared
+  null), null propagation for missing power/spectral inputs, no dispersion pass
+  without a declared pulse-broadening budget, no PMD pass without a threshold.
+
+4. Known warnings / deviations
+------------------------------
+No xfail in this suite. Cross-referenced open defects F-LE007-01 and F-LE007-02
+are tracked with strict xfails in engineering/tests/scenarios/ (see
+LE-007-findings.md). No tolerance was widened and no expected value was changed
+to obtain a green result.

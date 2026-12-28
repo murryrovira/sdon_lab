@@ -1,0 +1,83 @@
+LE-007 — Schema, profile, scenario-graph and negative-case validation evidence
+=============================================================================
+UTC captured: 2026-12-28T16:06:40Z
+Repository:   /workspaces/sdon_lab  HEAD 09e0eddc292f0887de9292da94e14a83a1279f89
+Runtime:      Python 3.12.16 (/tmp/opencode/le-venv/bin/python3, installed via uv),
+              pytest 9.2.0, PyYAML 6.0.5, jsonschema NOT installed (hand-rolled
+              stdlib+PyYAML validators per CONTRACTS §1).
+Environment:  OFFLINE; no Docker images; gnpy / mininet_optical / docker NOT importable.
+PATH note:    export PATH="/tmp/opencode/le-venv/bin:$PATH" for every python3 command.
+
+1. Schema/catalog suite (A1-owned, unchanged; run from repo root)
+----------------------------------------------------------------
+$ python3 -m pytest engineering/tests/catalog -q
+.........................................                                [100%]
+41 passed in 0.73s
+EXIT CODE: 0   PASS=41 FAIL=0 SKIP=0 XFAIL=0 ERRORS=0
+Covers: valid/invalid fiber & component profiles, missing/duplicate IDs, unsupported
+schema versions, missing provenance / invalid source category / missing standard
+citation, bad units / NaN / infinity / bool-as-number / negative ranges, impossible
+wavelength coverage, out-of-coverage requests, undeclared interpolation, duplicate/
+non-monotonic spectral samples, unknown profile references, identical double load.
+
+2. Schema/negative invariants independently re-verified in LE-007 suites
+-----------------------------------------------------------------------
+$ python3 -m pytest engineering/tests/properties -q -k "version or wavelength or dimensional or unit or interpolation"
+(included in the 88-test properties suite; explicit xfail-free subset)
+EXIT CODE: 0
+
+Exact negative cases asserted (frozen class + rule-class prefix, CONTRACTS §8):
+  * stale/missing fiber_profile_schema_version -> ProfileSchemaError "unsupported_schema_version:"
+    (engineering/tests/properties/test_reproducibility.py::test_stale_and_missing_fiber_schema_version_fails_clearly)
+  * stale component_profile_schema_version -> ProfileSchemaError "unsupported_schema_version:"
+  * stale/missing scenario_schema_version -> ScenarioSchemaError "unsupported_schema_version:"
+  * missing catalogue root -> ProfileSchemaError "missing_field:"; CLI exit 2
+  * out-of-coverage wavelength (1279.9 / 1580.1 / 900.0 nm on course-g652
+    coverage [1280, 1580] nm) -> WavelengthRangeError "wavelength_out_of_coverage:"
+  * bracketed wavelength with interpolation declared null -> WavelengthRangeError
+    "interpolation_undeclared:"; exact declared points remain resolvable
+  * bad numeric inputs (NaN, +inf, bool, negative length) -> UnitError
+    "nan_value:" / "infinity_value:" / "bool_as_number:" / "negative_length:"
+  * unknown unit string -> UnitError "unknown_unit:"
+  * scenario graph negatives -> RouteError "dangling_node:" / "duplicate_edge:" /
+    "cycle_not_allowed:" / "endpoint_mismatch:" / "route_disconnected:"
+  * unknown fiber/component reference -> UnknownProfileReferenceError
+    "unknown_fiber_profile:" / "unknown_component_profile:"
+  * invalid edge length (-1, 0, True, NaN, inf) -> ScenarioSchemaError
+    "impossible_range:" / "bool_as_number:" / "nan_value:"
+  * invalid calculation_policy / scenario_id -> ScenarioSchemaError
+    "invalid_policy:" / "invalid_id:"
+
+3. Combined scenario + properties suites (LE-007-owned)
+------------------------------------------------------
+$ python3 -m pytest engineering/tests/properties -q
+88 passed in 4.76s
+EXIT CODE: 0
+
+$ python3 -m pytest engineering/tests/scenarios -q
+....................xx......x........                                    [100%]
+34 passed, 3 xfailed in 1.64s
+EXIT CODE: 0
+XFAIL count = 3 (strict, documented open defects F-LE007-01 and F-LE007-02;
+see engineering/evidence/implementation/LE-007-findings.md). XFAIL tests are
+NOT counted as passed.
+
+4. Wavelength resolution derivation (independently checked)
+-----------------------------------------------------------
+course-g652: coverage [1280, 1580] nm; interpolation linear;
+attenuation point (1300 nm, 0.4 dB/km); dispersion points (1300 nm, 3.0) and
+(1550 nm, 20.0) ps/(nm*km).
+  * 1300 nm -> attenuation exact 0.4, dispersion exact 3.0
+  * 1550 nm -> attenuation absent (A0-2), dispersion exact 20.0
+  * 1400 nm -> dispersion linear_interpolation 3 + (20-3)*(1400-1300)/(1550-1300)
+               = 9.8 ps/(nm*km); attenuation absent (single point, no extrapolation)
+
+5. Known warnings / deviations
+------------------------------
+* D1 (medium, F-LE007-02): scenario.py:246-269 accepts spectral_width_nm=0.0 and
+  bit_rate_gbps=0.0, but models/chromatic_dispersion.py rejects them at calculation
+  time with UnitError "negative_length:" (a length-specific prefix for a non-length
+  quantity). Strict xfail assertions record the expected correct behaviour.
+* D2 (info): jsonschema is absent; schemas/*.schema.json are documentation-grade
+  and runtime validation is hand-rolled (contract-permitted, CONTRACTS §1).
+* No implementation, schema, profile or scenario file was modified by LE-007.

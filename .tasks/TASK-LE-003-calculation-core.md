@@ -3,7 +3,7 @@
 **Task ID:** TASK-LE-003-calculation-core
 **Owner agent:** A2 (analytical-engine subagent). Independent verification: A5.
 **Dependencies:** TASK-LE-001 (contracts), TASK-LE-002 (catalog/loader API available)
-**Status:** PENDING
+**Status:** COMPLETE — 2026-12-28 A0 re-verification: `python3 -m pytest engineering/tests/unit -q` (all passed within full engineering suite 323 passed, 2 skipped, exit 0). Evidence `engineering/evidence/implementation/LE-003-calculation-core.md`.
 
 ## Writable paths (exclusive)
 - `engineering/optical_engineering/{units,results,budget,reach,compensation,repeaters}.py`

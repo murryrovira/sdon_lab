@@ -1,0 +1,56 @@
+scenario_schema_version: 1
+scenario_id: demo-vendor-x-20km
+purpose: "PROFILES.md worked example: 20 km on the synthetic Vendor X profile"
+description: >-
+  Minimal 20 km link exercising a newly added profile with ZERO calculation
+  code: route TX -> RX through one span of vendor-x-smf-1550 at 1550 nm.
+  Source citation: engineering/PROFILES.md worked example (synthetic values).
+provenance:
+  - id: prov-demo-vendorx
+    source_type: synthetic
+    title: "PROFILES.md worked example scenario"
+    extraction_note: "invented study scenario for documentation; not course material"
+    access_date: "2026-12-28"
+    sha256: null
+operating_point:
+  transmitter_power_dbm: 0.0
+  wavelength_nm: 1550.0
+  spectral_width_nm: null
+  bit_rate_gbps: null
+  receiver_sensitivity_dbm: -30.0
+  required_ber: null
+route:
+  source: TX
+  destination: RX
+  nodes:
+    - {id: TX, kind: terminal}
+    - {id: RX, kind: terminal}
+  edges:
+    - {id: span-1, from: TX, to: RX, fiber_profile_id: vendor-x-smf-1550, length_km: 20.0}
+components:
+  connectors:
+    count: 2
+    loss_db_each: 0.5
+    component_profile_id: null
+    assumed: false
+  splices:
+    policy: explicit_count
+    count: 0
+    loss_db_each: 0.0
+    reel_length_km: null
+  splitters: []
+  other_passive: []
+reserves:
+  fiber_aging_db_per_km: 0.0
+  equipment_aging_db: 0.0
+  isi_penalty_db: 0.0
+  safety_margin_db: 1.0
+fec: null
+calculation_policy: course_compatible
+dispersion_budget: null
+pmd:
+  combination_rule: uniform
+  allowable_delay_ps: null
+repeaters: []
+assumptions:
+  - "synthetic demonstration scenario; all values invented (PROFILES.md worked example)"

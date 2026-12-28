@@ -3,7 +3,7 @@
 **Task ID:** TASK-LE-002-profile-catalog
 **Owner agent:** A1 (schema-catalogue subagent). Independent review: A5 (LE-004/LE-007).
 **Dependencies:** TASK-LE-001 (frozen contracts)
-**Status:** IN PROGRESS
+**Status:** COMPLETE — 2026-12-28 A0 re-verification: `python3 -m pytest engineering/tests/catalog -q` (41 passed, exit 0) under Python 3.12.16 / pytest 9.2.0 / PyYAML 6.0.5. Evidence `engineering/evidence/implementation/LE-002-profile-catalog.md`.
 
 ## Writable paths (exclusive)
 - `engineering/schemas/` (fiber-profile.schema.json, component-profile.schema.json, link-scenario.schema.json)
