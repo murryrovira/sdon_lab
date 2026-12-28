@@ -3,7 +3,7 @@
 - **Owner:** A0 (lead architect/integrator)
 - **Date (UTC):** 2026-12-28T16:45:00Z
 - **Independent review:** A5 `LE-009-review.md` — verdict **ACCEPT** (no open CRITICAL/HIGH defect)
-- **Repo state:** HEAD `09e0edd` (branch `task-le-optical-link-engineering`), working tree contains the LE-007 remediation diffs + task/evidence updates. **Uncommitted by design** (plan §7.2 forbids agent commits; see open item F-1 below).
+- **Repo state:** merged into `main` as `ad33807` (task branch commit `50af4d3`), 2026-12-28. Working tree clean post-merge; `run_all.sh` re-verified 448 passed exit 0.
 - **Environment:** CPython 3.12.16 (`/tmp/opencode/le-venv`, pytest 9.2.0, PyYAML 6.0.5); zero Docker images; `gnpy`/`mininet_optical` not importable. Baseline drift recorded in `architecture-decisions.md` §4.
 
 ## 1. Plan §14 checklist → verified state
@@ -69,7 +69,7 @@
 
 | ID | Severity | Item | Disposition |
 |---|---|---|---|
-| F-1 | MEDIUM (process) | LE-007 remediation diffs (`budget.py`, `models/chromatic_dispersion.py`, `reach.py`) and all evidence/task updates are **uncommitted** in the working tree. | Agents are forbidden to commit (plan §7.2). **The human integrator must commit before merge**, or the two CLOSED defects regress. Acceptance is pinned to HEAD `09e0edd` + the three remediation hashes recorded in `LE-007-remediation-evidence.md` §1. |
+| F-1 | MEDIUM (process) | LE-007 remediation diffs and all evidence/task updates were **uncommitted** in the working tree. | **RESOLVED 2026-12-28:** committed as `50af4d3` on `task-le-optical-link-engineering` and merged into `main` as `ad33807` (human integrator instruction). Post-merge verification: `run_all.sh` 448 passed exit 0; 19/20 protected hashes OK. |
 | F-A5-1 | HIGH (source material, flagged by design) | T2.3 P4 "350 km gain = 135.9 dB" UNRECONCILABLE; proposed 135 dB short 0.9 dB vs the stated claim. | Not an engine defect. Ruling R-LE004-1/2 ratified: flagged claim, never derived, never marked sufficient. |
 | F-A5-7 | LOW | `exam-b-10g-g655-1550.yaml` description prose field-name misnomer; engine correct. | Carried; prose-only, zero computational impact. |
 | F-LE007-03/04 | LOW | v1 repeater limitations (fiber-loss-only gain; band/output checks null). | Documented in `limitations.md`; future model work behind `models/interfaces.py`. |
@@ -77,4 +77,4 @@
 
 ## 4. A0 acceptance
 
-**ACCEPTED** for the analytical engineering subsystem at the verified working-tree state above, conditional on F-1 being resolved by the human integrator at merge time. All gates G0–G9 passed; no critical/high open defect in formulas, units, data provenance or simulator mapping.
+**ACCEPTED** for the analytical engineering subsystem, merged into `main` as `ad33807`. All gates G0–G9 passed; no critical/high open defect in formulas, units, data provenance or simulator mapping. F-1 resolved by the commit/merge above; remaining open items are the flagged source-material claim (F-A5-1, by design) and documented LOW/INFO limitations.
