@@ -1,0 +1,31 @@
+[2026-12-28T19:22:00Z] == boot recovery preamble ==
+[2026-12-28T19:22:00Z] openvswitch already loaded; nothing to do
+[2026-12-28T19:22:00Z] warm start: stack up, ONOS responsive — cold-start doctor + up skipped
+[2026-12-28T19:22:00Z] adapter already healthy — skip up
+[2026-12-28T19:22:00Z] reconciling ledger (§7.6 restart reconciliation)
+{
+  "run_id": "reconcile-20261228192200-44e6256c",
+  "started_utc": "2026-12-28T19:22:00Z",
+  "verdict": "coherent",
+  "onos_netcfg": {
+    "expected_registrations": 4,
+    "found": 4,
+    "ok": true,
+    "detail": "4 ROADM registrations present",
+    "registrations": [
+      "rest:127.0.0.1:9001",
+      "rest:127.0.0.1:9002",
+      "rest:127.0.0.1:9003",
+      "rest:127.0.0.1:9004"
+    ]
+  },
+  "actions": [],
+  "errors": [],
+  "finished_utc": "2026-12-28T19:22:01Z"
+}
+[2026-12-28T19:22:01Z] releasing stranded ledger state (reset_live_state)
+[2026-12-28T19:22:01Z] == preamble done ==
+[2026-12-28T19:22:01Z] START E1 :: run_campaign.py --catalog EXP-P10-001 --seed 1
+RUN PASSED: evidence/runs/p10-e001-s1-20261228T192201Z
+[2026-12-28T19:22:13Z] END   rc=0 E1
+[2026-12-28T19:22:14Z] === done: e1 ===

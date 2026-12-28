@@ -1,0 +1,43 @@
+[2026-12-28T19:21:49Z] == boot recovery preamble ==
+[2026-12-28T19:21:49Z] openvswitch already loaded; nothing to do
+[2026-12-28T19:21:49Z] warm start: stack up, ONOS responsive — cold-start doctor + up skipped
+[2026-12-28T19:21:49Z] adapter already healthy — skip up
+[2026-12-28T19:21:49Z] reconciling ledger (§7.6 restart reconciliation)
+{
+  "run_id": "reconcile-20261228192149-e3bf3c3a",
+  "started_utc": "2026-12-28T19:21:49Z",
+  "verdict": "coherent",
+  "onos_netcfg": {
+    "expected_registrations": 4,
+    "found": 4,
+    "ok": true,
+    "detail": "4 ROADM registrations present",
+    "registrations": [
+      "rest:127.0.0.1:9001",
+      "rest:127.0.0.1:9002",
+      "rest:127.0.0.1:9003",
+      "rest:127.0.0.1:9004"
+    ]
+  },
+  "actions": [],
+  "errors": [],
+  "finished_utc": "2026-12-28T19:21:49Z"
+}
+[2026-12-28T19:21:49Z] releasing stranded ledger state (reset_live_state)
+[2026-12-28T19:21:49Z] == preamble done ==
+[2026-12-28T19:21:49Z] START E0 seed=1 :: run_campaign.py --catalog EXP-P10-000 --seed 1
+RUN PASSED: evidence/runs/p10-e000-s1-20261228T192150Z
+A7 REPRODUCTION (EXP-P10-000 seed 1): after all 3 seeds seal,
+  python3 experiments/campaign/analysis/e0_repeatability.py <seed1-dir> <seed2-dir> <seed3-dir>
+[2026-12-28T19:21:52Z] END   rc=0 E0 seed=1
+[2026-12-28T19:21:52Z] START E0 seed=2 :: run_campaign.py --catalog EXP-P10-000 --seed 2
+RUN PASSED: evidence/runs/p10-e000-s2-20261228T192152Z
+A7 REPRODUCTION (EXP-P10-000 seed 1): after all 3 seeds seal,
+  python3 experiments/campaign/analysis/e0_repeatability.py <seed1-dir> <seed2-dir> <seed3-dir>
+[2026-12-28T19:21:54Z] END   rc=0 E0 seed=2
+[2026-12-28T19:21:54Z] START E0 seed=3 :: run_campaign.py --catalog EXP-P10-000 --seed 3
+RUN PASSED: evidence/runs/p10-e000-s3-20261228T192154Z
+A7 REPRODUCTION (EXP-P10-000 seed 1): after all 3 seeds seal,
+  python3 experiments/campaign/analysis/e0_repeatability.py <seed1-dir> <seed2-dir> <seed3-dir>
+[2026-12-28T19:21:56Z] END   rc=0 E0 seed=3
+[2026-12-28T19:21:56Z] === done: e0 ===

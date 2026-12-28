@@ -1,0 +1,144 @@
+# Campaign 1-R execution ledger — Phase 10 (2026-12-28)
+
+Plan/authority: `experiments/campaign/PROTOCOL.md` (rev 2) + `CATALOG.yaml`
+(catalog_version 2). Execution helper: `scripts/run-phase10.sh`. Runbook:
+`experiments/campaign/RUNBOOK.md`. Run store: `evidence/runs/` (fresh in this
+checkout). Branch: `phase10-campaign-execution`.
+
+## Rulings (skill-required; each with cost-if-wrong)
+
+- Ruling 1: Campaign 1 (Dec 2026, branch `a6-campaign-exec`, worktree
+  `/workspaces/sdon_lab-wt/phase9-a6`) is COMPLETE per
+  `evidence/phase10/{CAMPAIGN-REPORT,FINDINGS,HANDOFF}.md` (161/161 sealed
+  PASSED; E3 corrected by TASK-A6-006/A7; A7 G10 review done), but its 188
+  sealed run dirs are NOT in this checkout (`git log --all -- evidence/runs`
+  empty; worktree gone). User instruction "start phase 10" in this
+  freshly-re-qualified environment = fresh full execution (Campaign 1-R)
+  producing its own evidence tree, cross-checked against the December
+  headlines. — Why: the raw evidence is missing here and the user asked to
+  start; re-execution also re-validates the whole stack post-re-qualification.
+  — Cost if wrong: ~9-11 h host time duplicating a completed campaign.
+- Ruling 2: E3 full-grid approval. The user's "start phase 10 / document all
+  results" is read as A0 approval of the full scope (December driver carried
+  the same pre-approval: "A0 pre-approved the full grid — no re-ask"). The
+  §6.1 pilot-first variance review + F-A7-4 red-flag check still run and are
+  recorded BEFORE the full grid; a red flag halts the grid, it does not get
+  waved through. — Cost if wrong: none structural; the pilot review gate is
+  preserved either way.
+- Ruling 3: ledger location. The executing-plans skill wants a git-ignored
+  scratch workspace; this repo's culture is durable committed evidence, and
+  the user asked for full documentation — so the working ledger lives in
+  `evidence/phase10-r/LEDGER.md` (committed) instead of `.superpowers/`.
+  — Cost if wrong: scratch noise becomes committed history (harmless,
+  additive).
+- Ruling 4: execution order = December driver order (E0×3, E1, E2, E3
+  pilot+full, E4×5, E6): the December order is the proven one and matches
+  stack-swap economics (E4/E6 swap the stack; E3 needs the stable canonical
+  stack last-ish). The helper's `all` subcommand enforces it. E3 pilot
+  results are reviewed before `e3` full starts.
+
+## Pre-flight scan (shared interfaces)
+
+- All experiments share ONE host stack (OVS bridge names in the shared netns;
+  C10: two mn nets cannot coexist). E4 (phase8b stack) and E6 (harness mn
+  session) swap the stack and restore the canonical adapter afterwards.
+  => STRICTLY SERIAL execution; `run-phase10.sh` holds an flock so two
+  concurrent drivers cannot race the stack. No task pairs may run in
+  parallel.
+- E1/E2 share the in-container sweep executor seam; E2 reuses E1's variant
+  artifacts. Serial order E1→E2 is the safe one (December order).
+- BD-1 (`least_loaded` in `config.SLOT_POLICIES`) and BD-2
+  (`ServiceRequest.route`, ranked `qot_aware_k`) verified PRESENT on main
+  before start (grep 2026-12-28): runner preflights will pass.
+- Campaign unit tests green this session via `experiments/tests.sh` (which
+  includes the campaign step) — 2026-12-28, exit 0.
+
+## Execution log (helper appends one line per subcommand; manual entries here)
+- 2026-12-28T19:21:38Z | help | git 8cd868e | catalog fab31d2fdba340c9 | exit 0 | log evidence/phase10-r/logs/help-20261228T192138Z.log | sealed_cells=0
+- 2026-12-28T19:21:42Z | preflight | git 8cd868e | catalog fab31d2fdba340c9 | exit 0 | log evidence/phase10-r/logs/preflight-20261228T192141Z.log | sealed_cells=0
+- 2026-12-28T19:21:42Z | preflight | git 8cd868e | catalog fab31d2fdba340c9 | exit 0 | log evidence/phase10-r/logs/preflight-20261228T192141Z.log | sealed_cells=0
+- 2026-12-28T19:21:56Z | e0 | git 8cd868e | catalog fab31d2fdba340c9 | exit 0 | log evidence/phase10-r/logs/e0-20261228T192149Z.log | sealed_cells=3
+- 2026-12-28T19:22:14Z | e1 | git 8cd868e | catalog fab31d2fdba340c9 | exit 0 | log evidence/phase10-r/logs/e1-20261228T192200Z.log | sealed_cells=4
+- 2026-12-28T19:22:27Z | e2 | git 8cd868e | catalog fab31d2fdba340c9 | exit 0 | log evidence/phase10-r/logs/e2-20261228T192218Z.log | sealed_cells=5
+
+### E0 (seeds 1-3) — sealed PASSED x3, 19:21:49-19:21:56Z
+- Reproducibility verified INDEPENDENTLY (this session, read-only diff of raw/
+  json across the 3 runs): only run-identity fields differ (request_id, seed
+  label); every physics field identical across seeds — matches December
+  headline. Runs: p10-e000-s{1,2,3}-20261228T1921*.
+- Note: raw/metrics/ and raw/qot-results/ are empty dirs; QoT result is
+  inlined in raw/e0-submit.json (qot_result_raw). Layout question for A7.
+
+### E1 (seed 1) — sealed PASSED, 19:22:01-19:22:13Z (p10-e001-s1-20261228T192201Z)
+- Layer a (offline sweep 0-8 dB): both routes feasible at EVERY level;
+  via-r2 q_margin 3.8642->3.8371 (variant degrades L-R2-R4 only — loss_coef
+  0.2->0.3 dB/km, delta-record verified); via-r3 byte-identical (does not
+  traverse the degraded span). No feasibility crossing (crossing_level_db
+  null). Matches December.
+- Derived prediction table: divergence at 8.0 dB (qot_aware_k->via-r3,
+  shortest_path->via-r2) — matches December's predicted divergence.
+- Layer b1 DEVIATION (new finding F-1R.1): policy override
+  min_q_margin_db=99.0 did NOT block; request ACTIVE. Root cause (from this
+  run's qot_evaluations rows): first mode QPSK-32GBd has detailed_rx=false ->
+  q_margin_db=null -> nulls-semantic skips the margin threshold -> passes on
+  OSNR 21.9 >= 11. The probe as designed cannot fire; a min_osnr_db override
+  would (osnr_db is present). Probe-design finding, NOT a lab defect;
+  nulls-semantic is declared behavior (orchestrator/qot_client.py §7.2).
+- Layer b2: via-r3 ACTIVE (match — December F-10.2 anomaly did NOT
+  reproduce); via-r2 ACTIVE vs expected BLOCKED_QOT (deviation recorded —
+  the expectation assumed a crossing the sweep disproves; recorded, never
+  relabeled, per executor semantics run_campaign.py:1270-1274).
+- Layer d: qot_aware_k selected R1-R3-R4 (via-r3), shortest_path selected
+  R1-R2-R4 (via-r2) — consistent with the 8 dB margin crossover
+  (via-r3 3.8426 > via-r2 3.8371 at level 8). Live selection == derived
+  prediction.
+- Side effect: b1 ACTIVE service was restored-by-reconcile at 19:22:33 and
+  released by the next preamble's reset_live_state (verified live_remaining=0
+  before E3-pilot).
+
+### E2 (seed 1) — sealed PASSED, 19:22:19-19:22:27Z (p10-e002-s1-20261228T192219Z)
+- Offline table: 5 modes x 2 routes x 5 levels; RX margins 3.86/9.14/8.18
+  byte-identical to December. QPSK-32GBd (non-RX) row KEPT this run
+  (feasible, nulls) vs December's raw_snr_tot AttributeError exclusion —
+  deviation did not reproduce; December artifacts absent, not re-derivable.
+- Live: 2 ACTIVE (QPSK-32GBd, QAM16-32GBd), 3 RX BLOCKED_QOT -> F-1R.4
+  (ADR-002 mixed-receiver 400 + release lag; mechanism in qot_evaluations
+  rows + qot/worker.py:388). Adaptive selected QPSK-32GBd (correct); the
+  recorded mismatch is F-1R.3 (e2_modes.py path_id/route key bug ->
+  predicted structurally null; Dec "6/6" unverifiable, likely degenerate).
+- Analysis written to RESULTS.md E2 section + FINDINGS.md.
+
+### E3 pilot — RUNNING (started 19:22:40Z; ~2 min/cell; 15 cells)
+- Review tooling ready: evidence/phase10-r/tools/pilot-variance-review.py
+  (identity chain R2, leak R3, warmup R4, status R5, missing R1; F-A7-4).
+- December E3 baseline = CORRECTED result (all 5 arms 0% at declared load;
+  original 100%-sp-ll headline was the 66-char-id harness artifact F-10.7,
+  remediated 6d1a280 — compact arm slug + checked_request_id preflight).
+- First sealed sp-ll cell (s1001): 50/50 accepted, 0% blocked — matches
+  corrected December; request ids 46 chars (< 64 contract cap).
+- Reproducibility tooling verified on sealed dirs (read-only):
+  `sha256sum -c SHA256SUMS` OK (E0 s1); `RunStore.verify_dir` -> (True, []);
+  `reanalyze.py <E3 cell> --derive-to /tmp` -> REANALYZE: PASS rc=0.
+- 2026-12-28T19:54:01Z | e3-pilot | git 8cd868e | catalog fab31d2fdba340c9 | exit 0 | log evidence/phase10-r/logs/e3-pilot-20261228T192232Z.log | sealed_cells=20
+
+### E3 pilot COMPLETE + §6.1 variance review — 2026-12-28T19:54-19:57Z
+- 15/15 pilot cells sealed PASSED (p10-e003-s100{1,2,3}-*/), rc=0.
+- Review tool: evidence/phase10-r/tools/pilot-variance-review.py ->
+  evidence/phase10-r/e3-pilot-review.json: verdict COMPLETE, red_flags NONE.
+  R1-R5 checks all pass: identity chain (cell.json vs dir name vs manifest)
+  on every cell; leak-checks clean; warmup exclusions 20/cell; statuses PASSED.
+- Result: ALL 5 arms block 0% on all 3 seeds (range [0.0, 0.0] per arm;
+  150 measured requests/arm; every blocking category 0).
+- F-A7-4 red-flag pattern (Dec: arm 100%-blocked while same-route sibling 0%,
+  sd=0-at-100%): ABSENT — no arm blocks at all. Zero variance at 0% blocking
+  is the expected deterministic result at this load envelope (8 slots, no
+  contention arises). Matches December's CORRECTED E3 baseline (all five arms
+  0%); the original 100% sp-ll headline remains the F-10.7 harness artifact.
+- §6.1 decision (recorded per ruling 2): FULL GRID = 30 seeds x 5 arms per
+  CATALOG v2 (no reduction). Rationale: zero-variance pilot is not grounds to
+  cut scope — the grid's value is confirming the declared envelope at scale +
+  full reproducibility evidence; user instruction "start phase 10 / document
+  all results" covers the catalog scope (December precedent: A0 pre-approved
+  the full grid). Decision by: A0-session agent (this session), 19:57Z.
+- Launch: detached `e3` (setsid nohup, no internal timeout; resume-safe via
+  sealed-cell manifest; flock held for the grid's lifetime).

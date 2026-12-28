@@ -1,0 +1,29 @@
+[2026-12-28T19:21:41Z] == boot recovery preamble ==
+[2026-12-28T19:21:41Z] openvswitch already loaded; nothing to do
+[2026-12-28T19:21:41Z] warm start: stack up, ONOS responsive — cold-start doctor + up skipped
+[2026-12-28T19:21:41Z] adapter already healthy — skip up
+[2026-12-28T19:21:41Z] reconciling ledger (§7.6 restart reconciliation)
+{
+  "run_id": "reconcile-20261228192142-1e57ad21",
+  "started_utc": "2026-12-28T19:21:42Z",
+  "verdict": "coherent",
+  "onos_netcfg": {
+    "expected_registrations": 4,
+    "found": 4,
+    "ok": true,
+    "detail": "4 ROADM registrations present",
+    "registrations": [
+      "rest:127.0.0.1:9001",
+      "rest:127.0.0.1:9002",
+      "rest:127.0.0.1:9003",
+      "rest:127.0.0.1:9004"
+    ]
+  },
+  "actions": [],
+  "errors": [],
+  "finished_utc": "2026-12-28T19:21:42Z"
+}
+[2026-12-28T19:21:42Z] releasing stranded ledger state (reset_live_state)
+[2026-12-28T19:21:42Z] == preamble done ==
+[2026-12-28T19:21:42Z] PREFLIGHT OK
+[2026-12-28T19:21:42Z] === done: preflight ===

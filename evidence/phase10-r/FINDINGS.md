@@ -1,0 +1,132 @@
+# FINDINGS — Campaign 1-R (Phase 10 re-execution, 2026-12-28)
+
+Register convention: `F-1R.n`, recorded-not-relabeled (PROTOCOL.md §4).
+December Campaign 1's register (`evidence/phase10/FINDINGS.md`, F-10.x) is
+the cross-check baseline and is NOT modified.
+
+## F-1R.1 — E1-b1 policy-override probe cannot fire the QoT-margin threshold (2026-12-28, E1 seed 1)
+
+**Observation.** E1 layer b1 submits a request with the declared policy
+override `min_q_margin_db: 99.0` (executor comment: "every candidate fails
+the QoT policy") and expects `BLOCKED_QOT`. Observed: `ACTIVE`
+(`raw/b1-blocked-qot.json`, `match: false` — recorded as a deviation, never
+relabeled; run sealed PASSED).
+
+**Root cause (from this run's own evidence, `qot_evaluations` rows
+65-67).** The first mode tried is `QPSK-32GBd`, which has
+`detailed_rx: false` in the algorithm config (`mode_detailed_rx`), so the
+QoT result carries `q_margin_db: null` (and `pre_fec_ber: null`) while
+`osnr_db`/`gsnr_db` are present. Policy evaluation is NULLS-SEMANTIC
+(`orchestrator/qot_client.py` §7.2: a declared threshold is enforced only
+when its metric is present) — a null margin SKIPS the 99.0 threshold instead
+of violating it. The request then passes on OSNR (21.91 ≥ 11.0) and
+provisions.
+
+**Classification.** Probe-design finding, NOT a lab defect: the override
+mechanism itself works (effective policy recorded in the run manifest), but
+the probe chose a threshold on a metric the chosen mode never produces.
+December's E1 report did not record a b1 deviation, so either December's
+b1 fired (behavior drift since December — worth an A7 look) or December's
+reporting missed it; this run's evidence chain is unambiguous either way.
+
+**Recommendation (for a future protocol revision, NOT applied here).** To
+exercise the margin threshold, the probe must either (a) override
+`min_osnr_db` (present for every mode) or (b) force a `detailed_rx: true`
+mode. Changing the probe mid-campaign would invalidate comparability with
+December, so Campaign 1-R records the finding as-is.
+
+**Side effect (recorded, benign).** The b1 ACTIVE service was later
+restored-by-reconcile (correlation `…-rst-85fe62fc`, 19:22:33Z) and released
+by the next preamble's `reset_live_state` (verified `live_remaining: 0`
+before E3-pilot). No spectrum leaked into subsequent cells.
+
+## F-1R.2 — E1-b2 expected-outcome table contradicts the layer-a sweep (2026-12-28, E1 seed 1)
+
+**Observation.** Layer b2 expects `via-r2 → BLOCKED_QOT` at the most-degraded
+level. Observed `ACTIVE`. The layer-a sweep (same variant models) shows
+via-r2 feasible at EVERY level 0-8 dB (q_margin 3.837 at level 8 vs policy
+threshold 0.0; `derived/feasibility-boundary.json`
+`crossing_level_db: null`). The expectation assumed a feasibility crossing
+that the declared sweep method proves does not exist inside the sweep range.
+
+**Classification.** Expectation-table error, recorded not relabeled
+(executor semantics `run_campaign.py:1270-1274`). December's F-10.2
+anomaly (via-r3 BLOCKED_QOT vs expected ACTIVE) did NOT reproduce — via-r3
+was ACTIVE as expected.
+
+## F-1R.3 — E2 adaptive cross-check has a dead prediction column (analysis key mismatch; 2026-12-28, E2 seed 1)
+
+**Observation.** `derived/adaptive-check.json`: every run has
+`predicted_first_feasible: null`; the adaptive run (selected QPSK-32GBd)
+therefore records a finding ("adaptive selection != first-feasible in
+MODE_ORDER", predicted null). December's E2 reported "6/6 checks match,
+0 findings" — the December run dirs/analysis are NOT in this checkout
+(`evidence/phase10/analysis/` has e0/e3/e3-r2/e4 only), so December's
+mechanism is unverifiable from artifacts.
+
+**Root cause (code, verifiable in this run).** `e1_sweep_executor.py` stores
+the path identity under the key `route` (= `entry["path_id"]` = "via-r2",
+e1_sweep_executor.py:106). `analysis/e2_modes.py:78` builds table rows with
+`e.get("path_id") or "-".join(e.get("path", []))` — `path_id` is never
+present, so every table row falls back to "R1-R2-R4" while live run records
+carry path "via-r2" (hardcoded, run_campaign.py:1345/1360). The
+`feasible_by_cell` lookup key (path, level) therefore NEVER matches:
+predicted is structurally always None. Two consequences:
+
+1. The adaptive-vs-first-feasible check can never match whenever the
+   adaptive run selects a real mode — this run's finding is an analysis
+   artifact, not a lab behavior deviation. (The live adaptive selection
+   QPSK-32GBd IS the first mode of MODE_ORDER and the live pipeline
+   selected it as first-feasible — behavior correct.)
+2. For the 5 fixed-mode runs, `ok = (not adaptive) or ...` is vacuously
+   True — the "match" column carries no information for them. December's
+   "6/6 match" is consistent with 5 vacuous trues + a degenerate
+   None == None adaptive comparison (if December's adaptive run also came
+   back BLOCKED_QOT with selected None), but this CANNOT be confirmed —
+   December E2 artifacts are absent.
+
+**Classification.** Analysis bug (dead code path), recorded not fixed
+mid-campaign (changing `e2_modes.py` now would break comparability; the
+fix — read `route` first — belongs to the next protocol revision). No
+impact on E3/E4/E6 (they do not use e2_modes.py).
+
+**Guard note (minor, for A7).** The worker's ADR-002 400 text embeds the
+candidate mode name, so consecutive RX-mode requests carry DIFFERENT error
+signatures and never accumulate the systematic-error burst streak
+(`_track_qot_error_burst` counts identical signatures). Correct outcome
+here (the 400s are declared physics constraints, F-1R.4), but the
+mode-in-message is a burst-guard bypass path worth a future contract note.
+
+## F-1R.4 — E2 live RX-mode submissions blocked by ADR-002 mixed-receiver constraint + release lag (2026-12-28, E2 seed 1)
+
+**Observation.** The 3 fixed-mode RX submissions (QPSK-32GBd-RX,
+QPSK-32GBd-RX-HS, QAM16-32GBd-RX) all returned BLOCKED_QOT live at level 0,
+while the offline mode-feasibility table (same run, variant worker, no live
+carriers) marks all three feasible (q_margin 3.86/9.14/8.18 dB). The DB
+`qot_evaluations` rows show the mechanism: worker HTTP 400 —
+"active carrier 191350000000000.0 has no detailed_rx while candidate mode
+… does: GNPy 3.0.1 cannot compute mixed receiver models in one spectrum
+(see ADR-002). Give all carriers detailed_rx or none."
+
+**Root cause.** The E2 executor submits the 5 fixed-mode runs sequentially
+with `hold_s=60`, releasing each ACTIVE service before the next submit
+(run_campaign.py:1349-1350) but WITHOUT waiting for the adapter/worker to
+tear down the lightpath. The first run (QPSK-32GBd, non-detailed_rx) leaves
+carrier 191.35 THz active at the moment the RX runs' QoT evaluation reaches
+the worker → ADR-002 forbids mixed receiver models in one spectrum → 400 →
+BLOCKED_QOT. The offline-vs-live divergence is therefore fully explained by
+live spectrum state, not physics: the constraint is declared (qot/worker.py:388,
+ADR-002) and the worker's behavior is correct.
+
+**Classification.** Executor sequencing finding (release-lag), recorded.
+December's E2 live RX results are unverifiable (artifacts absent); December
+reported no such blocking, but its report also never enumerated the
+fixed-mode live outcomes (the "match" column is vacuous for them, F-1R.3).
+
+**Recommendation (next protocol revision).** Between sequential fixed-mode
+submissions that change receiver class, the executor should wait for carrier
+teardown (adapter health / worker carrier-set empty) before the next
+submit, or group submissions by receiver class. NOT applied mid-campaign
+(comparability).
+
+## (placeholder — E3/E4/E6 findings appended as they arise)

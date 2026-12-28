@@ -1,0 +1,25 @@
+[2026-12-28T19:54:53Z] === run-phase10.sh ? e3 ===
+[2026-12-28T19:54:53Z] git=8cd868e7c6cd971f8f7e44feb945cf933908132c catalog_sha256=fab31d2fdba340c9 host=codespaces-c6fbf9 utc_start=2026-12-28T19:54:53Z
+[2026-12-28T19:54:53Z] == boot recovery preamble ==
+[2026-12-28T19:54:53Z] warm start: stack up, ONOS responsive — cold-start doctor + up skipped
+[2026-12-28T19:54:53Z] adapter already healthy — skip up
+[2026-12-28T19:54:53Z] reconciling ledger (§7.6 restart reconciliation)
+[2026-12-28T19:54:55Z] WARN: reconcile reported errors — reset_live_state verifies end state
+[2026-12-28T19:54:55Z] releasing stranded ledger state (reset_live_state)
+[2026-12-28T19:54:55Z] == preamble done ==
+[2026-12-28T19:54:56Z] SKIP (sealed): E3-full seed=1001 arm=0
+[2026-12-28T19:54:56Z] SKIP (sealed): E3-full seed=1001 arm=1
+[2026-12-28T19:54:56Z] SKIP (sealed): E3-full seed=1001 arm=2
+[2026-12-28T19:54:56Z] SKIP (sealed): E3-full seed=1001 arm=3
+[2026-12-28T19:54:56Z] SKIP (sealed): E3-full seed=1001 arm=4
+[2026-12-28T19:54:56Z] SKIP (sealed): E3-full seed=1002 arm=0
+[2026-12-28T19:54:56Z] SKIP (sealed): E3-full seed=1002 arm=1
+[2026-12-28T19:54:56Z] SKIP (sealed): E3-full seed=1002 arm=2
+[2026-12-28T19:54:56Z] SKIP (sealed): E3-full seed=1002 arm=3
+[2026-12-28T19:54:56Z] SKIP (sealed): E3-full seed=1002 arm=4
+[2026-12-28T19:54:56Z] SKIP (sealed): E3-full seed=1003 arm=0
+[2026-12-28T19:54:56Z] SKIP (sealed): E3-full seed=1003 arm=1
+[2026-12-28T19:54:56Z] SKIP (sealed): E3-full seed=1003 arm=2
+[2026-12-28T19:54:56Z] SKIP (sealed): E3-full seed=1003 arm=3
+[2026-12-28T19:54:56Z] SKIP (sealed): E3-full seed=1003 arm=4
+[2026-12-28T19:54:56Z] START E3-full seed=1004 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1004 --level 6

@@ -1,0 +1,57 @@
+[2026-12-28T19:22:18Z] == boot recovery preamble ==
+[2026-12-28T19:22:18Z] openvswitch already loaded; nothing to do
+[2026-12-28T19:22:18Z] warm start: stack up, ONOS responsive — cold-start doctor + up skipped
+[2026-12-28T19:22:18Z] adapter already healthy — skip up
+[2026-12-28T19:22:18Z] reconciling ledger (§7.6 restart reconciliation)
+{
+  "run_id": "reconcile-20261228192218-80b848a6",
+  "started_utc": "2026-12-28T19:22:18Z",
+  "verdict": "errors",
+  "onos_netcfg": {
+    "expected_registrations": 4,
+    "found": 4,
+    "ok": true,
+    "detail": "4 ROADM registrations present",
+    "registrations": [
+      "rest:127.0.0.1:9001",
+      "rest:127.0.0.1:9002",
+      "rest:127.0.0.1:9003",
+      "rest:127.0.0.1:9004"
+    ]
+  },
+  "actions": [
+    {
+      "kind": "restored",
+      "request_id": "p10-e001-s1-20261228T192201Z-b1",
+      "old_cid": "p10-e001-s1-20261228T192201Z-b1",
+      "new_cid": "p10-e001-s1-20261228T192201Z-b1-rst-85fe62fc",
+      "slot": 1,
+      "detail": "emulator verified (signal + rules on ['R1', 'R2', 'R4'])"
+    },
+    {
+      "kind": "stale_reservation_released",
+      "request_id": "p10-e001-s1-20261228T192201Z-b1",
+      "link_id": "L-R1-R2",
+      "slot": 1,
+      "request_state": "RESTORED"
+    },
+    {
+      "kind": "stale_reservation_released",
+      "request_id": "p10-e001-s1-20261228T192201Z-b1",
+      "link_id": "L-R2-R4",
+      "slot": 1,
+      "request_state": "RESTORED"
+    }
+  ],
+  "errors": [
+    "service p10-e001-s1-20261228T192201Z-b1: adapter PROVISIONED but emulator verify failed: emulator ROADM rules missing for ['R1', 'R2', 'R4']"
+  ],
+  "finished_utc": "2026-12-28T19:22:19Z"
+}
+[2026-12-28T19:22:19Z] WARN: reconcile reported errors — reset_live_state verifies end state
+[2026-12-28T19:22:19Z] releasing stranded ledger state (reset_live_state)
+[2026-12-28T19:22:19Z] == preamble done ==
+[2026-12-28T19:22:19Z] START E2 :: run_campaign.py --catalog EXP-P10-002 --seed 1
+RUN PASSED: evidence/runs/p10-e002-s1-20261228T192219Z
+[2026-12-28T19:22:27Z] END   rc=0 E2
+[2026-12-28T19:22:27Z] === done: e2 ===

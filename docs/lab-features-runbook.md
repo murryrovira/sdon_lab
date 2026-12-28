@@ -664,7 +664,9 @@ Supporting tools: `experiments/interruption_probe.py` implements
 duration". `experiments/campaign/` holds the Phase 10 campaign protocol
 (`CATALOG.yaml` authoritative for ids/levels/seeds/run counts;
 `PROTOCOL.md` explains; executors preflight hard and fail if surfaces are
-absent — execution is a separate dispatch). `experiments/phase11/analysis/`
+absent). Execution: `scripts/run-phase10.sh` + `experiments/campaign/RUNBOOK.md`
+(Campaign 1-R, 2026-12-28; resume-safe, per-experiment subcommands, §6.1
+pilot-review gate before the full grid). `experiments/phase11/analysis/`
 holds the phase-11 bundle builders.
 
 ### 11.2 Observability + evidence capture — `observability/`
