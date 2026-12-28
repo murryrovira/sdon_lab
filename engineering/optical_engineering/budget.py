@@ -258,18 +258,21 @@ def calculate_power_budget(scenario, catalog) -> PowerBudgetResult:
     fiber_total = 0.0
     aging_total = 0.0
     lengths_known = True
+    fiber_resolved = True  # all edge lengths AND attenuations actually resolved
     for edge in scenario.edges:
         attenuation_per_km = (
             edge.resolved.attenuation_db_per_km if edge.resolved is not None else None
         )
         if edge.length_km is None:
             lengths_known = False
+            fiber_resolved = False
             reasons.append(
                 f"missing_input: edge {edge.id!r} length_km not provided (amendment "
                 "A0-5) — fiber/aging loss not_evaluated"
             )
             continue
         if attenuation_per_km is None:
+            fiber_resolved = False
             reasons.append(
                 f"missing_input: edge {edge.id!r} fiber attenuation not resolved at "
                 f"{operating_point.get('wavelength_nm')} nm — fiber loss not_evaluated"
@@ -279,8 +282,8 @@ def calculate_power_budget(scenario, catalog) -> PowerBudgetResult:
             edge.length_km, attenuation_per_km
         )
         aging_total += edge.length_km * fiber_aging_per_km
-    fiber_loss_db_ = fiber_total if lengths_known else None
-    fiber_aging_db = aging_total if lengths_known else None
+    fiber_loss_db_ = fiber_total if fiber_resolved else None
+    fiber_aging_db = aging_total if fiber_resolved else None
 
     # --- connectors / splices / splitters / other passives ---------------------
     connectors = scenario.connectors

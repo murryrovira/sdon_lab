@@ -3,7 +3,7 @@
 **Task ID:** TASK-LE-008-documentation-evidence
 **Owner agent:** A6 (documentation-evidence subagent). Review: A0/A5.
 **Dependencies:** TASK-LE-002..007
-**Status:** PENDING
+**Status:** COMPLETE — 2026-12-28. A6 delivered README/SCHEMA/PROFILES, docs/ (FORMULAS, SIMULATOR-CAPABILITY, TESTING, MAINTENANCE), verified worked example, evidence-index/final-test-matrix/limitations/SHA256SUMS. A0 re-verified G8: worked-example validate exit 0; `run_all.sh` 448 passed exit 0; `sha256sum -c SHA256SUMS` OK.
 
 ## Writable paths (exclusive)
 - `engineering/README.md`, `engineering/SCHEMA.md`, `engineering/PROFILES.md`

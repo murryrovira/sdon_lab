@@ -1,0 +1,94 @@
+LE-007 — Golden course/exam verification report
+===============================================
+UTC captured: 2026-12-28T16:06:40Z
+Repository:   /workspaces/sdon_lab  HEAD 09e0eddc292f0887de9292da94e14a83a1279f89
+Runtime:      Python 3.12.16, pytest 9.2.0, PyYAML 6.0.5
+PATH:         export PATH="/tmp/opencode/le-venv/bin:$PATH"
+Fixture:      engineering/tests/fixtures/golden/expected-values.json (A5 wave-1,
+              independently derived from plan §5/§8; NOT modified)
+Tolerance:    rel 1e-9 for pure arithmetic, abs 0.0 for exact counts, exact
+              equality for strings / booleans / status / declared-echo values
+              (CONTRACTS §11; never widened).
+
+1. Exact commands and outcomes
+------------------------------
+$ python3 -m pytest engineering/tests/golden -q
+...................................................................      [100%]
+67 passed in 0.45s
+EXIT CODE: 0   PASS=67 FAIL=0 SKIP=0 XFAIL=0 ERRORS=0
+
+$ python3 engineering/tests/fixtures/golden/derive_golden.py
+RESULT: PASS — fixture agrees with independent re-derivation within tolerance.
+Plan-stated comparison statuses are recorded per value in the fixture
+(MATCH / MATCH-with-caveat / UNRECONCILABLE); see DERIVATION.md §9.
+EXIT CODE: 0
+
+Golden suite composition (pre-existing A5 LE-004 suite, unchanged):
+  test_golden_t23.py (20), test_golden_exams.py (12), test_golden_semantics.py (15),
+  test_golden_property_anchors.py (5), test_golden_wavelength_resolution.py (15).
+
+2. Independently derived golden anchors (source: plan §8 Phase 4, §5 formulas)
+-----------------------------------------------------------------------------
+T2.3 Problem 1 (G.652, D(1300)=3, D(1550)=20 ps/(nm*km), dλ=3 nm, B=155 Mbps):
+  Lmax(1300) = 440/(0.155*3*3)  = 315.4121863799283 km  (~315 km)
+  Lmax(1550) = 440/(0.155*3*20) = 47.311827956989255 km (~47 km)
+  P1b 50 km  = 440/(50*3*3)     = 0.9777777777777777 Gbps (~0.977 Gbps)
+  P1b 60 km variant (statement discrepancy) = 440/(60*3*3) = 0.8148148... Gbps
+T2.3 Problem 2 (50 km G.653, -3 dBm, -38 dBm, 2 km reels, 0.1 dB/splice):
+  discrete splices = 50/2 - 1 = 24 -> 2.4 dB
+  fiber 17.5 + fiber aging 2.5 = 20.0 dB; connectors 2*0.7 = 1.4 dB
+  total_allocated = 28.8 dB; residual margin = 6.2 dB
+  Lmax_dispersion = 440/(0.622*2*3) = 117.89924973204715 km (~117.9 km)
+T2.3 Problem 3 (same link at 2.5 Gbps):
+  Lmax_dispersion = 440/(2.5*2*3) = 29.333333333333332 km -> 50 km NOT feasible;
+  required dλ for 50 km = 1.173333... nm; at declared 1 nm Lmax = 58.6667 km.
+T2.3 Problem 4 + Exam V Problem 2 (700 km G.655, 2.5 Gbps, dλ=0.1 nm):
+  splice rate = 0.1/2 = 0.05 dB/km; total per-km = 0.35+0.05+0.05 = 0.45 dB/km
+  L_atten = (35-3-1-1-1.4)/0.45 = 28.6/0.45 = 63.55555555555556 km (~63.5)
+  L_dispersion = 440/(2.5*0.1*5) = 352.0 km; limiting = attenuation
+  PMD feasibility = not_evaluated (no allowable_delay_ps threshold)
+  Course half-route gain claim 135.9 dB is UNRECONCILABLE under plausible
+  conventions; proposed 2*30+3*25 = 135.0 dB is short by 0.9 dB and NEVER
+  marked sufficient (finding F-A5-1 carried forward, open for A0 ruling).
+T2.3 Problem 5 (SMF +17, DCF -80 ps/(nm*km), 10 Gbps, dλ=0.2 nm, 25 ps budget):
+  bit period = 1000/10 = 100 ps; permitted = 25 ps
+  L_smf = 25*2.35/(17*0.2) = 17.27941176470588 km (slide rounds to 20 km)
+  L_dcf = 17*L_smf/80 = 3.671875 km; signed residual = 0.0 ps/nm
+Exam B / Exam V Problem 1 (6 km PON, 7x0.6 connectors, 6x0.2 splices, 2x9 dB):
+  fiber 2.4 + connectors 4.2 + splices 1.2 + splitters 18.0 = 25.8 dB physical
+  received -25.8 dBm; available_power_budget_db 30.0; raw_margin_db 4.2
+  FEC ambiguous -> penalty residual 0.2 dB; coding_gain residual 4.2 dB;
+  overall status indeterminate (engine never picks an interpretation).
+Exam B Problem 2 (10 Gbps, G.652B@1310 vs G.655@1550, assumed 2 connectors):
+  G.652B: 0.4+0.05+0.02 = 0.47 dB/km -> 15.6/0.47 = 33.191489361702125 km;
+          dispersion 440/(10*0.1*2) = 220 km; limiting = attenuation
+  G.655:  0.3+0.05+0.02 = 0.37 dB/km -> 15.6/0.37 = 42.16216216216216 km;
+          dispersion 440/(10*0.1*5) = 88 km; limiting = attenuation
+  Connector sensitivity (0/2/4) and PMD delay at attenuation reach reported;
+  PMD feasibility not_evaluated (no stated threshold).
+
+3. Documented source ambiguities preserved (plan §12.4)
+-------------------------------------------------------
+* 60 km statement vs 50 km worked solution (T2.3 P1b): both values derived and
+  asserted; discrepancy recorded in scenario assumptions, not "corrected".
+* Ambiguous FEC = 2 dB (PON): both interpretations computed, indeterminate status.
+* Exam B connector count not stated: assumed_connector_count: 2 warning; 0/2/4
+  connector sensitivity asserted independently in LE-004 goldens and LE-007
+  property/reproducibility checks.
+* 135.9 dB half-route gain claim (T2.3 P4 / Exam V P2): flagged declared claim;
+  0.9 dB shortfall against proposed 135 dB, never marked sufficient.
+* Conflicting G.655@1550 attenuation (0.35 dB/km T2.3 P4/Exam V vs 0.30 dB/km
+  Exam B): two separate profiles (`course-g655-1550`, `course-g655-1550-exam-b`)
+  with separate provenance, each referenced by its own source's scenario (A0-11).
+* PMD coefficients in Exam B without an acceptance threshold: delay reported,
+  feasibility not_evaluated (never pass).
+
+4. Known warnings / deviations
+------------------------------
+* Source arithmetic discrepancy 135.9 dB remains open (F-A5-1, HIGH source
+  inconsistency; engine preserves and flags it as required by plan §8/§12.4).
+* F-A5-7 (LOW, prose-only): exam-b-10g-g655-1550.yaml description prose calls
+  17.0 dB "available_power_budget_db"; per A0-10 that field is PT-sens = 22.0 dB.
+  Engine behaviour is correct; both fields are asserted separately by goldens.
+* All numerical differences vs the fixture are <= 1 ULP (float operation order),
+  well inside the frozen rel 1e-9 tolerance. No golden value was modified.

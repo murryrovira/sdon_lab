@@ -1,0 +1,215 @@
+LE-007 — Full regression campaign report (plan §9.6)
+====================================================
+UTC captured: 2026-12-28T16:03:20Z .. 16:06:40Z
+Repository:   /workspaces/sdon_lab
+Baseline HEAD: 416e0a4e316a7ad323a135a24d51f506f57196a0
+Current HEAD:  09e0eddc292f0887de9292da94e14a83a1279f89 ("Pending changes exported
+              from your codespace"; task deliverables are uncommitted/untracked)
+Runtime drift vs baseline.md (recorded, not hidden):
+  * Host python3 binary was absent at session start; A0 installed CPython 3.12.16
+    via uv in /tmp/opencode/le-venv (pytest 9.2.0, PyYAML 6.0.5). Baseline had
+    Python 3.12.3, pytest 7.4.4, PyYAML 6.0.1. Every command below uses
+    `export PATH="/tmp/opencode/le-venv/bin:$PATH"`.
+  * Docker daemon runs but has ZERO images (baseline listed 2 `sdon-lab` images:
+    sdon-lab/gnpy:local 0fd483473bbd, sdon-lab/optical-emulator:local 98a09763fdf1).
+    `docker images` -> IMAGE ID DISK USAGE CONTENT SIZE EXTRA (empty).
+  * `gnpy`, `mininet_optical`, `docker`, `jsonschema` are NOT importable on host.
+
+1. Command matrix (exact commands, exit codes, PASS/FAIL/BLOCKED)
+----------------------------------------------------------------
+| # | Command | Exit | Result | Counts / exact reason |
+|---|---------|------|--------|-----------------------|
+| 1 | `./scripts/labctl topology validate topology/reference-diamond.yaml` | 0 | PASS | VALIDATE RESULT: PASS (0 errors); sha256 f639873f...; schema_version 1, diamond-v1 |
+| 2 | `python3 -m pytest topology-tests -q` | 0 | PASS | 43 passed in 0.29s |
+| 3 | `./scripts/labctl topology generate --target gnpy --out-dir /tmp/opencode/le007-regen/gnpy` | 0 | PASS | 2 artifacts, byte-identical to baseline hashes |
+| 4 | `./scripts/labctl topology generate --target mininet-optical --out-dir /tmp/opencode/le007-regen/mininet-optical` | 0 | PASS | 2 artifacts, byte-identical to baseline hashes |
+| 5 | `./scripts/labctl topology generate --target onos --out-dir /tmp/opencode/le007-regen/onos` | 0 | PASS | 1 artifact, byte-identical to baseline hash |
+| 6 | `sha256sum -c engineering/evidence/implementation/baseline-hashes.txt` | 1 | PASS with documented drift | 19/20 OK; ONLY `scripts/labctl` FAILED (intentional additive LE-005 change) |
+| 7 | `./observability/tests.sh` | 0 | PASS | PHASE9 TESTS: PASS (offline synthetic; includes 48 stdlib unit tests) |
+| 8 | `./experiments/tests.sh` | 0 | PASS | TESTS: PASS (offline; includes 48 stdlib unit tests) |
+| 9 | `python3 -m pytest orchestrator/tests -q` | 1 | PARTIAL / BLOCKED | 44 passed, 8 setup ERRORs in `test_integration.py`: `integration precondition FAILED: adapter not reachable at http://127.0.0.1:8090/api/v1 ([Errno 111] Connection refused)` |
+| 10 | `python3 -m pytest qot/tests -q` | 4 | BLOCKED | conftest import fails: `qot/worker.py:54: from gnpy.core import elements` -> `ModuleNotFoundError: No module named 'gnpy'` |
+| 11 | `python3 -m pytest engineering/tests -q -rsxX` | 0 | PASS | 445 passed, 2 skipped, 3 xfailed in 15.41s (skips & xfails NOT passes) |
+| 12 | `./engineering/tests/run_all.sh` | 0 | PASS | 445 passed, 2 skipped, 3 xfailed across 7 suites (offline) |
+| 13 | `python3 engineering/tests/fixtures/golden/derive_golden.py` | 0 | PASS | RESULT: PASS — fixture agrees with independent re-derivation |
+| 14 | `./scripts/labctl linkcalc validate engineering/scenarios/exams/exam-b-pon-6km.yaml` | 0 | PASS | VALIDATE RESULT: PASS (0 errors; validation only) |
+| 15 | `./scripts/labctl linkcalc reach engineering/scenarios/exams/exam-b-10g-g652b-1310.yaml --format json` | 0 | PASS | canonical JSON emitted; attenuation 33.191 km limiting |
+| 16 | Analytical suite with gnpy/mininet_optical/mininet/docker/onos imports forcibly blocked (see §5) | 0 | PASS | 445 passed, 2 skipped, 3 xfailed |
+
+Stack-dependent suites `adapters/onos/phase5_suite.sh` (`labctl adapter test`) and
+`orchestrator/tests/phase7_suite.sh` (`labctl orchestrate test`) remain **BLOCKED**
+for the same pre-existing reason as baseline.md Addendum A0-1 item 2: they require
+a live compose stack, ONOS adapter and QoT worker; bringing up the stack is out of
+scope for the offline engineering subsystem and was not attempted. Docker images
+are absent in this environment, so stack startup could not succeed anyway.
+
+2. Exact stdout/stderr retained — topology validation & protected hashes
+------------------------------------------------------------------------
+$ ./scripts/labctl topology validate topology/reference-diamond.yaml
+canonical topology validation: topology/reference-diamond.yaml
+  sha256: f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae
+  schema_version: 1  topology_id: diamond-v1
+  rule classes checked: duplicate_id, dangling_endpoint, invalid_port_map,
+    asymmetric_directional_link, unsupported_spectrum, amplifier_placement,
+    invalid_units_ranges, missing_provenance, unrepresentable_target_name
+VALIDATE RESULT: PASS (0 errors)
+EXIT=0
+
+$ python3 -m pytest topology-tests -q
+...........................................                              [100%]
+43 passed in 0.29s
+EXIT=0
+
+$ sha256sum -c engineering/evidence/implementation/baseline-hashes.txt
+topology/reference-diamond.yaml: OK
+topology/SCHEMA.md: OK
+topology/provenance-baseline.json: OK
+topology/validate_gnpy_load.py: OK
+models/gnpy/MANIFEST.json: OK
+models/gnpy/eqpt_config.json: OK
+models/gnpy/eqpt_config_spike.json: OK
+models/gnpy/service_templates.json: OK
+models/gnpy/spectrum_definitions.json: OK
+models/gnpy/make_eqpt.py: OK
+models/gnpy/make_manifest.py: OK
+topology/generated/gnpy/reference-diamond.network.json: OK
+topology/generated/gnpy/reference-diamond.network.provenance.json: OK
+topology/generated/mininet-optical/reference-diamond-graph.json: OK
+topology/generated/mininet-optical/reference-diamond-mn.py: OK
+topology/generated/onos/reference-diamond-inventory.json: OK
+qot/worker.py: OK
+qot/contract.py: OK
+qot/qot_result_schema.json: OK
+scripts/labctl: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+EXIT=1
+
+$ sha256sum scripts/labctl
+0af55345e4a3d72a47ec89e27db865fb909b0a87d7c2ca3764f216005f5e6364  scripts/labctl
+$ git diff --numstat 416e0a4 HEAD -- scripts/labctl
+47	0	scripts/labctl
+Documentation of intentional drift: LE-005 evidence §2 records exactly this hash
+(0af55345...), +47 insertions / 0 deletions (additive `cmd_linkcalc()`,
+`linkcalc)` dispatch case, usage text). No existing topology-v1 command semantics
+changed; every other protected hash (19/19) matches baseline exactly.
+No other protected artifact was modified (git status shows only `.tasks/TASK-LE-002..006`
+modified by their owning agents, plus LE-007-owned new files).
+
+3. Exact stdout/stderr retained — regeneration determinism
+----------------------------------------------------------
+Generation invoked with `--out-dir /tmp/opencode/le007-regen/<target>` so NO
+protected `topology/generated/**` artifact was overwritten.
+
+$ ./scripts/labctl topology generate --target gnpy --out-dir /tmp/opencode/le007-regen/gnpy
+generated target=gnpy from /workspaces/sdon_lab/topology/reference-diamond.yaml (sha256 f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae)
+  /tmp/opencode/le007-regen/gnpy/reference-diamond.network.json  sha256 29a0edd42363338fdbc4c40855f3a2b63d2478078eede7b45b52267e677e0278
+  /tmp/opencode/le007-regen/gnpy/reference-diamond.network.provenance.json  sha256 ff28be2cc2f3340fed6186c4e3dd567f19af1d0c5080393389cb08b73c0038a0
+EXIT=0
+$ ./scripts/labctl topology generate --target mininet-optical --out-dir /tmp/opencode/le007-regen/mininet-optical
+generated target=mininet-optical from /workspaces/sdon_lab/topology/reference-diamond.yaml (sha256 f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae)
+  /tmp/opencode/le007-regen/mininet-optical/reference-diamond-mn.py  sha256 abcd7f399bac9a4e0690cc139f5b3f11e4a004b1470494634f6305b7d0904810
+  /tmp/opencode/le007-regen/mininet-optical/reference-diamond-graph.json  sha256 15c8572a9eb74cda43832b947b100ea37d1e8c5c54d0320a1dbe7d7ce42a228b
+EXIT=0
+$ ./scripts/labctl topology generate --target onos --out-dir /tmp/opencode/le007-regen/onos
+generated target=onos from /workspaces/sdon_lab/topology/reference-diamond.yaml (sha256 f639873f8662c982c07ea357632845e7585e09a69015f4e4f972dd4b5a9fdfae)
+  /tmp/opencode/le007-regen/onos/reference-diamond-inventory.json  sha256 c484360f08d1a4f816132e19f5431e30d2fc6cf0f3f9e6cfba971f0fc8233936
+EXIT=0
+
+All 5 regenerated artifact hashes match baseline-hashes.txt byte-for-byte
+(29a0edd4..., ff28be2c..., 15c8572a..., abcd7f39..., c484360f...).
+
+4. Exact stdout/stderr retained — orchestrator, qot, observability, experiments
+------------------------------------------------------------------------------
+$ python3 -m pytest orchestrator/tests -q
+.....................EEEEEEEE.......................                     [100%]
+==================================== ERRORS ====================================
+ERROR at setup of test_grid_enforcement_offgrid / test_qot_infeasible_declared_policy /
+test_happy_path_active_and_cleared / test_contention_single_winner /
+test_rollback_mid_fail / test_reconcile_ghost_restore / test_reconcile_orphan /
+test_reconcile_coherent_noop
+integration precondition FAILED: adapter not reachable at
+http://127.0.0.1:8090/api/v1 (<urlopen error [Errno 111] Connection refused>).
+Run './scripts/labctl up' + './scripts/labctl adapter up' first.
+44 passed, 8 errors in 1.01s
+EXIT=1  -> 44 unit PASS; 8 integration BLOCKED (live adapter absent, pre-existing).
+
+$ python3 -m pytest qot/tests -q
+ImportError while loading conftest '/workspaces/sdon_lab/qot/tests/conftest.py'.
+qot/tests/conftest.py:24: in <module>
+    from qot.worker import sha256_file  # noqa: E402
+qot/worker.py:54: in <module>
+    from gnpy.core import elements
+E   ModuleNotFoundError: No module named 'gnpy'
+EXIT=4  -> BLOCKED (host has no gnpy by design; suite belongs inside pinned image,
+           which is absent — Docker has 0 images).
+
+$ ./observability/tests.sh
+... VALIDATOR RESULT: PASS (all valid); [PASS-NEGATIVE] 3 negative cases;
+    PROBE SELFCHECK: PASS; HARNESS SELFCHECK: PASS; Ran 48 tests OK;
+    ... PHASE9 TESTS: PASS
+EXIT=0
+
+$ ./experiments/tests.sh
+... VALIDATOR RESULT: PASS (all valid); [PASS-NEGATIVE] 3 negative cases;
+    PROBE SELFCHECK: PASS; HARNESS SELFCHECK: PASS; Ran 48 tests OK;
+    RUN_STORE SELFCHECK: PASS; sanitization CLI battery OK; normalizers OK;
+    reanalysis smoke OK; ... TESTS: PASS
+EXIT=0
+
+5. Proof analytical tests run with simulator imports blocked
+------------------------------------------------------------
+A sitecustomize.py meta_path finder was installed in the PYTHONPATH root
+(/tmp/opencode/le007-blocked/sitecustomize.py; external scratch, NOT in repo),
+raising ImportError for gnpy, mininet_optical, mininet, docker and onos in EVERY
+Python process including CLI subprocesses.
+
+$ python3 -c 'import gnpy'
+ImportError: BLOCKED_IMPORT: gnpy is unavailable in this offline verification run
+EXIT=1 (blocker self-test confirmed)
+$ python3 -c 'import optical_engineering as oe, optical_engineering.adapters as ad; print("OE OK", oe.ENGINE_VERSION, sorted(ad.ADAPTER_NAMES))'
+OE OK 1.0.0 ['gnpy', 'mininet-optical']
+EXIT=0
+$ python3 -m pytest engineering/tests -q -rsxX
+445 passed, 2 skipped, 3 xfailed in 15.41s
+EXIT=0
+$ ./engineering/tests/run_all.sh
+TOTAL 0 445 0 2 3 0 PASS ; OVERALL EXIT CODE: 0
+
+6. One-command offline runner (exact output, final run)
+------------------------------------------------------
+$ ./engineering/tests/run_all.sh
+=== LE-007 offline engineering test campaign ===
+UTC start:        2026-12-28T16:06:00Z
+Repository root:  /workspaces/sdon_lab
+Python:           Python 3.12.16
+pytest:           pytest 9.2.0
+Docker required:  NO  (adapter Docker probes skip with reason if images absent)
+
+SUITE                      EXIT   PASSED   FAILED   SKIPPED  XFAILED  ERRORS   RESULT
+----------------------------------------------------------------------------------------------------
+catalog                    0      41       0        0        0        0        PASS
+unit                       0      130      0        0        0        0        PASS
+golden                     0      67       0        0        0        0        PASS
+properties                 0      88       0        0        0        0        PASS
+scenarios                  0      34       0        0        3        0        PASS (with skips/xfails; see notes)
+cli                        0      42       0        0        0        0        PASS
+integration/adapters       0      43       0        2        0        0        PASS (with skips/xfails; see notes)
+----------------------------------------------------------------------------------------------------
+TOTAL                      0      445       0        2        3        0        PASS
+
+SKIPPED [1] engineering/tests/integration/adapters/test_adapter_docker_probe.py:79: image sdon-lab/gnpy:local not present on this host — gnpy runtime probe blocked (environment reason; the capability evidence is MANIFEST-driven and does not require the image)
+SKIPPED [1] engineering/tests/integration/adapters/test_adapter_docker_probe.py:106: image sdon-lab/optical-emulator:local not present on this host — emulator probe blocked (environment reason)
+XFAIL [3] strict documented known defects F-LE007-01 / F-LE007-02 (see LE-007-findings.md)
+UTC end: 2026-12-28T16:06:18Z
+OVERALL EXIT CODE: 0
+
+7. Known warnings / deviations
+------------------------------
+* 2 SKIPPED adapter Docker probes are environment BLOCKED, explicitly NOT passed.
+* 3 XFAILED strict assertions document two MEDIUM open engine defects discovered
+  during independent verification; see LE-007-findings.md.
+* `sha256sum -c baseline-hashes.txt` exit 1 is expected due ONLY to the documented
+  intentional additive LE-005 `scripts/labctl` change; all 19 other baseline hashes OK.
+* Pre-existing multi-tree pytest `conftest`/helper collision avoided by unique
+  helper module names in LE-007 suites (`property_helpers.py`, `graph_helpers.py`);
+  combined `pytest engineering/tests` collection verified green.

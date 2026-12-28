@@ -3,7 +3,7 @@
 **Task ID:** TASK-LE-005-cli-reporting
 **Owner agent:** A3 (cli-reporting subagent). Review: A0/A5.
 **Dependencies:** TASK-LE-003 (API), TASK-LE-004 (scenarios exist)
-**Status:** PENDING
+**Status:** COMPLETE — 2026-12-28 A0 re-verification: `python3 -m pytest engineering/tests/cli -q` (all passed within engineering suite 323 passed, 2 skipped, exit 0); `./scripts/labctl linkcalc budget` smoke PASS. Evidence `engineering/evidence/implementation/LE-005-cli-reporting.md`.
 
 ## Writable paths (exclusive)
 - `engineering/optical_engineering/{cli,report}.py`

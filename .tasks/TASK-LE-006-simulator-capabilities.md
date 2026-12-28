@@ -3,7 +3,7 @@
 **Task ID:** TASK-LE-006-simulator-capabilities
 **Owner agent:** A4 (simulation-adapters subagent). Review: A0/A5.
 **Dependencies:** TASK-LE-001 (contracts §11), TASK-LE-002 (profiles)
-**Status:** PENDING
+**Status:** COMPLETE — 2026-12-28 A0 re-verification: `python3 -m pytest engineering/tests/integration/adapters -q` (all passed; 2 Docker probes skipped with exact reason in current environment: no images present). Evidence `engineering/evidence/implementation/LE-006-simulator-capabilities.md`.
 
 ## Writable paths (exclusive)
 - `engineering/optical_engineering/adapters/`

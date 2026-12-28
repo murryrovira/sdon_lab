@@ -445,7 +445,7 @@ def _dispersion_constraint(
         missing = [
             reason
             for reason in dispersion.status_reasons
-            if reason.startswith("missing_input")
+            if reason.startswith(("missing_input", "non_physical_value"))
         ]
         reasons.extend(missing or ["dispersion reach not evaluated"])
         return (
