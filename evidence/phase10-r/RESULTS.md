@@ -170,9 +170,48 @@ Artifacts: `evidence/phase10-r/analysis/e3/` — blocking-breakdown.csv,
 blocking-curves.json, latency-percentiles.json, utilization.json,
 request-results-rollup.csv (+ provenance sidecars; RUNS=150).
 
-## E4 — EXP-P10-004 fiber cut & restoration — PENDING
+## E4 — EXP-P10-004 fiber cut & restoration — SEALED PASSED 5/5
 
-Seeds 1-5. (pending)
+Seeds s1-s5 (run-identity labels; no RNG — 5 independent physical runs, fresh
+phase8b stack each). Cut link L-R2-R4 (F-P8-001, WSS cross-connect removal),
+single affected service T-R1→T-R4 slot 1 QPSK-32GBd. A5 criteria R-1..R-3.
+
+**Outcome: 5/5 restoration success (success_rate 1.0).** Median total
+restoration time **38 056.7 ms** (probe quantization ±100 ms, DD §3.2).
+
+Seed 1's FIRST attempt FAILED (rc=1, dir `p10-e004-s1-20261229T123836Z`,
+preserved) — root cause F-1R.6 (a stranded E1 service row re-activated by the
+preamble reconcile poisoned the restore QoT snapshot with a duplicate
+191.35 THz frequency). Fixed in tooling (commit `f843230`), fix verified live,
+seed 1 re-run PASSED (`p10-e004-s1-20261229T125439Z`). The FAILED dir is
+never counted (sealed_cells.py counts PASSED only) and never relabeled.
+
+### Interval distribution (median ms; 1-R vs December CORRECTED)
+
+| interval | 1-R median | Dec median | delta |
+|---|---|---|---|
+| computation | 0.154 | 0.124 | +0.030 |
+| detection | 500.341 | 500.389 | −0.048 |
+| interruption_probe | 715.589 | 612.485 | +103.1 |
+| provisioning | 37 451.635 | 37 450.542 | +1.093 |
+| **total** | **38 056.703** | **38 050.989** | **+5.714** |
+
+The dominant term (provisioning, ~37.45 s) reproduces within **1.1 ms**;
+detection within 0.05 ms (500 ms probe cadence); total within **5.7 ms** —
+deep inside the ±100 ms probe quantization. The only notable difference is
+`interruption_probe` (+103 ms ≈ one probe-quantization step): a probe-edge
+timing artifact, not a real restoration delay (total and provisioning match).
+`path_stretch`: null in both campaigns (the driver does not report it — DD
+§2.3; never fabricated).
+
+**December cross-check: EXACT** — 5/5 success and median 38 051 ms both
+reproduce (Δ 5.7 ms).
+
+Canonical dirs: `p10-e004-s1-20261229T125439Z` … `s5-20261229T130747Z`
+(5 dirs) + the preserved FAILED `p10-e004-s1-20261229T123836Z`.
+Analysis: `evidence/phase10-r/analysis/e4/` — restoration-timeline.csv,
+restoration-distribution.json, restoration-summary.json (+ provenance
+sidecars; SUCCESS RATE 1.0 over 5 runs).
 
 ## E6 — EXP-P10-006 model consistency & sensitivity — PENDING
 
@@ -186,5 +225,54 @@ Seeds 1-5. (pending)
 
 ## Reproducibility statement
 
-(to be finalized: integrity verify + reanalysis spot-checks + the exact
-reproduction commands, per RUNBOOK.md §7)
+**Campaign identity.** Branch `phase10-campaign-execution`, HEAD
+`FINAL-COMMIT-SHA` (key commits: `6ad7262` deliverables+E0-E2+pilot,
+`c7b4039` reboot-1 checkpoint, `00dbf06` reboot-2 checkpoint,
+`4e25230` E3 grid+cross-check, `f843230` F-1R.6 tooling fix). Authority:
+`experiments/campaign/PROTOCOL.md` rev 2 + `CATALOG.yaml` v2 (catalog
+sha256 prefix `fab31d2fdba340c9`, recorded in every helper log header).
+
+**One command per run.** Every cell is
+`python3 experiments/campaign/run_campaign.py --catalog <ID> --seed <n>
+[--level <E> --routing <R> --spectrum <S>]`. The helper
+(`scripts/run-phase10.sh`) adds only the recovery preamble, resume
+inventory, and driver lock — the protocol contract is unchanged.
+
+**Integrity.** Every sealed run dir carries `SHA256SUMS`; verify with
+`sha256sum -c SHA256SUMS` inside the dir or
+`python3 -c "from observability.run_store import RunStore; print(RunStore.verify_dir('<dir>'))"`.
+Verified this campaign: the 3 reboot-rerun E3 cells (s1030 arms 2-4) return
+`(True, [])`; the killed-pre-finalize dirs correctly report missing
+SHA256SUMS (unsealed, preserved, never counted).
+
+**Reanalysis from sealed dirs alone.**
+`python3 observability/analysis/reanalyze.py <run-dir>` re-derives + verifies
+per dir. Campaign rollups: `e3_blocking.py` over the 150 sealed E3 dirs
+(RC=0, RUNS=150, unknown-category findings 0) ->
+`evidence/phase10-r/analysis/e3/` with provenance sidecars pinning every
+input sha256. Spot-check: re-derivation over 2 dirs reproduced per-run values
+identically (PASS). E4/E6 rollups use the same versioned scripts
+(`e4_restoration.py`, `e6_crossmodel.py`) with sidecars.
+
+**Wholesale reproduction.** `git checkout FINAL-COMMIT-SHA`, then
+`./scripts/run-phase10.sh all` (+ §6.1 pilot review) `&& e3 && e4 && e6`,
+then diff the sealed dirs' physics fields against the December headlines in
+`evidence/phase10/CAMPAIGN-REPORT.md`. The system is deterministic: exact
+equality is expected for physics fields; wall-time fields (setup latency,
+restoration intervals) carry host-timing jitter (December F-10.1; 1-R F-1R.5c
+records a uniform +0.18 s latency shift vs December on 4/5 E3 arms).
+
+**Environment notes (host-dependent, documented).** Python 3.12.3; OVS kernel
+modules do NOT survive machine restarts — the helper preamble reloads them
+(`scripts/host/load-ovs-kernel-modules.sh`) and re-boots the compose stack
+(ONOS health ~9 min cold). Known upstream-broken at this pin: mnoptical REST
+`/rules?node=X` (HTTP 500) — use `labctl emulation dump rules` (adapter
+`rules_source: model.switch_table`). Reboots mid-cell leave unsealed dirs —
+preserved, never counted, identities re-run with fresh ids (1-R survived 2
+machine reboots + 1 in-cell HALT this way; zero evidence lost).
+
+**Analytical vs simulated scope.** All QoT physics is GNPy pinned 3.0.1
+(identity-verified worker); the E6 mn side and all live provisioning are
+Mininet-Optical/OpenFlow emulation — simulated, not measured hardware.
+Course/exam numbers are course-exercise inputs, never normative ITU-T claims.
+Unsupported simulation mappings are reported explicitly, never fabricated.

@@ -1,0 +1,29 @@
+[2026-12-29T13:17:33Z] === run-phase10.sh e6  ===
+[2026-12-29T13:17:33Z] git=f84323072e8024db121eb41c56978a3423bc9564 catalog_sha256=fab31d2fdba340c9 host=codespaces-c6fbf9 utc_start=2026-12-29T13:17:33Z
+[2026-12-29T13:17:33Z] == boot recovery preamble ==
+[2026-12-29T13:17:33Z] openvswitch already loaded; nothing to do
+[2026-12-29T13:17:33Z] warm start: stack up, ONOS responsive — cold-start doctor + up skipped
+[2026-12-29T13:17:33Z] adapter already healthy — skip up
+[2026-12-29T13:17:33Z] reconciling ledger (§7.6 restart reconciliation)
+{
+  "run_id": "reconcile-20261229131733-f0a8a207",
+  "started_utc": "2026-12-29T13:17:33Z",
+  "verdict": "coherent",
+  "onos_netcfg": {
+    "expected_registrations": 4,
+    "found": 4,
+    "ok": true,
+    "detail": "4 ROADM registrations present",
+    "registrations": [
+      "rest:127.0.0.1:9001",
+      "rest:127.0.0.1:9002",
+      "rest:127.0.0.1:9003",
+      "rest:127.0.0.1:9004"
+    ]
+  },
+  "actions": [],
+  "errors": [],
+  "finished_utc": "2026-12-29T13:17:33Z"
+}
+[2026-12-29T13:17:33Z] releasing stranded ledger state (reset_live_state)
+[2026-12-29T13:17:33Z] == preamble done ==

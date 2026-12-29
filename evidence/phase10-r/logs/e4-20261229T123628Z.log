@@ -39,3 +39,7 @@
 [2026-12-29T12:36:30Z] WARN: reconcile reported errors — reset_live_state verifies end state
 [2026-12-29T12:36:30Z] releasing stranded ledger state (reset_live_state)
 [2026-12-29T12:36:30Z] == preamble done ==
+[2026-12-29T12:38:36Z] START E4 seed=1 :: run_campaign.py --catalog EXP-P10-004 --seed 1
+RUN FAILED (preserved): evidence/runs/p10-e004-s1-20261229T123836Z
+[2026-12-29T12:39:43Z] END   rc=1 E4 seed=1
+[2026-12-29T12:39:43Z] HALT: E4 seed=1 exited rc=1 — root-cause before continuing (PROTOCOL.md §4/§9)

@@ -239,3 +239,37 @@ the historical report (sealed; not edited).
 - E4 re-runs from seed 1 (FAILED dir never counted; sealed_cells.py counts
   PASSED only). Re-run records fixed git SHA; failed run's header records
   pre-fix SHA. Both preserved.
+- 2026-12-29T12:50:04Z | status | git 4e25230 | catalog fab31d2fdba340c9 | exit 0 | log evidence/phase10-r/logs/status-20261229T124345Z.log | sealed_cells=155
+- 2026-12-29T12:52:13Z | status | git 4e25230 | catalog fab31d2fdba340c9 | exit 0 | log evidence/phase10-r/logs/status-20261229T124345Z.log | sealed_cells=155
+
+### Cross-check targets (December authority artifacts, verified present)
+- E4: evidence/phase10/analysis/e4/restoration-summary.json — success_rate
+  1.0 (5/5), total_ms_median 38050.989; distribution: detection median
+  500.389 ms, computation 0.124 ms, interruption_probe 612.485 ms.
+- E6: evidence/phase11/bundle/derived/g11-e6/cross-model-residuals.csv —
+  baseline/via-r2/bidirectional/QPSK-32GBd-RX: osnr_residual -5.620437 dB,
+  gsnr_residual -5.074682 dB (gnpy 21.9056/21.7243; mn 27.526/26.799).
+  Report table and JSON AGREE for E6 (contrast F-1R.5 E3 table). December E6
+  run dirs absent from evidence/runs (gitignored) but preserved payload-only
+  in the Phase-11 bundle incl. canonical p10-e006-s1-20261219T181958Z.
+- E4 re-run launched 12:5xZ (PID 50359): fixed reset must release the
+  stranded E1 b1 service row (only active/degraded row; 0 live reservations)
+  and pass BOTH gates. FAILED seed-1 dir preserved untouched.
+- FIX VERIFIED LIVE (12:52Z): active/degraded service rows = 0 after the
+  re-run preamble; stranded E1 b1 row released via documented CLI; new
+  preamble (e4-20261229T125227Z.log) passed BOTH gates (reservations +
+  services); seed 1 re-run starting on clean store.
+- 2026-12-29T13:13:21Z | e4 | git f843230 | catalog fab31d2fdba340c9 | exit 0 | log evidence/phase10-r/logs/e4-20261229T125227Z.log | sealed_cells=160
+
+### E4 COMPLETE — 2026-12-29T13:13:21Z, 5/5 PASSED, rc=0
+- Seed 1 re-run (post-F-1R.6 fix) PASSED; seeds 2-5 PASSED. 6 e004 dirs:
+  5 PASSED (canonical s1-s5) + preserved FAILED s1 (123836Z, F-1R.6).
+- Rollup (e4_restoration.py over the 5 PASSED dirs): success_rate 1.0,
+  total_ms_median 38056.703. December cross-check EXACT: success 1.0 and
+  median 38050.989 both reproduce (delta +5.714 ms, inside +-100 ms probe
+  quantization). provisioning (dominant ~37.45 s) delta +1.093 ms; detection
+  delta -0.048 ms; interruption_probe delta +103 ms (~1 quantization step,
+  edge-timing artifact — total/provisioning match, not a real delay).
+  path_stretch null both campaigns (driver does not report; never fabricated).
+- Artifacts: evidence/phase10-r/analysis/e4/ (3 + sidecars).
+- E6 launched 13:16Z (PID 72265) — model consistency & sensitivity, ~1.5 h.

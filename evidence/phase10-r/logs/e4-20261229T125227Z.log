@@ -1,0 +1,58 @@
+[2026-12-29T12:52:27Z] === run-phase10.sh e4  ===
+[2026-12-29T12:52:27Z] git=f84323072e8024db121eb41c56978a3423bc9564 catalog_sha256=fab31d2fdba340c9 host=codespaces-c6fbf9 utc_start=2026-12-29T12:52:27Z
+[2026-12-29T12:52:27Z] == boot recovery preamble ==
+[2026-12-29T12:52:27Z] openvswitch already loaded; nothing to do
+[2026-12-29T12:52:27Z] warm start: stack up, ONOS responsive — cold-start doctor + up skipped
+[2026-12-29T12:52:27Z] adapter already healthy — skip up
+[2026-12-29T12:52:27Z] reconciling ledger (§7.6 restart reconciliation)
+{
+  "run_id": "reconcile-20261229125227-6e467f31",
+  "started_utc": "2026-12-29T12:52:27Z",
+  "verdict": "errors",
+  "onos_netcfg": {
+    "expected_registrations": 4,
+    "found": 4,
+    "ok": true,
+    "detail": "4 ROADM registrations present",
+    "registrations": [
+      "rest:127.0.0.1:9001",
+      "rest:127.0.0.1:9002",
+      "rest:127.0.0.1:9003",
+      "rest:127.0.0.1:9004"
+    ]
+  },
+  "actions": [
+    {
+      "kind": "restored",
+      "request_id": "p10-e001-s1-20261228T192201Z-b1",
+      "old_cid": "p10-e001-s1-20261228T192201Z-b1-rst-85fe62fc-rst-b804a7d8-rst-ab0aedaf-rst-2066247c-rst-0951a208-rst-07f3c97f",
+      "new_cid": "p10-e001-s1-20261228T192201Z-b1-rst-85fe62fc-rst-b804a7d8-rst-ab0aedaf-rst-2066247c-rst-0951a208-rst-07f3c97f-rst-05257ac8",
+      "slot": 1,
+      "detail": "emulator verified (signal + rules on ['R1', 'R2', 'R4'])"
+    }
+  ],
+  "errors": [
+    "event failed for p10-e001-s1-20261228T192201Z-b1 DEGRADED->RESTORING: illegal state transition RESTORED -> RESTORING",
+    "event failed for p10-e001-s1-20261228T192201Z-b1 RESTORING->RESTORED: illegal state transition RESTORED -> RESTORED"
+  ],
+  "finished_utc": "2026-12-29T12:52:29Z"
+}
+[2026-12-29T12:52:29Z] WARN: reconcile reported errors — reset_live_state verifies end state
+[2026-12-29T12:52:29Z] releasing stranded ledger state (reset_live_state)
+[2026-12-29T12:52:29Z] == preamble done ==
+[2026-12-29T12:54:39Z] START E4 seed=1 :: run_campaign.py --catalog EXP-P10-004 --seed 1
+RUN PASSED: evidence/runs/p10-e004-s1-20261229T125439Z
+[2026-12-29T12:55:45Z] END   rc=0 E4 seed=1
+[2026-12-29T12:57:53Z] START E4 seed=2 :: run_campaign.py --catalog EXP-P10-004 --seed 2
+RUN PASSED: evidence/runs/p10-e004-s2-20261229T125753Z
+[2026-12-29T12:58:58Z] END   rc=0 E4 seed=2
+[2026-12-29T13:01:08Z] START E4 seed=3 :: run_campaign.py --catalog EXP-P10-004 --seed 3
+RUN PASSED: evidence/runs/p10-e004-s3-20261229T130108Z
+[2026-12-29T13:02:14Z] END   rc=0 E4 seed=3
+[2026-12-29T13:04:27Z] START E4 seed=4 :: run_campaign.py --catalog EXP-P10-004 --seed 4
+RUN PASSED: evidence/runs/p10-e004-s4-20261229T130427Z
+[2026-12-29T13:05:33Z] END   rc=0 E4 seed=4
+[2026-12-29T13:07:46Z] START E4 seed=5 :: run_campaign.py --catalog EXP-P10-004 --seed 5
+RUN PASSED: evidence/runs/p10-e004-s5-20261229T130747Z
+[2026-12-29T13:08:52Z] END   rc=0 E4 seed=5
+[2026-12-29T13:13:21Z] === done: e4 ===

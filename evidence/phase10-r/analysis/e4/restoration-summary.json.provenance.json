@@ -1,0 +1,31 @@
+{
+ "determinism": "no clock values; sorted keys; fixed field order \u2014 sealed-dir-alone reproduction (A7)",
+ "inputs": [
+  {
+   "path": "evidence/runs/p10-e004-s1-20261229T125439Z/raw/e4-timeline.json",
+   "sha256": "f01bfab694e375a443ae348cccdf6551ba3d9839b076be03ef259593507b5096"
+  },
+  {
+   "path": "evidence/runs/p10-e004-s2-20261229T125753Z/raw/e4-timeline.json",
+   "sha256": "6c513b2a994e9c92bd997535311b6690e494763d735fb7e22c9c3a5259d765f9"
+  },
+  {
+   "path": "evidence/runs/p10-e004-s3-20261229T130108Z/raw/e4-timeline.json",
+   "sha256": "e2e6f44e0a083246c386fdebb621c5f53f0135cdafe76c49ecc140ba82f502d4"
+  },
+  {
+   "path": "evidence/runs/p10-e004-s4-20261229T130427Z/raw/e4-timeline.json",
+   "sha256": "2d0b6a1beb373184ecdcbc9f0fce6f9f53bfc7258d9e0e3365466fe59d56b0c9"
+  },
+  {
+   "path": "evidence/runs/p10-e004-s5-20261229T130747Z/raw/e4-timeline.json",
+   "sha256": "63c52073f1c59b4315b5db3d2b9cfcee00e2215d9d5e8b3e807148f297414cf8"
+  }
+ ],
+ "output": "evidence/phase10-r/analysis/e4/restoration-summary.json",
+ "schema": "campaign-derived-provenance-v1",
+ "script": {
+  "path": "/workspaces/sdon_lab/experiments/campaign/analysis/e4_restoration.py",
+  "sha256": "a5501419b586c5281937d2e4aed1d9540bc612777b44be45a8606f93c8a031c6"
+ }
+}
