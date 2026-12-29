@@ -1,0 +1,4 @@
+[2026-12-29T19:27:33Z] === run-e3-r2.sh status  (Campaign 1-R2 / E3-R2, F-1R.7 fixed driver) ===
+[2026-12-29T19:27:33Z] git=1f33ab29695a7d9702ce1f5ba27be6e0f7384888 catalog_sha256=fab31d2fdba340c9 root=evidence/phase10-r2/runs host=codespaces-c6fbf9 utc_start=2026-12-29T19:27:33Z
+[2026-12-29T19:27:33Z] == E3-R2 sealed-cell inventory ==
+[2026-12-29T19:27:33Z] E3-R2 sealed cells: 0 / 150 expected (30 seeds x 5 arms)

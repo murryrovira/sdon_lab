@@ -310,4 +310,62 @@ is equally vacuous.
    is a NEW measurement (holds enforced → true concurrency → the 8-slot ceiling
    is actually exercised), not a reproduction of December.
 
+## F-1R.8 — the fixed-driver E3 re-run is blocked by a pre-existing QoT active_spectrum limitation (2026-12-29, E3-R2 pilot seed 1001)
+
+**Observation.** The E3-R2 pilot (fixed driver, holds enforced) HALTed on its
+FIRST cell (`p10-e003-s1001-a6-qot-aware-k-first-fit-20261229T192739Z`,
+unsealed, preserved) with `SystematicQoTError`:
+`active_spectrum[1]: frequency_hz 191350000000000.0 duplicated` — 3 consecutive
+requests each failed EVERY candidate with the identical signature, tripping the
+TASK-A5-004 hard guard (correctly: a contract failure must not masquerade as a
+physics/policy BLOCKED_QOT).
+
+**Root cause (evidence: the run's own `qot_evaluations` + `services` +
+`reservations` rows in `runtime/orchestrator/orchestrator.db`).** With holds
+NOW enforced (F-1R.7 fix working — `release-log.csv` shows positive `expiry_s`
+and `release_latency_s ≈ +0.3 s`, i.e. releases happen AFTER expiry), multiple
+services are simultaneously ACTIVE. The reference-diamond has DISJOINT routes
+that reuse the same slot: e.g. a000 on `L-R1-R2`/`L-R2-R4` slot 1 and a001 on
+`L-R1-R3`/`L-R3-R4` slot 1 are both active at once, both `center_frequency_hz =
+191.35 THz` (slot 1). The link-level allocator (`first_fit_slot` →
+`is_slot_free_on_links`) correctly allows this (disjoint links, no conflict).
+BUT the QoT request's `active_spectrum` is a FLAT list of active services keyed
+only by frequency (`store.consistent_snapshot` / `active_services_snapshot`:
+one entry per active service, `frequency_hz` = the service's center
+frequency). Two active services on the same frequency → the QoT contract's
+duplicate-frequency check (`qot/contract.py:224`) fires → every candidate's QoT
+evaluation raises → `SystematicQoTError`. The worker itself builds a
+frequency-keyed `spectrum: dict[float, Carrier]` (`qot/worker.py:364-373`) that
+cannot represent two carriers at one frequency, so the contract check mirrors a
+real model limitation, not an arbitrary rule.
+
+**Why this was never seen before.** The duplicate-frequency path requires ≥2
+SIMULTANEOUSLY-active services sharing a frequency. Every prior experiment ran
+with ≤1 concurrent active service or released everything before the next QoT
+call: E1/E2/E4 ended with 0 active services; E3 was the vacuous concurrency=1
+campaign (F-1R.7). No test exercises 2 concurrent services in `active_spectrum`
+(grep: none). The F-1R.7 fix is the FIRST thing to make real spectrum
+concurrency occur, so it unmasked this pre-existing limitation. It is NOT a bug
+in the F-1R.7 driver fix (which correctly enforces holds); the driver fix is
+working as intended.
+
+**Architectural significance.** E3 as specified (real spectrum concurrency on
+the reference-diamond) is INCOMPATIBLE with the current QoT worker's flat
+frequency-keyed spectrum model + the contract's duplicate-frequency check: the
+diamond's disjoint routes legitimately reuse slots, producing duplicate
+frequencies in the active_spectrum that the model cannot represent. Resolving
+this requires a QoT-subsystem decision (ADR), NOT a silent contract edit:
+options include (a) scope active_spectrum per-link/per-route, (b) model
+multi-carrier-per-frequency in the worker, (c) restrict E3 to a topology/scenario
+where concurrent services cannot share a frequency, or (d) declare the
+single-frequency-active assumption explicit and re-scope E3. Each changes the
+QoT contract or the experiment's physical meaning — all require review.
+
+**Disposition.** E3-R2 launch STOPPED at the pilot gate (per §6.1 pilot-first,
+the gate did its job). The vacuous 1-R E3 cells stay sealed; the unsealed
+E3-R2 pilot dir is preserved. Recorded as F-1R.8; an ADR is raised for the QoT
+active_spectrum multi-service decision before any further E3-R2 attempt. The
+F-1R.7 driver fix + regression test stand (they are correct and tested); only
+the E3-R2 *execution* is blocked pending the ADR.
+
 ## (placeholder — E4/E6 findings appended as they arise)

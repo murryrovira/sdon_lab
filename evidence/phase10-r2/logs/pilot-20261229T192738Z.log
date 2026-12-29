@@ -1,0 +1,47 @@
+[2026-12-29T19:27:38Z] === run-e3-r2.sh pilot  (Campaign 1-R2 / E3-R2, F-1R.7 fixed driver) ===
+[2026-12-29T19:27:38Z] git=60a802b197e93c62127d010d8d8e48c590529bc6 catalog_sha256=fab31d2fdba340c9 root=evidence/phase10-r2/runs host=codespaces-c6fbf9 utc_start=2026-12-29T19:27:38Z
+[2026-12-29T19:27:38Z] == boot recovery preamble ==
+[2026-12-29T19:27:38Z] openvswitch already loaded; nothing to do
+[2026-12-29T19:27:39Z] warm start: stack up, ONOS responsive
+[2026-12-29T19:27:39Z] adapter already healthy — skip up
+[2026-12-29T19:27:39Z] reconciling ledger (§7.6)
+{
+  "run_id": "reconcile-20261229192739-b3d3cd05",
+  "started_utc": "2026-12-29T19:27:39Z",
+  "verdict": "coherent",
+  "onos_netcfg": {
+    "expected_registrations": 4,
+    "found": 4,
+    "ok": true,
+    "detail": "4 ROADM registrations present",
+    "registrations": [
+      "rest:127.0.0.1:9001",
+      "rest:127.0.0.1:9002",
+      "rest:127.0.0.1:9003",
+      "rest:127.0.0.1:9004"
+    ]
+  },
+  "actions": [],
+  "errors": [],
+  "finished_utc": "2026-12-29T19:27:39Z"
+}
+[2026-12-29T19:27:39Z] releasing stranded ledger state (reset_live_state)
+[2026-12-29T19:27:39Z] == preamble done ==
+[2026-12-29T19:27:39Z] START E3-R2-pilot seed=1001 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1001 --level 6
+Traceback (most recent call last):
+  File "/workspaces/sdon_lab/experiments/campaign/run_campaign.py", line 745, in e3_traffic_run
+    res = driver.submit(rid, hold_s=wl["hold_s"][i])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/sdon_lab/experiments/campaign/run_campaign.py", line 408, in submit
+    return self.pipeline.run(self.ServiceRequest(**kwargs))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/sdon_lab/orchestrator/admission.py", line 279, in run
+    return self._run_steps(req, request_id, cid, run_id, go, pre_reserve_hook)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/sdon_lab/orchestrator/admission.py", line 410, in _run_steps
+    self._track_qot_error_burst(qot_error_sig, request_id)
+  File "/workspaces/sdon_lab/orchestrator/admission.py", line 708, in _track_qot_error_burst
+    raise SystematicQoTError(
+orchestrator.admission.SystematicQoTError: systematic QoT-evaluation failure — 3 consecutive requests (latest: p10-e003-s1001-a6-qk-ff-20261229T192739Z-a006) each failed EVERY candidate with the identical error signature "ValueError: QoT request contract violation: ['active_spectrum[1]: frequency_hz 191350000000000.0 duplicated']". This is a systematic upstream contract/schema failure, NOT a per-request QoT physics/policy outcome; recording it as BLOCKED_QOT would let a harness/contract bug masquerade as a real result (campaign 1 precedent). Fix the request construction / worker contract, then re-run.
+[2026-12-29T19:28:05Z] END   rc=1 E3-R2-pilot seed=1001 arm=0
+[2026-12-29T19:28:05Z] HALT: E3-R2-pilot seed=1001 arm=0 exited rc=1 — root-cause before continuing (PROTOCOL §4/§9)

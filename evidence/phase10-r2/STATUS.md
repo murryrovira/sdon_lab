@@ -1,0 +1,70 @@
+# Campaign 1-R2 / E3-R2 — status: BLOCKED (F-1R.8 / ADR-004)
+
+**Date:** 2026-12-29. **Driver:** fixed (`run_campaign.py` `hold_expiry_abs` /
+`release_expired`, commit `1f33ab2`). **Launcher:** `scripts/run-e3-r2.sh`
+(commit `60a802b`), separate run-store root `evidence/phase10-r2/runs/`.
+
+## What this is
+
+A fixed-driver re-run of the E3 blocking grid (30 seeds × 5 arms) to recover a
+valid measurement after F-1R.7 showed the 1-R / December E3 "0/1500 blocked"
+headline was physically vacuous (hold times never enforced; true concurrency 1).
+With holds enforced, real spectrum concurrency occurs and the 8-slot ceiling is
+exercised. This is a NEW measurement, not a reproduction of December or 1-R.
+
+## Outcome: BLOCKED at the §6.1 pilot gate (first cell)
+
+The pilot (`scripts/run-e3-r2.sh pilot`) HALTed on its FIRST cell:
+
+- Run dir: `runs/p10-e003-s1001-a6-qot-aware-k-first-fit-20261229T192739Z`
+  (UNSEALED, preserved per protocol — a failed/killed dir never counts).
+- Error: `SystematicQoTError: active_spectrum[1]: frequency_hz
+  191350000000000.0 duplicated` (3 consecutive requests, every candidate,
+  identical signature → TASK-A5-004 hard-guard HALT).
+
+## Root cause (F-1R.8)
+
+With holds enforced, ≥2 services are simultaneously ACTIVE. The reference-
+diamond's disjoint routes reuse the same slot: e.g. a000 on `L-R1-R2`/`L-R2-R4`
+slot 1 and a001 on `L-R1-R3`/`L-R3-R4` slot 1 are both active at once, both
+`center_frequency_hz = 191.35 THz`. The link-level allocator correctly allows
+this (disjoint links, no conflict), but the QoT request's `active_spectrum` is a
+flat frequency-keyed list, so two same-frequency active services trip the
+contract's duplicate-frequency check (`qot/contract.py:224`); the worker's
+`spectrum: dict[float, Carrier]` (`qot/worker.py:364`) cannot represent two
+carriers at one frequency either.
+
+**Evidence** (the run's own rows in `runtime/orchestrator/orchestrator.db`):
+- `services`: a000 active slot 1, a001 released slot 1, a003 active slot 1 —
+  all `center_frequency_hz = 191350000000000.0`.
+- `reservations`: a000 on `L-R1-R2`+`L-R2-R4`; a001/a003 on `L-R1-R3`+`L-R3-R4`
+  (disjoint link sets, same slot).
+- `qot_evaluations`: a002/a004/a005 every candidate → `qot_error: ... frequency_hz
+  191350000000000.0 duplicated`.
+- `release-log.csv`: positive `expiry_s`, `release_latency_s ≈ +0.3 s` — the
+  F-1R.7 fix is working (releases happen AFTER expiry, not before).
+
+**Why never seen before:** every prior experiment ran ≤1 concurrent active
+service (E1/E2/E4 ended with 0 active; E3 was the vacuous concurrency=1
+campaign). No test exercises 2 concurrent services in `active_spectrum`. The
+F-1R.7 fix is the first to make real concurrency occur.
+
+## Disposition
+
+- The F-1R.7 driver fix + regression test **stand** (correct, tested; 53/53).
+- The vacuous 1-R E3 cells stay **sealed and untouched** (150 sealed, verified).
+- The unsealed E3-R2 pilot dir is **preserved** as evidence.
+- **ADR-004** (`docs/decisions/ADR-004-qot-active-spectrum-concurrency.md`) is
+  raised for the QoT-subsystem decision (per-link/per-route active_spectrum vs
+  multi-carrier worker model vs E3 scope concession). No contract change is made
+  silently.
+- **No E3-R2 cells are produced until ADR-004 resolves.** E3-R2 is BLOCKED —
+  not silently skipped, not force-run against a contract it violates.
+
+## Reproduce
+
+```
+bash scripts/run-e3-r2.sh preflight   # cold-boot/warm-start the stack
+bash scripts/run-e3-r2.sh pilot       # HALTs on first cell (F-1R.8) — expected until ADR-004
+bash scripts/run-e3-r2.sh status      # 0 / 150 sealed (blocked)
+```

@@ -30,6 +30,15 @@ re-run commissioned (Campaign 1-R2 / E3-R2).
 > utilization (0.57-0.73, `peak_slots`>8) is a declared-interval artifact. A
 > fixed-driver E3 re-run is commissioned as a distinct follow-on (Campaign
 > 1-R2 / E3-R2) — a NEW measurement, not a December reproduction.
+> **(4) The E3-R2 re-run is BLOCKED (F-1R.8 / ADR-004).** Its pilot HALTed on
+> the first cell: real spectrum concurrency on the reference-diamond's disjoint
+> routes yields two active services at the same frequency, which the QoT
+> worker's flat frequency-keyed spectrum model + the contract's duplicate-check
+> cannot represent (`SystematicQoTError: active_spectrum[1] frequency_hz
+> duplicated`). PRE-EXISTING QoT-subsystem limitation unmasked by the F-1R.7 fix
+> (never exercised before: every prior experiment ran ≤1 concurrent active
+> service). The F-1R.7 driver fix is correct and stands; ADR-004 is raised for
+> the QoT decision. No E3-R2 cells are produced until ADR-004 resolves.
 > **(2) December's E1/E2 run dirs were NOT absent.** The Phase-11 bundle carries
 > them (170 git-tracked files with live results, commit `cf5e4e4`, an ancestor
 > of this branch); the "absent/gone/unverifiable" statements elsewhere in this
@@ -147,7 +156,11 @@ deviation did not reproduce.
 > (true occupancy: one service). December's E3 is equally vacuous (same
 > pre-existing bug). These 150 cells are preserved sealed and untouched; their
 > blocking/utilization interpretation is VOID. A fixed-driver re-run
-> (Campaign 1-R2 / E3-R2) is commissioned to recover a valid measurement. The
+> (Campaign 1-R2 / E3-R2) was commissioned to recover a valid measurement but
+> is **BLOCKED (F-1R.8 / ADR-004)**: its pilot HALTed on a pre-existing QoT
+> `active_spectrum` multi-service limitation (real concurrency on the diamond's
+> disjoint routes yields two active services at one frequency, which the QoT
+> model cannot represent). No E3-R2 cells exist yet; see ADR-004. The
 > setup-latency figures remain a real host-timing property but were measured
 > under concurrency = 1.
 

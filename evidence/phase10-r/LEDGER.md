@@ -315,6 +315,13 @@ measurement reproducing another void measurement. See FINDINGS.md F-1R.7.]**
 > both campaigns (hold times never enforced; absolute-vs-relative clock bug;
 > true concurrency 1); a fixed-driver E3 re-run (Campaign 1-R2 / E3-R2) is
 > commissioned. Every other experiment's numerical results stand.
+> **(C5 / F-1R.8, 2026-12-29): the fixed-driver E3-R2 re-run is BLOCKED** — its
+> pilot HALTed on the first cell with a pre-existing QoT `active_spectrum`
+> limitation (real spectrum concurrency on the reference-diamond's disjoint
+> routes produces two active services at the same frequency, which the QoT
+> worker's flat frequency-keyed model + contract duplicate-check cannot
+> represent). The F-1R.7 driver fix is correct and stands; ADR-004 is raised for
+> the QoT-subsystem decision. No E3-R2 cells are produced until ADR-004 resolves.
 
 Scope: fresh full re-execution of the optical campaign in the re-qualified
 host (Dec raw run dirs not in `evidence/runs/`; the Phase-11 bundle preserves
@@ -348,3 +355,5 @@ worker); E6 mn side + all live provisioning are Mininet-Optical/OpenFlow
 emulation — simulated, not measured hardware. Course/exam numbers are
 course-exercise inputs, never normative ITU-T claims. Unsupported simulation
 mappings reported explicitly, never fabricated.
+- 2026-12-29T19:23:29Z | preflight | git 1f33ab2 | catalog fab31d2fdba340c9 | exit 0 | log evidence/phase10-r/logs/preflight-20261229T190650Z.log | sealed_cells=161
+- 2026-12-29T19:25:54Z | preflight | git 1f33ab2 | catalog fab31d2fdba340c9 | exit 0 | log evidence/phase10-r/logs/preflight-20261229T190650Z.log | sealed_cells=161

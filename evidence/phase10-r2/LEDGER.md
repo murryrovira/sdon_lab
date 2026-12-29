@@ -1,0 +1,2 @@
+- 2026-12-29T19:27:33Z | status | git 1f33ab2 | catalog fab31d2fdba340c9 | exit 0 | log evidence/phase10-r2/logs/status-20261229T192733Z.log | sealed_cells=0
+- 2026-12-29T19:28:07Z | HALT-FAIL E3-R2-pilot seed=1001 arm=0 | git 60a802b | catalog fab31d2fdba340c9 | exit 1 | log evidence/phase10-r2/logs/pilot-20261229T192738Z.log | sealed_cells=0

@@ -3,6 +3,7 @@
 
 # generated runtime + experiment evidence (code, schemas, manifests, checksums stay in Git)
 evidence/runs/
+evidence/phase10-r2/runs/
 runtime/
 
 # local environment overrides / secrets
