@@ -1157,5 +1157,96 @@ class TestSealedCellsExclusion(unittest.TestCase):
             )
 
 
+class TestResetLiveState(unittest.TestCase):
+    """F-1R.6 regression: reset_live_state must release stranded SERVICE rows
+    (active/degraded) that carry no live reservation. Reconcile can re-activate
+    such a row (refreshed provisioned_utc); a live services row then poisons
+    the next run's QoT active_spectrum snapshot — duplicate frequency_hz ->
+    contract violation -> RESTORE_FAILED (Campaign 1-R E4 seed 1)."""
+
+    def test_stranded_service_row_without_reservation_is_released(self):
+        from orchestrator import config as orch_config
+        from orchestrator.store import Store
+
+        with tempfile.TemporaryDirectory() as tmp:
+            db = str(Path(tmp) / "orchestrator.db")
+            old_db, old_release = orch_config.DEFAULT_DB_PATH, rc.release_request
+            released: list[str] = []
+
+            def fake_release(rid):
+                released.append(rid)
+                st = Store(db)
+                st.release_reservation(rid)
+                st.release_service(rid)
+                return 0
+
+            try:
+                orch_config.DEFAULT_DB_PATH = db
+                rc.release_request = fake_release
+                st = Store(db)
+                # svc-a: normal stranded case (live reservation + service row)
+                st.create_request(
+                    "svc-a",
+                    "run-test",
+                    "T-R1",
+                    "T-R4",
+                    "sdon-lab-trx/QPSK-32GBd",
+                    "bidirectional",
+                    None,
+                    "ACTIVE",
+                )
+                st.upsert_service(
+                    "svc-a",
+                    "T-R1",
+                    "T-R4",
+                    1,
+                    191350000000000.0,
+                    "sdon-lab-trx/QPSK-32GBd",
+                    "cid-a",
+                    "active",
+                )
+                st.reserve_slots(
+                    "svc-a",
+                    ["L-R1-R2", "L-R2-R4"],
+                    1,
+                    191350000000000.0,
+                    "sdon-lab-trx/QPSK-32GBd",
+                )
+                # svc-b: the F-1R.6 case — service row active, NO reservation
+                st.create_request(
+                    "svc-b",
+                    "run-test",
+                    "T-R1",
+                    "T-R4",
+                    "sdon-lab-trx/QPSK-32GBd",
+                    "bidirectional",
+                    None,
+                    "ACTIVE",
+                )
+                st.upsert_service(
+                    "svc-b",
+                    "T-R1",
+                    "T-R4",
+                    1,
+                    191350000000000.0,
+                    "sdon-lab-trx/QPSK-32GBd",
+                    "cid-b",
+                    "active",
+                )
+
+                result = rc.reset_live_state()
+
+                self.assertEqual(result["live_remaining"], 0)
+                self.assertEqual(result["services_remaining"], 0)
+                self.assertIn("svc-a", [r["request_id"] for r in result["released"]])
+                self.assertIn(
+                    "svc-b", [r["request_id"] for r in result["svc_released"]]
+                )
+                self.assertEqual(sorted(released), ["svc-a", "svc-b"])
+            finally:
+                rc.release_request = old_release
+                orch_config.DEFAULT_DB_PATH = old_db
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

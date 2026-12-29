@@ -407,23 +407,45 @@ def release_request(rid: str) -> int:
 
 def reset_live_state() -> dict:
     """Release every live service (documented CLI), clear failed-resource
-    marks (A5 cmd_reset semantics), verify zero live reservations. NEVER
-    wipes the DB — the ledger is append-only evidence."""
+    marks (A5 cmd_reset semantics), verify zero live reservations AND zero
+    active/degraded service rows. NEVER wipes the DB — the ledger is
+    append-only evidence.
+
+    Service-row release is required, not optional: reconcile can re-activate
+    a stranded service row (refreshed provisioned_utc) even when its
+    reservations are gone, and a live SERVICES row poisons the next run's
+    QoT active_spectrum snapshot — duplicate frequency_hz -> contract
+    violation -> RESTORE_FAILED (Campaign 1-R E4 seed 1, finding F-1R.6)."""
     from orchestrator import config as orch_config
     from orchestrator.store import Store
 
     st = Store(orch_config.DEFAULT_DB_PATH)
     rids = sorted({r["request_id"] for r in st.list_live_reservations()})
     released = [{"request_id": r, "rc": release_request(r)} for r in rids]
+    # Stranded service rows with no live reservation (reconcile re-activation):
+    # the documented release CLI is the only consistent release path (it also
+    # cancels a stale adapter path holding the world's resources).
+    stranded = sorted(
+        {r["request_id"] for s in ("active", "degraded") for r in st.list_services(s)}
+        - set(rids)
+    )
+    svc_released = [{"request_id": r, "rc": release_request(r)} for r in stranded]
     cleared = 0
     for r in st.list_failed_resources():
         cleared += st.clear_resource_failed(r["resource_id"], r["fault_id"])
-    remaining = Store(orch_config.DEFAULT_DB_PATH).list_live_reservations()
+    st2 = Store(orch_config.DEFAULT_DB_PATH)
+    remaining = st2.list_live_reservations()
+    services_remaining = [
+        r for s in ("active", "degraded") for r in st2.list_services(s)
+    ]
     return {
         "released": released,
+        "svc_released": svc_released,
         "failed_marks_cleared": cleared,
         "live_remaining": len(remaining),
         "live_rows": remaining[:20],
+        "services_remaining": len(services_remaining),
+        "services_rows": services_remaining[:20],
     }
 
 

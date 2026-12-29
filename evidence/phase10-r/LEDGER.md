@@ -211,3 +211,31 @@ the historical report (sealed; not edited).
   sp|ll differs +0.085 (December's low-util outlier absent, see above).
 - E3 rollup artifacts: evidence/phase10-r/analysis/e3/ (5 artifacts +
   provenance sidecars; RUNS=150, unknown-category findings=0).
+
+### Reproducibility spot-checks (2026-12-29 ~12:45Z, read-only, no stack use)
+- e3_blocking.py re-derivation over 2 sealed dirs (s1030 qk|ll re-run cell +
+  s1001 A6 cell): per-run values IDENTICAL to the 150-dir rollup -> PASS.
+- RunStore.verify_dir on the 3 reboot-rerun cells (s1030 arms 2-4): True x3
+  (SHA256SUMS intact).
+- Killed dir s1030-qk-ll-033134Z: verify_dir False "SHA256SUMS missing" —
+  correct (pre-finalize kill, preserved unsealed, never counted).
+- E3 rollup provenance: 5 sidecars pinning per-input sha256 (sealed-dir-alone
+  reproduction, A7).
+- 2026-12-29T12:41:51Z | HALT-FAIL E4 seed=1 | git 00dbf06 | catalog fab31d2fdba340c9 | exit 1 | log evidence/phase10-r/logs/e4-20261229T123628Z.log | sealed_cells=155
+
+### E4 seed 1 FAILED (rc=1, HALT) — root-caused F-1R.6, tooling fix applied, re-run pending
+- 12:38:36Z START seed 1 -> 12:39:43Z rc=1. FAILED dir preserved:
+  p10-e004-s1-20261229T123836Z (manifest status FAILED, SHA256SUMS intact).
+- Root cause (FINDINGS.md F-1R.6): stranded E1 service row re-activated by
+  preamble reconcile (12:36:30Z) survived reset_live_state (which released
+  only reservation-holders); gate counted reservations only -> restore
+  snapshot had TWO active services at 191.35 THz -> duplicate frequency_hz
+  contract violation -> RESTORE_FAILED. December E4 unaffected (pre-dates
+  the reboot-wipe + reconcile-re-activation history).
+- Fix (tooling, not experiment behavior): reset_live_state releases stranded
+  service rows via documented release CLI + reports services_remaining;
+  helper gate HALTs unless reservations==0 AND services==0. Regression test
+  TestResetLiveState added; suite 49/49 OK. bash -n OK.
+- E4 re-runs from seed 1 (FAILED dir never counted; sealed_cells.py counts
+  PASSED only). Re-run records fixed git SHA; failed run's header records
+  pre-fix SHA. Both preserved.

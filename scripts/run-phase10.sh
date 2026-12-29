@@ -36,7 +36,10 @@ LOCK="$REPO/runtime/phase10-driver.lock"
 mkdir -p "$LOGDIR" "$(dirname "$LOCK")"
 
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
-LOG="$LOGDIR/${CMD:-run}-${STAMP}.log"
+# Parse the subcommand BEFORE the log path is computed, so the header and the
+# run share ONE log file (was: header -> run-*.log, body -> <cmd>-*.log).
+CMD="${1:-help}"; shift || true
+LOG="$LOGDIR/${CMD}-${STAMP}.log"
 
 log() { echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] $*" | tee -a "$LOG"; }
 
@@ -149,6 +152,9 @@ print(json.dumps(rc.reset_live_state()))" 2>>"$LOG") \
   live=$(printf '%s' "$rel" | python3 -c "import sys, json; print(json.load(sys.stdin)['live_remaining'])" 2>/dev/null) \
     || { log "HALT: cannot parse reset_live_state output"; exit 1; }
   [ "$live" = "0" ] || { log "HALT: $live stranded reservations remain after release+reconcile — root-cause before runs"; exit 1; }
+  svc=$(printf '%s' "$rel" | python3 -c "import sys, json; print(json.load(sys.stdin)['services_remaining'])" 2>/dev/null) \
+    || { log "HALT: cannot parse reset_live_state services_remaining"; exit 1; }
+  [ "$svc" = "0" ] || { log "HALT: $svc active/degraded service rows remain after reset — stranded-service poisoning risk (F-1R.6); root-cause before runs"; exit 1; }
   log "== preamble done =="
 }
 
@@ -235,8 +241,7 @@ do_status() {
 }
 
 # ------------------------------------------------------------------- main ----
-CMD="${1:-help}"; shift || true
-LOG="$LOGDIR/${CMD}-${STAMP}.log"
+# CMD/LOG parsed at the top (header + body share one log file).
 
 # One host stack, one driver at a time (PROTOCOL.md §10 rule 1: no parallel
 # experiments — the stack is shared). Non-blocking: the second driver exits

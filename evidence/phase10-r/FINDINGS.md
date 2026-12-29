@@ -164,4 +164,55 @@ reproduction) or the structural latency pattern (b).
 provenance sidecars) as the sole reporting authority; report tables must be
 generated from them, not hand-transcribed. NOT applied mid-campaign.
 
+## F-1R.6 — reset_live_state clean-slate gate missed stranded SERVICE rows; E4 seed 1 restore poisoned by duplicate-frequency snapshot (2026-12-29, E4 seed 1)
+
+**Observed:** E4 seed 1 FAILED (preserved, dir
+`p10-e004-s1-20261229T123836Z`): restore QoT evaluation rejected with
+`QoT request contract violation: ['active_spectrum[1]: frequency_hz
+191350000000000.0 duplicated']`; provisioning never started; service stayed
+down (379/400 probes lost); state machine hit illegal transition
+RELEASED -> RESTORE_FAILED. December's E4 passed 5/5 — this is new in 1-R.
+
+**Root cause chain (fully evidenced):**
+1. Dec 28 19:22Z — E1 run stranded service `p10-e001-s1-...-b1` (adapter
+   PROVISIONED, emulator verify failed — the known benign reconcile WARN).
+2. Machine reboots (Dec 28 ~20:41Z, Dec 29 ~03:31Z) wiped emulator/OVS state;
+   the adapter-side ledger still held the path.
+3. Dec 29 12:36:30Z — E4 preamble `reconcile` found the stranded service and
+   "restored" it: re-verified emulator (signal + rules on R1/R2/R4) and
+   REFRESHED the services row (`provisioned_utc` -> 12:36:30Z, state back to
+   `active`). Observable in the live DB.
+4. `reset_live_state` released only requests derived from LIVE RESERVATIONS
+   (`list_live_reservations`); the stranded service had NO live reservations
+   (its reservation rows were gone), so its SERVICES row survived the reset
+   as `active`. The helper gate (`live_remaining == 0`) passed — it counts
+   reservations only.
+5. E4's own service was admitted at slot 1 = 191.35 THz (12:38:44Z). At
+   restore (12:38:53Z), `consistent_snapshot()` builds active_spectrum from
+   `services WHERE state IN ('active','degraded')` — TWO rows at 191.35 THz
+   (stranded E1 b1 + E4's own svc) -> duplicate `frequency_hz` -> qot.contract
+   violation -> RESTORE_FAILED.
+
+**Why December did not hit it:** December's E4 (Dec 18) ran before any
+stranded-service re-activation existed; the reconcile re-activation path +
+reboot-wiped emulator state is specific to 1-R's multi-reboot history.
+
+**Fix (tooling, applied same session; NOT an experiment-behavior change):**
+`reset_live_state` (experiments/campaign/run_campaign.py) now also releases
+stranded active/degraded SERVICE rows through the documented release CLI
+(`release_request` — the only consistent release path; it also cancels a stale
+adapter path) and reports `services_remaining`; the helper gate
+(scripts/run-phase10.sh) HALTs unless BOTH `live_remaining == 0` AND
+`services_remaining == 0`. Regression test:
+`test_campaign.TestResetLiveState` (tmp-sqlite fixture, no lab/docker).
+Campaign suite 49/49 OK. The reconcile-vs-reset interaction is noted, not
+changed: reconcile's restore of a genuinely-provisioned stranded service is
+correct recovery for ITS purpose; the clean-slate reset must not let such
+rows survive, and now does not.
+
+**Campaign handling:** FAILED seed-1 dir preserved (never relabeled, never
+counted — sealed_cells.py counts PASSED only); E4 re-runs from seed 1 with a
+fresh run id. The re-run records the fixed git SHA in its log header; the
+failed run's header records the pre-fix SHA. Both preserved.
+
 ## (placeholder — E4/E6 findings appended as they arise)
