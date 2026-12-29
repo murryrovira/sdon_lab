@@ -612,6 +612,55 @@ class Store:
             )
         return snap
 
+    def active_spectrum_for_links(self, links: list[str]) -> list[dict]:
+        """ADR-004 option (a): the QoT active_spectrum scoped to a candidate
+        path's links — ONLY the active/degraded services whose reservations
+        overlap ``links`` (F-1R.8).
+
+        Crosstalk is a per-link phenomenon: two services on DISJOINT fibres do
+        not interfere, so a service whose reservations share no link with the
+        candidate must NOT appear in that candidate's active_spectrum. The flat
+        global snapshot (active_services_snapshot) lists every active service
+        keyed only by frequency, so two disjoint-route services at the same
+        frequency produced a duplicate that the QoT contract/worker model could
+        not represent (the E3-R2 pilot HALT). Scoping per candidate removes the
+        disjoint service; the worker recomputes the snapshot hash over whatever
+        active_spectrum it receives (ADR-002 §14.2 consistency preserved).
+
+        A service that SHARES a link with the candidate is kept (it genuinely
+        co-propagates and must stay visible). Entries are schema-valid
+        (qot.contract.ACTIVE_SERVICE_SCHEMA); tx_power_dbm defaults to 0.0
+        (declared), identical to active_services_snapshot."""
+        from . import config
+
+        if not links:
+            return self.active_services_snapshot()
+        placeholders = ",".join("?" * len(links))
+        rows = (
+            self._conn()
+            .execute(
+                "SELECT DISTINCT s.* FROM services s "
+                "JOIN reservations r ON r.request_id = s.request_id "
+                f"WHERE s.state IN ('active','degraded') "
+                f"AND r.state IN (?,?,?) AND r.link_id IN ({placeholders}) "
+                "ORDER BY s.provisioned_utc",
+                (*_LIVE_STATES, *links),
+            )
+            .fetchall()
+        )
+        snap = []
+        for r in rows:
+            trx_type, _, trx_mode = r["mode"].partition("/")
+            snap.append(
+                {
+                    "frequency_hz": float(r["center_frequency_hz"]),
+                    "slot_width_hz": float(config.GRID_SLOT_WIDTH_HZ),
+                    "transceiver": {"trx_type": trx_type, "trx_mode": trx_mode},
+                    "tx_power_dbm": 0.0,
+                }
+            )
+        return snap
+
     def consistent_snapshot(self) -> tuple[list[dict], list[dict]]:
         """§7.2 step 2: read the active-services snapshot AND the live spectrum
         reservations inside ONE transaction (a consistent point-in-time view).

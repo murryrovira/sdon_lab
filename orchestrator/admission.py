@@ -352,8 +352,9 @@ class AdmissionPipeline:
             "validation passed (endpoints, modes, directionality, hold time, grid)",
         )
 
-        # ---- step 2: consistent snapshot in ONE transaction.
-        active_spectrum, live_reservations = self.store.consistent_snapshot()
+        # ---- step 2 (ADR-004 option (a) / F-1R.8): the QoT active_spectrum is
+        # scoped PER CANDIDATE in _select via store.active_spectrum_for_links,
+        # so the former global consistent_snapshot read is no longer taken here.
         # ---- step 3: candidate paths (K configurable, value recorded).
         # BD-2: K counts provisionability under ANY declared route variant, so
         # K_effective becomes real (2 on the diamond: via-r2 + via-r3) instead
@@ -399,8 +400,11 @@ class AdmissionPipeline:
         go(statemachine.CANDIDATES_COMPUTED, k_info_detail)
 
         # ---- steps 4-7: modes x candidates x slots -> QoT -> policy -> select.
+        # ADR-004 option (a) / F-1R.8: _select scopes the QoT active_spectrum
+        # PER CANDIDATE (store.active_spectrum_for_links), so the global
+        # active_spectrum is no longer threaded here.
         selected, ranked, block_state, block_reason, qot_error_sig = self._select(
-            req, request_id, run_id, candidates, active_spectrum
+            req, request_id, run_id, candidates
         )
         # HARD GUARD (TASK-A5-004): track the systematic-error burst BEFORE
         # any outcome is recorded — a HALT must never leave a BLOCKED_QOT
@@ -513,7 +517,7 @@ class AdmissionPipeline:
 
     # -- steps 4-7 helper ---------------------------------------------------- #
 
-    def _select(self, req, request_id, run_id, candidates, active_spectrum):
+    def _select(self, req, request_id, run_id, candidates):
         """Iterate modes (first-feasible), evaluate QoT per candidate, apply the
         routing policy. Returns (selected_entry | None, ranked_list, block_state,
         block_reason, systematic_error_sig) — ranked_list is the policy-ordered
@@ -541,6 +545,11 @@ class AdmissionPipeline:
                     continue  # no free slot on this path (spectrum continuity)
                 any_slot_free = True
                 center_hz = self.topo.slot_frequency_hz(slot)
+                # ADR-004 option (a) / F-1R.8: scope the active_spectrum to the
+                # services that actually share THIS candidate's links (crosstalk
+                # is per-link). Depends only on the candidate's links, so it is
+                # computed once per candidate (not per mode x slot).
+                cand_spectrum = self.store.active_spectrum_for_links(cand.links)
                 # step 5: QoT feasibility with the current active-channel snapshot.
                 try:
                     eval_attempts += 1
@@ -553,7 +562,7 @@ class AdmissionPipeline:
                         mode,
                         slot,
                         req.directionality,
-                        active_spectrum,
+                        cand_spectrum,
                     )
                     result = self.qot.evaluate(qot_req)
                 except (QoTError, ValueError) as e:
@@ -593,7 +602,7 @@ class AdmissionPipeline:
                             "received_power_dbm",
                         )
                     },
-                    snapshot_sha256(active_spectrum),
+                    snapshot_sha256(cand_spectrum),
                 )
                 if feasible:
                     any_feasible = True
