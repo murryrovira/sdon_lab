@@ -634,7 +634,12 @@ class Store:
         from . import config
 
         if not links:
-            return self.active_services_snapshot()
+            # Fails fast on an empty link set: the old fallback returned the
+            # GLOBAL snapshot, which is duplicate-prone (F-1R.8) and only
+            # reachable if a caller passes a link-less candidate (none does —
+            # all CandidatePaths have >=2 links; the probe passes [] directly
+            # to build_request, not through this method).
+            raise ValueError("active_spectrum_for_links requires a non-empty link set")
         placeholders = ",".join("?" * len(links))
         rows = (
             self._conn()

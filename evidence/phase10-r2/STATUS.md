@@ -88,3 +88,19 @@ bash scripts/run-e3-r2.sh status      # 0 / 150 sealed (blocked)
   `evidence/phase7/` side-effects of the integration run reverted.
 - **Next**: independent verification of option (a) (ADR-004 §5), then
   E3-R2 pilot re-run, then the full grid.
+
+### §5 independent verification result (TASK-LE-IV-ADR004, 2026-12-29)
+
+- Verifier: independent-verification agent (not the implementation author).
+  Evidence: `evidence/phase10-r2/independent-verification/` (REPORT.md,
+  LEDGER.md, verify_adr004.py, outputs/). All sections A–E **PASS**; qot
+  suite BLOCKED (gnpy not installed locally; option (a) is worker-independent
+  — `git show 4d29629 -- qot/` = 0 lines).
+- **No golden QoT value is affected**: the sealed vacuous-1R grid's snapshot
+  hashes all represent the phantom E1-b1 (non-live reservations during the
+  grid); worker overwrites it at the identical frequency key ⇒ sealed physics
+  values stand. MEDIUM-1 citation caveat recorded in ADR-004 §6.4.
+- Findings resolved: MEDIUM-1 (caveat documented), LOW-1 (empty-link fallback
+  now fails fast + test), LOW-2 (comment corrected). OBS/INFO items accepted.
+- **E3-R2 re-attempt APPROVED** (operational conditions only: operator lock;
+  preserve pilot HALT evidence; cite sealed cells with the MEDIUM-1 caveat).

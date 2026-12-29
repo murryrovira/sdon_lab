@@ -547,8 +547,9 @@ class AdmissionPipeline:
                 center_hz = self.topo.slot_frequency_hz(slot)
                 # ADR-004 option (a) / F-1R.8: scope the active_spectrum to the
                 # services that actually share THIS candidate's links (crosstalk
-                # is per-link). Depends only on the candidate's links, so it is
-                # computed once per candidate (not per mode x slot).
+                # is per-link). Depends only on the candidate's links, so the
+                # value is identical across the mode iterations that re-read it
+                # (idempotent store read).
                 cand_spectrum = self.store.active_spectrum_for_links(cand.links)
                 # step 5: QoT feasibility with the current active-channel snapshot.
                 try:

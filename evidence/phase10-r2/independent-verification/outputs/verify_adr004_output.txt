@@ -1,0 +1,63 @@
+========================================================================
+SECTION A — membership rule: independent derivation vs SQL implementation
+========================================================================
+[PASS] A0: empty-spectrum hash matches ADR-002 §14.2 documented prefix — sha256(b'[]') = 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+[PASS] A1: seed states as intended — {'s-active-live-r2': ('active', ['reserved', 'reserved']), 's-degraded-live-r3': ('degraded', ['reserved', 'reserved']), 's-active-releasedres': ('active', ['released', 'released']), 's-released-svc-live-res': ('released', ['reserved', 'reserved']), 's-active-quar-res': ('active', ['quarantined', 'quarantined', 'quarantined']), 's-active-multires': ('active', ['reserved', 'reserved'])}
+[PASS] A2: SQL result == derived membership rule for 6 link sets — ROUTE_R2: exp=3 act=3 ==; ROUTE_R3: exp=2 act=2 ==; CHORD: exp=4 act=4 ==; ALL_LINKS: exp=4 act=4 ==; chord-link-only: exp=1 act=1 ==; R3-first-span: exp=1 act=1 ==
+[PASS] A3: active+live-reservation service visible to its own route, hidden from disjoint route — ROUTE_R2 sees s-active-live-r2@slot1 (+multires@slot3 +quar-res@slot4 via shared L-R1-R2); slot-2 released-res svc excluded; ROUTE_R3-only services excluded
+[PASS] A4: ROUTE_R2 spectrum = {slot1 live-r2, slot3 multires, slot4 quar-res via shared L-R1-R2} exactly — got [191350000000000.0, 191450000000000.0, 191500000000000.0]
+[PASS] A5: released-reservation service invisible everywhere (no live occupancy)
+[PASS] A6/A7: ROUTE_R3 spectrum = {slot1 degraded-live, slot4 quar-res via shared L-R3-R4}; released-service excluded — got [191350000000000.0, 191500000000000.0]
+[PASS] A8: CHORD spectrum = {slot1 x2, slot3, slot4 quarantined} — 4 distinct services, one per service row — got [191350000000000.0, 191350000000000.0, 191450000000000.0, 191500000000000.0]
+[PASS] A9: DISTINCT dedup: multi-reservation service appears ONCE despite 2 live reservations on the candidate links
+[PASS] A10: snapshot hash is order-independent (canonical sort; SQL ORDER BY harmless)
+[PASS] A11: empty-link fallback returns the GLOBAL snapshot (finding F-A11-LOW: dead code in practice) — global entries=5
+========================================================================
+SECTION B — end-to-end pipeline scenarios (real contract check)
+========================================================================
+[PASS] B1.0: precondition: two active services at the same frequency (the F-1R.8 state) — [191350000000000.0, 191350000000000.0]
+[PASS] B1.1: F-1R.8 regression: request ADMITTED (ACTIVE) under option (a) — state=ACTIVE reason='active'
+[PASS] B1.2: candidate set = 3 routes incl. the 3-span chord (DEFAULT_K=3) — [('roadm R1', 'roadm R2', 'roadm R3', 'roadm R4'), ('roadm R1', 'roadm R2', 'roadm R4'), ('roadm R1', 'roadm R3', 'roadm R4')]
+[PASS] B1.3: each 2-span candidate sees EXACTLY its own route's service (disjoint same-freq service scoped out) — 2 calls; sizes=[1, 1]
+[PASS] B1.4: chord candidate sees BOTH services at the same frequency (residual duplicate — documented limitation) — 1 calls
+[PASS] B1.5: evaluation rows: mode-1 evaluates all 3 candidates then first-feasible terminates: 2 feasible (2-span) + 1 chord contract error, modes all QPSK-32GBd — ok=2 err=1 total=3
+[PASS] B1.6: chord error rows carry the duplicate-frequency contract violation text — ["qot_error: QoT request contract violation: ['active_spectrum[1]: frequency_hz 191350000000000.0 du
+[PASS] B1.7: error rows record NO snapshot hash (contract violation precedes evaluation)
+[PASS] B1.8: recorded snapshot_sha256 == hash of the scoped spectrum actually sent (every feasible row) — 2/2 consistent
+[PASS] B1.9: selected route is a 2-span provisionable route (chord never selected) — route=sdon-lab-trx/QPSK-32GBd links=['L-R1-R2', 'L-R2-R4']
+[PASS] B1.10: slot policy first_fit: slot 2 chosen (slot 1 occupied on candidate links); center = slot-2 grid freq — slot=2 freq=191400000000000.0
+[PASS] B1.11: every captured candidate_path has >= 3 nodes (>= 2 links) -> empty-link fallback unreachable in practice
+[PASS] B2.1: co-link service at different slot: request admitted at slot 1 (no same-freq duplicate) — state=ACTIVE
+[PASS] B2.2: R1-R2-R4 candidate's scoped spectrum carries the co-link service at slot-2 frequency (slot-independent visibility) — calls=1 freqs=[[191400000000000.0]]
+[PASS] B2.3: request itself got slot 1 (191.35 THz) — distinct from the co-link carrier (no duplicate)
+========================================================================
+SECTION C — edge cases (store + contract boundaries)
+========================================================================
+[PASS] C1: degraded service included on its route; released-service with live reservations excluded — ROUTE_R3 freqs=[191350000000000.0, 191500000000000.0]
+[PASS] C2: disjoint links -> empty spectrum; sha256 of canonical empty == ADR-002 §14.2 — spec=[] hash=4f53cda18c2baa0c...
+[PASS] C3: stranded active service (no live reservations) invisible to ALL candidates; still in the global snapshot — scoped=[] global_contains=True
+[PASS] C4: duplicate frequency INSIDE a scoped spectrum still rejected by the real contract (rule not weakened) — QoT request contract violation: ['active_spectrum[1]: frequency_hz 191350000000000.0 duplicated']
+[PASS] C5: scoped entry == global entry for the same service (identical schema/field values) — scoped={'frequency_hz': 191350000000000.0, 'slot_width_hz': 50000000000.0, 'transceiver': {'trx_type': 'sdon-lab-trx', 'trx_mode': 'QPSK-32GBd'}, 'tx_power_dbm': 0.0}
+========================================================================
+SECTION D — sealed-evidence forensics (main DB, READ-ONLY)
+========================================================================
+[PASS] D1.0: recomputed hash of ONE slot-1 QPSK service == the hash recorded for all vacuous evaluations — recomputed=8d012d73590339c13645da24...
+[PASS] D1.1: ALL 31616 vacuous-1R E3 evaluations recorded the single-service slot-1 hash, feasible=1, slot=1 — [('8d012d735903', 1, 1, 31616)]
+[PASS] D2.1: phantom = E1-b1: service live-state span [first event, released_utc] covers the whole vacuous eval window — events=12 first=2026-12-28T19:22:04Z released=2026-12-29T12:52:29Z window=[2026-12-28T19:22:38Z..2026-12-29T12:28:02Z]
+[PASS] D2.2: b1 reservations were on L-R1-R2/L-R2-R4 slot 1 (the links every 2-span candidate uses) — [('L-R1-R2', 1, 'released'), ('L-R2-R4', 1, 'released')]
+[PASS] D2.3: b1 reservations NOT live during the grid: (i) cell-1 reset-state released:[]/live_remaining:0, (ii) UNIQUE(link,slot) live index exists (since 617c9c7, Phase 7), (iii) 21076 E3 reservations took those very (link,slot) pairs — reset={'failed_marks_cleared': 0, 'live_remaining': 0, 'live_rows': [], 'released': []} index=True e3_rows=21076
+[PASS] D2.4: => under option (a) the phantom would be INVISIBLE during the vacuous grid (no live reservation): scoped spectrum = EMPTY, not [b1] — factual premise: b1 reservation rows are state='released' (released before the grid per D2.3); membership rule (A) requires a LIVE reservation -> inference: invisible under option (a)
+[PASS] D3.1: pilot terminal states: a000/a001/a003 RELEASED, a002/a004/a005 BLOCKED_QOT, a006 BLOCKED_INVALID (HALT) — {'a000': 'RELEASED', 'a001': 'RELEASED', 'a002': 'BLOCKED_QOT', 'a003': 'RELEASED', 'a004': 'BLOCKED_QOT', 'a005': 'BLOCKED_QOT', 'a006': 'BLOCKED_INVALID'}
+[PASS] D3.2: pilot evaluation census matches the F-1R.8 mechanism exactly (a000 empty-spectrum; a001/a003 single-service; a002/a004/a005 15 duplicate-frequency errors each, NULL hash) — {"a000": {"n": 3, "feas": [1], "hashes": ["4f53cda18c2b"], "dup_text": false}, "a001": {"n": 3, "feas": [1], "hashes": ["8d012d735903"], "dup_text": false}, "a002": {"n": 15, "feas": [null], "hashes": ["NULL"], "dup_text": true}, "a003": {"n": 3, "feas": [1], "hashes": ["8d012d735903"], "dup_text": false}, "a004": {"n": 15, "feas": [null], "hashes": ["NULL"], "dup_text": true}, "a005": {"n": 15, "feas": [null], "hashes": ["NULL"], "dup_text": true}}
+[PASS] D3.3: pilot started AFTER b1 release (12:52:29Z < 19:27:39Z) -> a000's empty spectrum is consistent — b1 released 2026-12-29T12:52:29Z
+[PASS] D4.1: worker source confirms: candidate overwrite at same freq key + extraction by freqs.index + candidate_idx raw-only — qot/worker.py:393-394, 438, 549-556, 419
+[PASS] D4.2: => sealed 1-R E3 physics values are UNAFFECTED by option (a) (phantom overwritten at identical frequency; GNPy input dict identical); only the recorded provenance hash would differ (8d012d73 -> 4f53cda1 under option (a)) — derivation D4.1; ADR-002 §8 occupancy bound (24.287/24.130/23.904 dB for 0/1/3 carriers) is moot: 0 effective carriers in both cases
+[PASS] D5.1: main DB clean now: 0 live reservations, 0 active/degraded services — live=0 active/degraded=0
+[PASS] D5.2: reset_live_state now releases STRANDED service rows (the b1 class cannot survive into a re-run) — run_campaign.py:446-453
+========================================================================
+SUMMARY: 44 PASS / 0 FAIL out of 44 checks
+  section A: 11 pass / 0 fail
+  section B: 15 pass / 0 fail
+  section C: 5 pass / 0 fail
+  section D: 13 pass / 0 fail
+========================================================================

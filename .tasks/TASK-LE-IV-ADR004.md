@@ -1,6 +1,7 @@
 # TASK-LE-IV-ADR004 — Independent verification of ADR-004 option (a)
 
-- Status: IN PROGRESS (dispatched to independent-verification agent)
+- Status: COMPLETED (2026-12-29) — all sections A–E PASS; §5 verdict: E3-R2
+  re-attempt APPROVED; findings MEDIUM-1/LOW-1/LOW-2 resolved (see ADR-004 §6)
 - Owner: A0 (lead architect/integrator); verifier role is independent (A5-style)
 - Date: 2026-12-29
 - Subject: commit `4d29629` (ADR-004 option (a): per-link/per-route QoT

@@ -1,0 +1,4 @@
+$ python3 -m pytest orchestrator/tests/test_unit.py orchestrator/tests/test_admission_hard_guard.py orchestrator/tests/test_build_deltas.py orchestrator/tests/test_active_spectrum_scoping.py -q   # combined: the '40 passed' figure = 37 + 3 scoping tests
+........................................                                 [100%]
+40 passed in 1.23s
+EXIT=0

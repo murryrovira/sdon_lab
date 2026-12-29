@@ -1,0 +1,4 @@
+$ python3 -m pytest orchestrator/tests/test_integration.py -q
+........                                                                 [100%]
+8 passed in 8.53s
+EXIT=0

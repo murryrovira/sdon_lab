@@ -240,3 +240,14 @@ def test_scoping_only_removes_disjoint_services(tmp_path):
     # And a candidate spanning a link NEITHER service uses sees neither.
     none_spec = store.active_spectrum_for_links(["L-R2-R3"])  # svc-shared has L-R2-R3
     assert len(none_spec) == 1, "svc-shared overlaps L-R2-R3 and must be kept"
+
+
+def test_empty_link_set_fails_fast(tmp_path):
+    """LOW-1 (TASK-LE-IV-ADR004 finding): an empty link set must fail fast
+    rather than silently return the GLOBAL (duplicate-prone) snapshot the old
+    fallback used. No production caller passes an empty link set (every
+    CandidatePath has >=2 links; cmd_probe passes [] directly to
+    build_request, not through this method)."""
+    store = Store(tmp_path / "scope4.db")
+    with pytest.raises(ValueError, match="non-empty link set"):
+        store.active_spectrum_for_links([])

@@ -1,0 +1,4 @@
+$ python3 -m pytest orchestrator/tests/test_unit.py orchestrator/tests/test_admission_hard_guard.py orchestrator/tests/test_build_deltas.py -q
+.....................................                                    [100%]
+37 passed in 1.00s
+EXIT=0

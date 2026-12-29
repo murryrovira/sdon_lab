@@ -1,0 +1,27 @@
+$ python3 -m unittest discover -s experiments/campaign/tests
+....................................sealed_cells: exclusion file not found: /tmp/tmpfnvtu3gq/nope.txt
+.................
+----------------------------------------------------------------------
+Ran 53 tests in 0.104s
+
+OK
+WROTE /tmp/tmp45_nj2ga/s1/derived/repeatability-report.json
+ALL IDENTICAL: False (2 seeds, mismatches: 1)
+WROTE mode-feasibility-table.csv + adaptive-check.json into /tmp/tmpxegak7pu/run/derived
+ADAPTIVE FINDINGS: 0
+WROTE 5 derived artifacts into /tmp/tmpa199gs3u/runA/derived (+ provenance sidecars)
+RUNS: 2; unknown-category findings: 0
+WROTE 5 derived artifacts into /tmp/tmpa199gs3u/runA/derived (+ provenance sidecars)
+RUNS: 2; unknown-category findings: 0
+WROTE 5 derived artifacts into /tmp/tmpr4oum893/runA/derived (+ provenance sidecars)
+RUNS: 2; unknown-category findings: 0
+OK: CATALOG.yaml valid — catalog_version 2, 8 experiments (6 IN, 2 OUT), A7 target EXP-P10-000 seed 1
+EXP-P10-000  [IN]  Does the integrated lab reproduce a stable, known service setup and a consistent QoT calculation?
+EXP-P10-001  [IN (Option B — full live policy comparison)]  Does QoT-aware routing avoid paths that fail the physical-layer constraints, and do the declared routing policies diverge where physics allows?
+EXP-P10-002  [IN]  How does adaptive transceiver-mode selection affect reach and spectral efficiency?
+EXP-P10-003  [IN (Option B — full routing x spectrum grid)]  How does blocking scale with offered traffic, and how do the declared routing and spectrum policies interact at and beyond capacity?
+EXP-P10-004  [IN]  How quickly and reliably can active services be restored after a fiber cut?
+EXP-P10-005  [OUT]  Can the QoT workflow reject or reroute paths after an amplifier becomes degraded/unavailable?
+EXP-P10-006  [IN]  How closely do GNPy and Mininet-Optical agree under matched settings, and how sensitive are results to physical assumptions?
+EXP-P10-007  [OUT]  Scale-out: topology size / request rate in controlled increments (controller CPU/RAM, GNPy latency, throughput, event volume).
+EXIT=0

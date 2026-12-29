@@ -1,13 +1,21 @@
 # ADR-004: QoT `active_spectrum` multi-service concurrency
 
-- Status: **Option (a) CHOSEN (user decision, 2026-12-29) and IMPLEMENTED** —
-  per-link/per-route `active_spectrum` scoping landed in
-  `orchestrator/store.py` (`active_spectrum_for_links`) +
-  `orchestrator/admission.py` (`_select`), with regression tests
-  `orchestrator/tests/test_active_spectrum_scoping.py`. **Pending the §5
-  independent re-derivation of affected golden QoT values before E3-R2 is
-  re-attempted.** (Was: Draft raised by A0, blocking the Campaign 1-R2 / E3-R2
-  re-run; required QoT-subsystem sign-off before any contract change.)
+- Status: **Option (a) CHOSEN (user decision, 2026-12-29), IMPLEMENTED, and
+  INDEPENDENTLY VERIFIED (§5 satisfied)** — per-link/per-route
+  `active_spectrum` scoping landed in `orchestrator/store.py`
+  (`active_spectrum_for_links`) + `orchestrator/admission.py` (`_select`), with
+  regression tests `orchestrator/tests/test_active_spectrum_scoping.py`.
+  Independent verification (TASK-LE-IV-ADR004,
+  `evidence/phase10-r2/independent-verification/REPORT.md`) re-derived the
+  scoping semantics and the F-1R.8 outcome matrix from first principles and
+  confirmed **no golden QoT value is affected**: the sealed vacuous-1R grid's
+  snapshot hashes all represent the phantom E1-b1 service (its reservations
+  were non-live during the grid), and the worker overwrites the phantom at the
+  identical frequency key, so sealed physics values stand (MEDIUM-1 caveat
+  below). **E3-R2 re-attempt is APPROVED** (operational conditions only:
+  operator lock; preserve pilot HALT evidence; cite sealed cells with the
+  MEDIUM-1 caveat). (Was: Draft raised by A0, blocking the Campaign 1-R2 /
+  E3-R2 re-run; required QoT-subsystem sign-off before any contract change.)
 - Date: 2026-12-29
 - Author: A0 (lead architect/integrator), from Campaign 1-R2 / E3-R2 pilot
   evidence (FINDINGS.md F-1R.8)
@@ -146,6 +154,23 @@ consistency preserved). Regression tests:
    E3, so this does not affect E3-R2; flagged as a follow-up if restoration is
    ever run under real spectrum concurrency.
 3. `orchestrator/cli.py` `cmd_probe` passes an EMPTY spectrum — unaffected.
+4. **MEDIUM-1 (independent verification, TASK-LE-IV-ADR004):** the sealed
+   vacuous-1R grid's recorded snapshot hashes all represent the phantom E1-b1
+   service (event ledger + `reset-state.json` + unique-index + 21,076 same-slot
+   E3 reservations prove its reservations were non-live during the grid). The
+   worker overwrites the phantom at the identical frequency key
+   (`qot/worker.py:393-394`), extraction uses `freqs.index(freq)` (`:438`), and
+   `candidate_idx` is raw-only (`:549-556`) ⇒ **sealed physics values are
+   unaffected**; only the provenance hash would differ under option (a). Any
+   future citation of those hashes must carry this caveat plus the F-1R.7
+   vacuity caveat. Sealed evidence untouched.
+
+**Post-review fixes (same verification round):** LOW-1 — `active_spectrum_for_links`
+now fails fast (`ValueError`) on an empty link set instead of silently returning
+the duplicate-prone global snapshot (dead in practice; all CandidatePaths have
+>=2 links; regression test added). LOW-2 — `_select` comment corrected (the
+scoped spectrum is re-read per mode iteration; value identical). Both covered by
+`orchestrator/tests/test_active_spectrum_scoping.py` (4 tests).
 
 **Still pending (§5).** Independent re-derivation of the affected golden QoT
 values (independent-verification) before E3-R2 is re-attempted. The E3-R2 re-run
