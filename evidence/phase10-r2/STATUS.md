@@ -68,3 +68,23 @@ bash scripts/run-e3-r2.sh preflight   # cold-boot/warm-start the stack
 bash scripts/run-e3-r2.sh pilot       # HALTs on first cell (F-1R.8) — expected until ADR-004
 bash scripts/run-e3-r2.sh status      # 0 / 150 sealed (blocked)
 ```
+
+## Resolution (2026-12-29)
+
+- **ADR-004 resolved: option (a)** (user decision) — per-link/per-route
+  `active_spectrum` scoping. Implemented in commit `4d29629`
+  (`store.active_spectrum_for_links` + `_select` per-candidate scoping +
+  3 regression tests). QoT contract/worker unchanged. Status stays Draft
+  pending the §5 independent re-derivation of affected golden QoT values.
+- **Orphaned pilot state cleaned** via the documented driver mechanism
+  (`experiments/campaign/run_campaign.py::reset_live_state`, which uses the
+  documented `orchestrator/cli.py release` CLI — a state update, NOT a
+  deletion; the append-only ledger is preserved). Released:
+  `p10-e003-s1001-a6-qk-ff-20261229T192739Z-a000` and `-a003` (both rc=0).
+  Post-condition verified: `live_remaining=0`, `services_remaining=0`.
+- **Verification post-cleanup**: `orchestrator/tests/test_integration.py`
+  8/8 PASS (the 2 pre-existing environmental Reconciler failures — leftover
+  pilot state — are gone; no test was weakened). Campaign suite 53/53.
+  `evidence/phase7/` side-effects of the integration run reverted.
+- **Next**: independent verification of option (a) (ADR-004 §5), then
+  E3-R2 pilot re-run, then the full grid.
