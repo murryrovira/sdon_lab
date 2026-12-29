@@ -176,3 +176,38 @@ checkout). Branch: `phase10-campaign-execution`.
 - Remaining: s1030 arm 2 (re-run) + arms 3, 4 = 3 cells (~7 min post-preamble).
 - Resumed as a background shell (completion-notified) instead of detached+
   watcher; run-store durability identical if the session dies.
+- 2026-12-29T12:32:11Z | e3 | git 00dbf06 | catalog fab31d2fdba340c9 | exit 0 | log evidence/phase10-r/logs/e3-20261229T115959Z.log | sealed_cells=155
+
+### E3 full grid COMPLETE — 2026-12-29T12:32:11Z, 150/150 sealed, rc=0
+- Final 3 cells (s1030 arms 2-4, re-run after reboot #2 killed arm 2 at
+  03:31:34Z) all rc=0; grid done 12:32:11Z via resume shell (no HALT anywhere).
+- Verification: 150 sealed identities, 0 duplicates (uniq -d), 0 missing
+  (full seed x arm completeness loop), exactly 150 sealed dirs (the 2 killed
+  pre-finalize dirs remain unsealed/preserved).
+- Campaign rollup launched: e3_blocking.py over the 150 sealed dirs ->
+  evidence/phase10-r/analysis/e3/ (Wilson-pooled blocking, latency
+  percentiles, utilization — December analysis/e3-r2 methodology).
+- E4 launched (5 seeds) concurrently — rollup is read-only, no stack conflict.
+
+### E3 cross-check vs December CORRECTED baseline (analysis-JSON authority)
+Source of truth for December = its analysis JSONs (evidence/phase10/analysis/e3-r2/),
+NOT the CAMPAIGN-REPORT table (whose 6-cell rows are malformed and whose util
+column disagrees with December's own JSON: report says A6 util 0.612, December
+JSON says 0.570; report qk|ll 0.743 vs JSON 0.676). Recorded as a finding on
+the historical report (sealed; not edited).
+- BLOCKING: EXACT reproduction — 0/1500 every arm, every category, 7500/7500
+  measured requests, carried A6=180.0 / A9=270.0 x4. (December headline holds.)
+- LATENCY (submit->active, W4 serialization included):
+  * structural pattern reproduces: least_loaded arms ~+0.5 s over first_fit
+    arms in BOTH campaigns (Dec qk 1.70 vs ff 1.19; 1R qk 1.88 vs ff 1.39).
+  * uniform +0.18 s shift on 4/5 arms vs December (1R ff ~1.38 vs Dec ~1.20;
+    qk|ll 1.88 vs 1.70) — host-timing property of the restarted environment,
+    recorded not explained away (W4 lab property; controller responsiveness).
+  * December sp|ll OUTLIERS (lat 2.44 s, util 0.565) DID NOT reproduce:
+    1R sp|ll = 1.89 s / 0.650, matching qk|ll (1.88/0.650). December's
+    sp-specific excess was campaign-specific, not structural to the arm.
+- UTILIZATION (time-weighted, per-run mean): 4/5 arms within +-0.026
+  (A6 0.570/0.571; qk|ff 0.734/0.723; qk|ll 0.676/0.650; sp|ff 0.734/0.721);
+  sp|ll differs +0.085 (December's low-util outlier absent, see above).
+- E3 rollup artifacts: evidence/phase10-r/analysis/e3/ (5 artifacts +
+  provenance sidecars; RUNS=150, unknown-category findings=0).

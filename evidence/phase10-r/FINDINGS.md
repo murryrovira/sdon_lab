@@ -129,4 +129,39 @@ teardown (adapter health / worker carrier-set empty) before the next
 submit, or group submissions by receiver class. NOT applied mid-campaign
 (comparability).
 
-## (placeholder — E3/E4/E6 findings appended as they arise)
+## F-1R.5 — E3 cross-check: December report table disagrees with December's own JSON; December sp×ll outliers did not reproduce (2026-12-29, E3 full grid)
+
+Three observations from the E3 150-cell cross-check (authority: the analysis
+JSONs with provenance sidecars, not hand-written report tables):
+
+(a) **December's CAMPAIGN-REPORT E3-correction table is malformed and
+inconsistent with December's own analysis artifacts.** The table rows carry 6
+cells under a 7-column header, and its util column disagrees with
+`evidence/phase10/analysis/e3-r2/utilization.json` computed from December's
+own runs: report A6 util 0.612 vs JSON 0.570; report qk|ll 0.743 vs JSON
+0.676; report sp|ll util 0.565 matches JSON (0.565). The JSONs are the
+derived, provenance-bearing artifacts; the report table is a hand summary.
+The report is sealed historical evidence and is NOT edited; recorded here.
+
+(b) **December's sp×ll outliers did not reproduce.** December sp|ll showed
+latency p50 2.434 s and util 0.565 (both outliers vs the other arms); 1-R
+sp|ll shows 1.891 s / 0.650, matching qk|ll (1.877 s / 0.650). December's
+pair was internally consistent (slow setup → low time-weighted occupancy),
+so it was a real December property — but it was campaign-specific (transient
+host state during the multi-day December campaign with 7 kill events), not
+structural to the sp×ll arm. The structural least_loaded-over-first_fit
+latency gap (~+0.5 s) reproduces in BOTH campaigns (Dec qk 1.70 vs ff 1.19;
+1R qk 1.88 vs ff 1.39), which is the reproducible claim.
+
+(c) **Uniform +0.18 s latency shift on 4/5 arms** (1-R first_fit arms ~1.38 s
+vs December ~1.20 s; qk|ll 1.88 vs 1.70). Setup latency includes
+serialization queueing (W4 lab property), so this is consistent with a
+host-timing difference in the restarted environment. Recorded as a finding,
+not explained away; it does not affect the blocking headline (exact
+reproduction) or the structural latency pattern (b).
+
+**Recommendation (next protocol revision).** Treat analysis JSONs (with
+provenance sidecars) as the sole reporting authority; report tables must be
+generated from them, not hand-transcribed. NOT applied mid-campaign.
+
+## (placeholder — E4/E6 findings appended as they arise)

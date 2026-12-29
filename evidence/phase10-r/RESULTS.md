@@ -108,11 +108,67 @@ December cross-check: **PARTIAL** — offline table margins agree; live-layer
 findings are new (December's live artifacts absent); the raw_snr_tot
 deviation did not reproduce.
 
-## E3 — EXP-P10-003 contention & blocking — PILOT RUNNING / FULL PENDING
+## E3 — EXP-P10-003 contention & blocking — SEALED PASSED 150/150
 
-Pilot: seeds 1001-1003 × 5 arms (A=6 reference + A=9 4-cell grid).
-Full grid: 30 seeds × 5 arms, §6.1 variance review gate before start.
-(pending — results appended as cells seal)
+Pilot: seeds 1001-1003 × 5 arms (A=6 reference + A=9 4-cell grid), 15/15
+sealed. §6.1 variance review: COMPLETE with zero red flags — every arm 0%
+blocking, matching December's CORRECTED baseline; the F-A7-4 artifact
+pattern (66-char request ids) is absent (1-R ids ~46 chars, under the 64 cap;
+`checked_request_id` preflight active). Review artifact:
+`evidence/phase10-r/e3-pilot-review.json`.
+
+Full grid: 30 seeds (1001-1030) × 5 arms = 150 cells, all sealed rc=0
+(completed 2026-12-29T12:32:11Z; two machine reboots killed cells mid-run —
+killed pre-finalize dirs preserved unsealed, identities re-run fresh; zero
+duplicate sealed identities, zero missing seed×arm combinations).
+
+### Blocking (fixed counting rule, workload.classify; mutually exclusive categories)
+
+| arm | measured | accepted | blocked | qot | spectrum | no_route | prov_fail | invalid | unknown |
+|---|---|---|---|---|---|---|---|---|---|
+| A6 \| qot_aware_k \| first_fit | 1500 | 1500 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| A9 \| qot_aware_k \| first_fit | 1500 | 1500 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| A9 \| qot_aware_k \| least_loaded | 1500 | 1500 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| A9 \| shortest_path \| first_fit | 1500 | 1500 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| A9 \| shortest_path \| least_loaded | 1500 | 1500 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+7500/7500 measured requests carried (5 arms × 30 seeds × 50). Carried load:
+A6 = 180.0 Erlangs, each A9 arm = 270.0 Erlangs. Unknown-category findings: 0.
+**Every arm 0% blocking reproduces December's CORRECTED baseline exactly**
+(December's original "100% QoT-blocked" headline was the 66-char-request-id
+harness artifact F-10.7, remediated in commit 6d1a280; the corrected
+all-arms-0% is the valid baseline and 1-R matches it).
+
+### Setup latency (submit→active per accepted request; §2.4, W4 serialization included)
+
+Pooled percentiles per curve group (mean over runs of per-run statistics):
+
+| arm | mean | p50 | p95 | p99 |
+|---|---|---|---|---|
+| A6 \| qot_aware_k \| first_fit | 1.384 | 1.382 | 1.406 | 1.418 |
+| A9 \| qot_aware_k \| first_fit | 1.388 | 1.386 | 1.408 | 1.419 |
+| A9 \| qot_aware_k \| least_loaded | 1.880 | 1.877 | 1.907 | 1.926 |
+| A9 \| shortest_path \| first_fit | 1.376 | 1.374 | 1.398 | 1.412 |
+| A9 \| shortest_path \| least_loaded | 1.893 | 1.891 | 1.921 | 1.939 |
+
+Structural pattern: least_loaded arms carry ~+0.5 s setup latency over
+first_fit arms — reproduces in both campaigns. Absolute values sit ~+0.18 s
+above December on 4/5 arms (host-timing property of the restarted
+environment; recorded, not explained away). December's sp×ll outlier
+(2.44 s) did NOT reproduce: 1-R sp×ll (1.89 s) matches qk×ll (1.88 s).
+
+### Slot utilization (time-weighted reserved_slots/slots, active→expiry intervals)
+
+Per-run means across 30 seeds: A6|qk|ff 0.571 (range 0.381-0.651),
+A9|qk|ff 0.723 (0.460-0.893), A9|qk|ll 0.650 (0.434-0.911),
+A9|sp|ff 0.721 (0.460-0.894), A9|sp|ll 0.650 (0.430-0.912).
+December cross-check: 4/5 arms within ±0.026; December's sp×ll low-util
+outlier (0.565) did not reproduce (1-R 0.650, matching qk×ll) — see
+FINDINGS.md F-1R.5.
+
+Artifacts: `evidence/phase10-r/analysis/e3/` — blocking-breakdown.csv,
+blocking-curves.json, latency-percentiles.json, utilization.json,
+request-results-rollup.csv (+ provenance sidecars; RUNS=150).
 
 ## E4 — EXP-P10-004 fiber cut & restoration — PENDING
 

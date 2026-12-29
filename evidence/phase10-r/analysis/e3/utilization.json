@@ -1,0 +1,1055 @@
+{
+ "note": "time-weighted reserved_slots/slots over each run's measured window (declared sampling rule: active->expiry intervals)",
+ "per_run": {
+  "p10-e003-s1001-a6-qot-aware-k-first-fit-20261228T192233Z": {
+   "mean_utilization": 0.6014386198573889,
+   "peak_slots": 10,
+   "peak_utilization": 1.25,
+   "slots": 8,
+   "window_s": 140.70430000000002
+  },
+  "p10-e003-s1001-a9-qot-aware-k-first-fit-20261228T192523Z": {
+   "mean_utilization": 0.7312961029803177,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 115.7192
+  },
+  "p10-e003-s1001-a9-qot-aware-k-least-loaded-20261228T192721Z": {
+   "mean_utilization": 0.7315350609518902,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 115.6814
+  },
+  "p10-e003-s1001-a9-shortest-path-first-fit-20261228T192919Z": {
+   "mean_utilization": 0.7313668890655786,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 115.708
+  },
+  "p10-e003-s1001-a9-shortest-path-least-loaded-20261228T193116Z": {
+   "mean_utilization": 0.7317931591499873,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 115.6406
+  },
+  "p10-e003-s1002-a6-qot-aware-k-first-fit-20261228T193315Z": {
+   "mean_utilization": 0.5661653679927489,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 186.5621
+  },
+  "p10-e003-s1002-a9-qot-aware-k-first-fit-20261228T193619Z": {
+   "mean_utilization": 0.7565128143422652,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 139.6209
+  },
+  "p10-e003-s1002-a9-qot-aware-k-least-loaded-20261228T193823Z": {
+   "mean_utilization": 0.7569752808602248,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 139.53560000000002
+  },
+  "p10-e003-s1002-a9-shortest-path-first-fit-20261228T194027Z": {
+   "mean_utilization": 0.7566515491567407,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 139.5953
+  },
+  "p10-e003-s1002-a9-shortest-path-least-loaded-20261228T194231Z": {
+   "mean_utilization": 0.7567420793731994,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 139.5786
+  },
+  "p10-e003-s1003-a6-qot-aware-k-first-fit-20261228T194436Z": {
+   "mean_utilization": 0.3814008726363139,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 225.1568
+  },
+  "p10-e003-s1003-a9-qot-aware-k-first-fit-20261228T194707Z": {
+   "mean_utilization": 0.4598019331224448,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 186.7652
+  },
+  "p10-e003-s1003-a9-qot-aware-k-least-loaded-20261228T194850Z": {
+   "mean_utilization": 0.4619630268194082,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 185.8915
+  },
+  "p10-e003-s1003-a9-shortest-path-first-fit-20261228T195033Z": {
+   "mean_utilization": 0.46007832716323876,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 186.65300000000002
+  },
+  "p10-e003-s1003-a9-shortest-path-least-loaded-20261228T195216Z": {
+   "mean_utilization": 0.4630575765925541,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 185.4521
+  },
+  "p10-e003-s1004-a6-qot-aware-k-first-fit-20261228T195456Z": {
+   "mean_utilization": 0.5946522942317957,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 162.0695
+  },
+  "p10-e003-s1004-a9-qot-aware-k-first-fit-20261228T195803Z": {
+   "mean_utilization": 0.7950886415554779,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 121.21289999999999
+  },
+  "p10-e003-s1004-a9-qot-aware-k-least-loaded-20261228T200011Z": {
+   "mean_utilization": 0.7993613403558245,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 120.565
+  },
+  "p10-e003-s1004-a9-shortest-path-first-fit-20261228T200219Z": {
+   "mean_utilization": 0.7954167488562921,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 121.16289999999998
+  },
+  "p10-e003-s1004-a9-shortest-path-least-loaded-20261228T200428Z": {
+   "mean_utilization": 0.7992307481794954,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 120.5847
+  },
+  "p10-e003-s1005-a6-qot-aware-k-first-fit-20261228T200636Z": {
+   "mean_utilization": 0.5577439888764748,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 165.8467
+  },
+  "p10-e003-s1005-a9-qot-aware-k-first-fit-20261228T200943Z": {
+   "mean_utilization": 0.7197491382463018,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 128.517
+  },
+  "p10-e003-s1005-a9-qot-aware-k-least-loaded-20261228T201154Z": {
+   "mean_utilization": 0.7142449002914117,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 129.50740000000002
+  },
+  "p10-e003-s1005-a9-shortest-path-first-fit-20261228T201407Z": {
+   "mean_utilization": 0.7187888291668189,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 128.68869999999998
+  },
+  "p10-e003-s1005-a9-shortest-path-least-loaded-20261228T201618Z": {
+   "mean_utilization": 0.7132057170570282,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 129.6961
+  },
+  "p10-e003-s1006-a6-qot-aware-k-first-fit-20261228T201833Z": {
+   "mean_utilization": 0.6179563509340411,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 178.0061
+  },
+  "p10-e003-s1006-a9-qot-aware-k-first-fit-20261228T202154Z": {
+   "mean_utilization": 0.7599419404357507,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 144.7479
+  },
+  "p10-e003-s1006-a9-qot-aware-k-least-loaded-20261228T202418Z": {
+   "mean_utilization": 0.7611155740160679,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 144.5247
+  },
+  "p10-e003-s1006-a9-shortest-path-first-fit-20261228T202644Z": {
+   "mean_utilization": 0.7596585403920806,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 144.8019
+  },
+  "p10-e003-s1006-a9-shortest-path-least-loaded-20261228T202908Z": {
+   "mean_utilization": 0.7609565639075536,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 144.5549
+  },
+  "p10-e003-s1007-a6-qot-aware-k-first-fit-20261228T203135Z": {
+   "mean_utilization": 0.6505657093124457,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 114.9
+  },
+  "p10-e003-s1007-a9-qot-aware-k-first-fit-20261228T203435Z": {
+   "mean_utilization": 0.8083318194008284,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 92.4744
+  },
+  "p10-e003-s1007-a9-qot-aware-k-least-loaded-20261228T203647Z": {
+   "mean_utilization": 0.774807308791031,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 96.47560000000001
+  },
+  "p10-e003-s1007-a9-shortest-path-first-fit-20261228T203905Z": {
+   "mean_utilization": 0.8051495100705623,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 92.8399
+  },
+  "p10-e003-s1007-a9-shortest-path-least-loaded-20261228T211015Z": {
+   "mean_utilization": 0.8121733650597045,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 92.037
+  },
+  "p10-e003-s1008-a6-qot-aware-k-first-fit-20261228T211228Z": {
+   "mean_utilization": 0.643083268034559,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 117.7919
+  },
+  "p10-e003-s1008-a9-qot-aware-k-first-fit-20261228T211502Z": {
+   "mean_utilization": 0.855762017948973,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 88.5176
+  },
+  "p10-e003-s1008-a9-qot-aware-k-least-loaded-20261228T211652Z": {
+   "mean_utilization": 0.7948299850792315,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 95.3034
+  },
+  "p10-e003-s1008-a9-shortest-path-first-fit-20261228T211851Z": {
+   "mean_utilization": 0.8497449082612033,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 89.14439999999999
+  },
+  "p10-e003-s1008-a9-shortest-path-least-loaded-20261228T212043Z": {
+   "mean_utilization": 0.7891200400029165,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 95.99300000000001
+  },
+  "p10-e003-s1009-a6-qot-aware-k-first-fit-20261228T212244Z": {
+   "mean_utilization": 0.6388403954860552,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 145.38060000000002
+  },
+  "p10-e003-s1009-a9-qot-aware-k-first-fit-20261228T212542Z": {
+   "mean_utilization": 0.89323325914969,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 103.9762
+  },
+  "p10-e003-s1009-a9-qot-aware-k-least-loaded-20261228T212746Z": {
+   "mean_utilization": 0.9109571842767072,
+   "peak_slots": 14,
+   "peak_utilization": 1.75,
+   "slots": 8,
+   "window_s": 101.95319999999998
+  },
+  "p10-e003-s1009-a9-shortest-path-first-fit-20261228T212951Z": {
+   "mean_utilization": 0.8935452121851182,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 103.93990000000001
+  },
+  "p10-e003-s1009-a9-shortest-path-least-loaded-20261228T213156Z": {
+   "mean_utilization": 0.9119348336031907,
+   "peak_slots": 14,
+   "peak_utilization": 1.75,
+   "slots": 8,
+   "window_s": 101.84389999999999
+  },
+  "p10-e003-s1010-a6-qot-aware-k-first-fit-20261228T213402Z": {
+   "mean_utilization": 0.6034576817360451,
+   "peak_slots": 10,
+   "peak_utilization": 1.25,
+   "slots": 8,
+   "window_s": 200.7183
+  },
+  "p10-e003-s1010-a9-qot-aware-k-first-fit-20261228T213746Z": {
+   "mean_utilization": 0.8167323423984724,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 148.30440000000002
+  },
+  "p10-e003-s1010-a9-qot-aware-k-least-loaded-20261228T214021Z": {
+   "mean_utilization": 0.8249251693267449,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 146.8315
+  },
+  "p10-e003-s1010-a9-shortest-path-first-fit-20261228T214257Z": {
+   "mean_utilization": 0.8171759075290828,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 148.22390000000001
+  },
+  "p10-e003-s1010-a9-shortest-path-least-loaded-20261228T214532Z": {
+   "mean_utilization": 0.8255970881727469,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 146.712
+  },
+  "p10-e003-s1011-a6-qot-aware-k-first-fit-20261228T214809Z": {
+   "mean_utilization": 0.5021879498014371,
+   "peak_slots": 10,
+   "peak_utilization": 1.25,
+   "slots": 8,
+   "window_s": 138.3944
+  },
+  "p10-e003-s1011-a9-qot-aware-k-first-fit-20261228T215034Z": {
+   "mean_utilization": 0.5819946757954697,
+   "peak_slots": 10,
+   "peak_utilization": 1.25,
+   "slots": 8,
+   "window_s": 119.4169
+  },
+  "p10-e003-s1011-a9-qot-aware-k-least-loaded-20261228T215230Z": {
+   "mean_utilization": 0.5454651051452662,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 127.4142
+  },
+  "p10-e003-s1011-a9-shortest-path-first-fit-20261228T215441Z": {
+   "mean_utilization": 0.5796211862802414,
+   "peak_slots": 10,
+   "peak_utilization": 1.25,
+   "slots": 8,
+   "window_s": 119.9059
+  },
+  "p10-e003-s1011-a9-shortest-path-least-loaded-20261228T215638Z": {
+   "mean_utilization": 0.5428771394827122,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 128.0216
+  },
+  "p10-e003-s1012-a6-qot-aware-k-first-fit-20261228T215851Z": {
+   "mean_utilization": 0.5826999446945141,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 208.29760000000002
+  },
+  "p10-e003-s1012-a9-qot-aware-k-first-fit-20261228T220238Z": {
+   "mean_utilization": 0.7823114782415895,
+   "peak_slots": 16,
+   "peak_utilization": 2.0,
+   "slots": 8,
+   "window_s": 155.14919999999998
+  },
+  "p10-e003-s1012-a9-qot-aware-k-least-loaded-20261228T220516Z": {
+   "mean_utilization": 0.7949190672512991,
+   "peak_slots": 15,
+   "peak_utilization": 1.875,
+   "slots": 8,
+   "window_s": 152.68849999999998
+  },
+  "p10-e003-s1012-a9-shortest-path-first-fit-20261228T220756Z": {
+   "mean_utilization": 0.7822913094928111,
+   "peak_slots": 16,
+   "peak_utilization": 2.0,
+   "slots": 8,
+   "window_s": 155.1532
+  },
+  "p10-e003-s1012-a9-shortest-path-least-loaded-20261228T221036Z": {
+   "mean_utilization": 0.7951299722236779,
+   "peak_slots": 15,
+   "peak_utilization": 1.875,
+   "slots": 8,
+   "window_s": 152.64800000000002
+  },
+  "p10-e003-s1013-a6-qot-aware-k-first-fit-20261228T221317Z": {
+   "mean_utilization": 0.6312994388793698,
+   "peak_slots": 10,
+   "peak_utilization": 1.25,
+   "slots": 8,
+   "window_s": 129.0988
+  },
+  "p10-e003-s1013-a9-qot-aware-k-first-fit-20261228T221612Z": {
+   "mean_utilization": 0.8128929813922312,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 100.25920000000002
+  },
+  "p10-e003-s1013-a9-qot-aware-k-least-loaded-20261228T221826Z": {
+   "mean_utilization": 0.7361256128358631,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 110.71480000000001
+  },
+  "p10-e003-s1013-a9-shortest-path-first-fit-20261228T222054Z": {
+   "mean_utilization": 0.8118524480588758,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 100.3877
+  },
+  "p10-e003-s1013-a9-shortest-path-least-loaded-20261228T222310Z": {
+   "mean_utilization": 0.7301663525010215,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 111.61839999999998
+  },
+  "p10-e003-s1014-a6-qot-aware-k-first-fit-20261228T222541Z": {
+   "mean_utilization": 0.56037827191278,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 150.791
+  },
+  "p10-e003-s1014-a9-qot-aware-k-first-fit-20261228T222853Z": {
+   "mean_utilization": 0.6934090038133395,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 121.8617
+  },
+  "p10-e003-s1014-a9-qot-aware-k-least-loaded-20261228T223118Z": {
+   "mean_utilization": 0.7070378294524348,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 119.5127
+  },
+  "p10-e003-s1014-a9-shortest-path-first-fit-20261228T223350Z": {
+   "mean_utilization": 0.6930848179975674,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 121.9187
+  },
+  "p10-e003-s1014-a9-shortest-path-least-loaded-20261228T223617Z": {
+   "mean_utilization": 0.7062719456245827,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 119.6423
+  },
+  "p10-e003-s1015-a6-qot-aware-k-first-fit-20261228T223851Z": {
+   "mean_utilization": 0.5304829567969567,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 156.46120000000002
+  },
+  "p10-e003-s1015-a9-qot-aware-k-first-fit-20261228T224157Z": {
+   "mean_utilization": 0.6623008010647882,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 125.3207
+  },
+  "p10-e003-s1015-a9-qot-aware-k-least-loaded-20261228T224416Z": {
+   "mean_utilization": 0.6101406852100427,
+   "peak_slots": 10,
+   "peak_utilization": 1.25,
+   "slots": 8,
+   "window_s": 136.0342
+  },
+  "p10-e003-s1015-a9-shortest-path-first-fit-20261228T224654Z": {
+   "mean_utilization": 0.6607422762810241,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 125.6163
+  },
+  "p10-e003-s1015-a9-shortest-path-least-loaded-20261228T224915Z": {
+   "mean_utilization": 0.6055711082753844,
+   "peak_slots": 10,
+   "peak_utilization": 1.25,
+   "slots": 8,
+   "window_s": 137.0607
+  },
+  "p10-e003-s1016-a6-qot-aware-k-first-fit-20261228T225157Z": {
+   "mean_utilization": 0.5849290462839606,
+   "peak_slots": 8,
+   "peak_utilization": 1.0,
+   "slots": 8,
+   "window_s": 150.87300000000002
+  },
+  "p10-e003-s1016-a9-qot-aware-k-first-fit-20261228T225512Z": {
+   "mean_utilization": 0.7709787017679656,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 114.4649
+  },
+  "p10-e003-s1016-a9-qot-aware-k-least-loaded-20261228T225739Z": {
+   "mean_utilization": 0.703598197194058,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 125.42670000000001
+  },
+  "p10-e003-s1016-a9-shortest-path-first-fit-20261228T230024Z": {
+   "mean_utilization": 0.7667632252537487,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 115.0942
+  },
+  "p10-e003-s1016-a9-shortest-path-least-loaded-20261228T230253Z": {
+   "mean_utilization": 0.6992059555709085,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 126.21460000000002
+  },
+  "p10-e003-s1017-a6-qot-aware-k-first-fit-20261228T230542Z": {
+   "mean_utilization": 0.6047154568078729,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 124.6454
+  },
+  "p10-e003-s1017-a9-qot-aware-k-first-fit-20261228T230852Z": {
+   "mean_utilization": 0.7167403930637595,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 105.16359999999999
+  },
+  "p10-e003-s1017-a9-qot-aware-k-least-loaded-20261228T231124Z": {
+   "mean_utilization": 0.622298214385966,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 121.12360000000001
+  },
+  "p10-e003-s1017-a9-shortest-path-first-fit-20261228T231418Z": {
+   "mean_utilization": 0.7163024254974203,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 105.2279
+  },
+  "p10-e003-s1017-a9-shortest-path-least-loaded-20261228T231653Z": {
+   "mean_utilization": 0.6192516400412421,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 121.71950000000001
+  },
+  "p10-e003-s1018-a6-qot-aware-k-first-fit-20261228T231950Z": {
+   "mean_utilization": 0.5720966674933511,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 172.1737
+  },
+  "p10-e003-s1018-a9-qot-aware-k-first-fit-20261228T232334Z": {
+   "mean_utilization": 0.7508343026845569,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 131.1874
+  },
+  "p10-e003-s1018-a9-qot-aware-k-least-loaded-20261228T232621Z": {
+   "mean_utilization": 0.7035226844997168,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 140.0097
+  },
+  "p10-e003-s1018-a9-shortest-path-first-fit-20261228T232924Z": {
+   "mean_utilization": 0.7497187603229044,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 131.3826
+  },
+  "p10-e003-s1018-a9-shortest-path-least-loaded-20261228T233213Z": {
+   "mean_utilization": 0.7026800287635113,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 140.1776
+  },
+  "p10-e003-s1019-a6-qot-aware-k-first-fit-20261228T233519Z": {
+   "mean_utilization": 0.5234402884612682,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 177.9095
+  },
+  "p10-e003-s1019-a9-qot-aware-k-first-fit-20261228T233906Z": {
+   "mean_utilization": 0.6816147370778657,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 136.6241
+  },
+  "p10-e003-s1019-a9-qot-aware-k-least-loaded-20261228T234159Z": {
+   "mean_utilization": 0.5321154912033095,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 175.009
+  },
+  "p10-e003-s1019-a9-shortest-path-first-fit-20261228T234538Z": {
+   "mean_utilization": 0.6775190978537649,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 137.45
+  },
+  "p10-e003-s1019-a9-shortest-path-least-loaded-20261228T234835Z": {
+   "mean_utilization": 0.5302934964520873,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 175.6103
+  },
+  "p10-e003-s1020-a6-qot-aware-k-first-fit-20261228T235224Z": {
+   "mean_utilization": 0.58853786002479,
+   "peak_slots": 10,
+   "peak_utilization": 1.25,
+   "slots": 8,
+   "window_s": 174.5852
+  },
+  "p10-e003-s1020-a9-qot-aware-k-first-fit-20261228T235604Z": {
+   "mean_utilization": 0.7885557725736084,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 130.30149999999998
+  },
+  "p10-e003-s1020-a9-qot-aware-k-least-loaded-20261228T235854Z": {
+   "mean_utilization": 0.605812974479797,
+   "peak_slots": 10,
+   "peak_utilization": 1.25,
+   "slots": 8,
+   "window_s": 169.6068
+  },
+  "p10-e003-s1020-a9-shortest-path-first-fit-20261229T000243Z": {
+   "mean_utilization": 0.7859764964342293,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 130.7291
+  },
+  "p10-e003-s1020-a9-shortest-path-least-loaded-20261229T000535Z": {
+   "mean_utilization": 0.6034398715480596,
+   "peak_slots": 10,
+   "peak_utilization": 1.25,
+   "slots": 8,
+   "window_s": 170.2738
+  },
+  "p10-e003-s1021-a6-qot-aware-k-first-fit-20261229T000927Z": {
+   "mean_utilization": 0.6004141047424373,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 158.8487
+  },
+  "p10-e003-s1021-a9-qot-aware-k-first-fit-20261229T001310Z": {
+   "mean_utilization": 0.805319201933948,
+   "peak_slots": 14,
+   "peak_utilization": 1.75,
+   "slots": 8,
+   "window_s": 118.4313
+  },
+  "p10-e003-s1021-a9-qot-aware-k-least-loaded-20261229T001613Z": {
+   "mean_utilization": 0.6305976909049795,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 151.24540000000002
+  },
+  "p10-e003-s1021-a9-shortest-path-first-fit-20261229T002013Z": {
+   "mean_utilization": 0.8035429186700827,
+   "peak_slots": 14,
+   "peak_utilization": 1.75,
+   "slots": 8,
+   "window_s": 118.6931
+  },
+  "p10-e003-s1021-a9-shortest-path-least-loaded-20261229T002319Z": {
+   "mean_utilization": 0.6260650490611812,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 152.34040000000002
+  },
+  "p10-e003-s1022-a6-qot-aware-k-first-fit-20261229T002724Z": {
+   "mean_utilization": 0.5485132254221408,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 139.9237
+  },
+  "p10-e003-s1022-a9-qot-aware-k-first-fit-20261229T003109Z": {
+   "mean_utilization": 0.652454632087846,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 117.63269999999999
+  },
+  "p10-e003-s1022-a9-qot-aware-k-least-loaded-20261229T003418Z": {
+   "mean_utilization": 0.4831404443633093,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 158.85649999999998
+  },
+  "p10-e003-s1022-a9-shortest-path-first-fit-20261229T003828Z": {
+   "mean_utilization": 0.650072249072112,
+   "peak_slots": 13,
+   "peak_utilization": 1.625,
+   "slots": 8,
+   "window_s": 118.06379999999999
+  },
+  "p10-e003-s1022-a9-shortest-path-least-loaded-20261229T004140Z": {
+   "mean_utilization": 0.4810307784488186,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 159.55319999999998
+  },
+  "p10-e003-s1023-a6-qot-aware-k-first-fit-20261229T004553Z": {
+   "mean_utilization": 0.5620955240433202,
+   "peak_slots": 10,
+   "peak_utilization": 1.25,
+   "slots": 8,
+   "window_s": 187.91290000000004
+  },
+  "p10-e003-s1023-a9-qot-aware-k-first-fit-20261229T005039Z": {
+   "mean_utilization": 0.7259864308410717,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 145.4917
+  },
+  "p10-e003-s1023-a9-qot-aware-k-least-loaded-20261229T005421Z": {
+   "mean_utilization": 0.6130964957290757,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 172.2812
+  },
+  "p10-e003-s1023-a9-shortest-path-first-fit-20261229T005847Z": {
+   "mean_utilization": 0.7245164003075719,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 145.7869
+  },
+  "p10-e003-s1023-a9-shortest-path-least-loaded-20261229T010231Z": {
+   "mean_utilization": 0.6116667506351199,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 172.68390000000002
+  },
+  "p10-e003-s1024-a6-qot-aware-k-first-fit-20261229T010701Z": {
+   "mean_utilization": 0.4756265418827606,
+   "peak_slots": 10,
+   "peak_utilization": 1.25,
+   "slots": 8,
+   "window_s": 208.1465
+  },
+  "p10-e003-s1024-a9-qot-aware-k-first-fit-20261229T011137Z": {
+   "mean_utilization": 0.5870235770014836,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 168.6474
+  },
+  "p10-e003-s1024-a9-qot-aware-k-least-loaded-20261229T011511Z": {
+   "mean_utilization": 0.4717988211701372,
+   "peak_slots": 8,
+   "peak_utilization": 1.0,
+   "slots": 8,
+   "window_s": 209.83520000000001
+  },
+  "p10-e003-s1024-a9-shortest-path-first-fit-20261229T011944Z": {
+   "mean_utilization": 0.584474238855139,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 169.383
+  },
+  "p10-e003-s1024-a9-shortest-path-least-loaded-20261229T012326Z": {
+   "mean_utilization": 0.46891985022984184,
+   "peak_slots": 8,
+   "peak_utilization": 1.0,
+   "slots": 8,
+   "window_s": 211.12349999999998
+  },
+  "p10-e003-s1025-a6-qot-aware-k-first-fit-20261229T012804Z": {
+   "mean_utilization": 0.5520934257418165,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 177.7326
+  },
+  "p10-e003-s1025-a9-qot-aware-k-first-fit-20261229T013202Z": {
+   "mean_utilization": 0.6307766282554498,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 155.56220000000002
+  },
+  "p10-e003-s1025-a9-qot-aware-k-least-loaded-20261229T013531Z": {
+   "mean_utilization": 0.4861617916715594,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 201.8361
+  },
+  "p10-e003-s1025-a9-shortest-path-first-fit-20261229T014014Z": {
+   "mean_utilization": 0.6300156468599378,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 155.7501
+  },
+  "p10-e003-s1025-a9-shortest-path-least-loaded-20261229T014346Z": {
+   "mean_utilization": 0.4850994744364319,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 202.27809999999997
+  },
+  "p10-e003-s1026-a6-qot-aware-k-first-fit-20261229T014832Z": {
+   "mean_utilization": 0.5353674223855457,
+   "peak_slots": 8,
+   "peak_utilization": 1.0,
+   "slots": 8,
+   "window_s": 135.65449999999998
+  },
+  "p10-e003-s1026-a9-qot-aware-k-first-fit-20261229T015228Z": {
+   "mean_utilization": 0.580239190373582,
+   "peak_slots": 8,
+   "peak_utilization": 1.0,
+   "slots": 8,
+   "window_s": 125.16390000000001
+  },
+  "p10-e003-s1026-a9-qot-aware-k-least-loaded-20261229T015606Z": {
+   "mean_utilization": 0.48971150682123454,
+   "peak_slots": 6,
+   "peak_utilization": 0.75,
+   "slots": 8,
+   "window_s": 148.3016
+  },
+  "p10-e003-s1026-a9-shortest-path-first-fit-20261229T020059Z": {
+   "mean_utilization": 0.5786248606719137,
+   "peak_slots": 8,
+   "peak_utilization": 1.0,
+   "slots": 8,
+   "window_s": 125.51310000000001
+  },
+  "p10-e003-s1026-a9-shortest-path-least-loaded-20261229T020441Z": {
+   "mean_utilization": 0.48732747265430243,
+   "peak_slots": 6,
+   "peak_utilization": 0.75,
+   "slots": 8,
+   "window_s": 149.0271
+  },
+  "p10-e003-s1027-a6-qot-aware-k-first-fit-20261229T020939Z": {
+   "mean_utilization": 0.6451997471816008,
+   "peak_slots": 10,
+   "peak_utilization": 1.25,
+   "slots": 8,
+   "window_s": 150.14730000000003
+  },
+  "p10-e003-s1027-a9-qot-aware-k-first-fit-20261229T021420Z": {
+   "mean_utilization": 0.8638462402736483,
+   "peak_slots": 14,
+   "peak_utilization": 1.75,
+   "slots": 8,
+   "window_s": 112.1438
+  },
+  "p10-e003-s1027-a9-qot-aware-k-least-loaded-20261229T021812Z": {
+   "mean_utilization": 0.636636901084862,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 152.1668
+  },
+  "p10-e003-s1027-a9-shortest-path-first-fit-20261229T022319Z": {
+   "mean_utilization": 0.8624672930145267,
+   "peak_slots": 14,
+   "peak_utilization": 1.75,
+   "slots": 8,
+   "window_s": 112.32310000000001
+  },
+  "p10-e003-s1027-a9-shortest-path-least-loaded-20261229T022714Z": {
+   "mean_utilization": 0.6326307513073824,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 153.1304
+  },
+  "p10-e003-s1028-a6-qot-aware-k-first-fit-20261229T023225Z": {
+   "mean_utilization": 0.55476029655253,
+   "peak_slots": 8,
+   "peak_utilization": 1.0,
+   "slots": 8,
+   "window_s": 148.9382
+  },
+  "p10-e003-s1028-a9-qot-aware-k-first-fit-20261229T023656Z": {
+   "mean_utilization": 0.5957239099964814,
+   "peak_slots": 10,
+   "peak_utilization": 1.25,
+   "slots": 8,
+   "window_s": 138.6968
+  },
+  "p10-e003-s1028-a9-qot-aware-k-least-loaded-20261229T024056Z": {
+   "mean_utilization": 0.43384113092209564,
+   "peak_slots": 6,
+   "peak_utilization": 0.75,
+   "slots": 8,
+   "window_s": 190.4499
+  },
+  "p10-e003-s1028-a9-shortest-path-first-fit-20261229T024615Z": {
+   "mean_utilization": 0.5948618336647521,
+   "peak_slots": 10,
+   "peak_utilization": 1.25,
+   "slots": 8,
+   "window_s": 138.8978
+  },
+  "p10-e003-s1028-a9-shortest-path-least-loaded-20261229T025018Z": {
+   "mean_utilization": 0.43037081947812755,
+   "peak_slots": 6,
+   "peak_utilization": 0.75,
+   "slots": 8,
+   "window_s": 191.98559999999998
+  },
+  "p10-e003-s1029-a6-qot-aware-k-first-fit-20261229T025543Z": {
+   "mean_utilization": 0.5317399302202873,
+   "peak_slots": 10,
+   "peak_utilization": 1.25,
+   "slots": 8,
+   "window_s": 207.33820000000003
+  },
+  "p10-e003-s1029-a9-qot-aware-k-first-fit-20261229T030118Z": {
+   "mean_utilization": 0.6510255202003917,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 169.3482
+  },
+  "p10-e003-s1029-a9-qot-aware-k-least-loaded-20261229T030551Z": {
+   "mean_utilization": 0.5178507011768948,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 212.8992
+  },
+  "p10-e003-s1029-a9-shortest-path-first-fit-20261229T031126Z": {
+   "mean_utilization": 0.650250663521085,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 169.55
+  },
+  "p10-e003-s1029-a9-shortest-path-least-loaded-20261229T031603Z": {
+   "mean_utilization": 0.5142151933449127,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 214.4044
+  },
+  "p10-e003-s1030-a6-qot-aware-k-first-fit-20261229T032143Z": {
+   "mean_utilization": 0.577385619177973,
+   "peak_slots": 9,
+   "peak_utilization": 1.125,
+   "slots": 8,
+   "window_s": 188.1325
+  },
+  "p10-e003-s1030-a9-qot-aware-k-first-fit-20261229T032708Z": {
+   "mean_utilization": 0.757048830259373,
+   "peak_slots": 12,
+   "peak_utilization": 1.5,
+   "slots": 8,
+   "window_s": 143.48479999999998
+  },
+  "p10-e003-s1030-a9-qot-aware-k-least-loaded-20261229T121532Z": {
+   "mean_utilization": 0.6546660133566935,
+   "peak_slots": 10,
+   "peak_utilization": 1.25,
+   "slots": 8,
+   "window_s": 165.9243
+  },
+  "p10-e003-s1030-a9-shortest-path-first-fit-20261229T122037Z": {
+   "mean_utilization": 0.7445606800675023,
+   "peak_slots": 11,
+   "peak_utilization": 1.375,
+   "slots": 8,
+   "window_s": 145.89139999999998
+  },
+  "p10-e003-s1030-a9-shortest-path-least-loaded-20261229T122459Z": {
+   "mean_utilization": 0.6495964578230252,
+   "peak_slots": 10,
+   "peak_utilization": 1.25,
+   "slots": 8,
+   "window_s": 167.2192
+  }
+ }
+}
