@@ -61,3 +61,272 @@
 [2026-12-28T20:39:05Z] START E3-full seed=1007 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1007 --level 9 --routing shortest_path --spectrum first_fit
 [2026-12-28T20:41:12Z] END   rc=0 E3-full seed=1007 arm=3
 [2026-12-28T20:41:19Z] START E3-full seed=1007 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1007 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-28T20:57:08Z] === run-phase10.sh ? e3 ===
+[2026-12-28T20:57:08Z] git=c7b40397858212f19a7f5fbcd62fd023cdd9adb6 catalog_sha256=fab31d2fdba340c9 host=codespaces-c6fbf9 utc_start=2026-12-28T20:57:08Z
+[2026-12-28T20:57:08Z] == boot recovery preamble ==
+[2026-12-28T21:09:06Z] recovery: labctl reset + up (killed containers corrupt the karaf/atomix volume; a plain restart does NOT fix — verified 2x)
+[2026-12-28T21:10:06Z] reconciling ledger (§7.6 restart reconciliation)
+[2026-12-28T21:10:08Z] WARN: reconcile reported errors — reset_live_state verifies end state
+[2026-12-28T21:10:08Z] releasing stranded ledger state (reset_live_state)
+[2026-12-28T21:10:08Z] == preamble done ==
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1001 arm=0
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1001 arm=1
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1001 arm=2
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1001 arm=3
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1001 arm=4
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1002 arm=0
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1002 arm=1
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1002 arm=2
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1002 arm=3
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1002 arm=4
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1003 arm=0
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1003 arm=1
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1003 arm=2
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1003 arm=3
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1003 arm=4
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1004 arm=0
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1004 arm=1
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1004 arm=2
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1004 arm=3
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1004 arm=4
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1005 arm=0
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1005 arm=1
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1005 arm=2
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1005 arm=3
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1005 arm=4
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1006 arm=0
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1006 arm=1
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1006 arm=2
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1006 arm=3
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1006 arm=4
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1007 arm=0
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1007 arm=1
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1007 arm=2
+[2026-12-28T21:10:15Z] SKIP (sealed): E3-full seed=1007 arm=3
+[2026-12-28T21:10:15Z] START E3-full seed=1007 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1007 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-28T21:12:21Z] END   rc=0 E3-full seed=1007 arm=4
+[2026-12-28T21:12:28Z] START E3-full seed=1008 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1008 --level 6
+[2026-12-28T21:14:54Z] END   rc=0 E3-full seed=1008 arm=0
+[2026-12-28T21:15:02Z] START E3-full seed=1008 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1008 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-28T21:16:44Z] END   rc=0 E3-full seed=1008 arm=1
+[2026-12-28T21:16:51Z] START E3-full seed=1008 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1008 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-28T21:18:43Z] END   rc=0 E3-full seed=1008 arm=2
+[2026-12-28T21:18:51Z] START E3-full seed=1008 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1008 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-28T21:20:34Z] END   rc=0 E3-full seed=1008 arm=3
+[2026-12-28T21:20:43Z] START E3-full seed=1008 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1008 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-28T21:22:35Z] END   rc=0 E3-full seed=1008 arm=4
+[2026-12-28T21:22:44Z] START E3-full seed=1009 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1009 --level 6
+[2026-12-28T21:25:32Z] END   rc=0 E3-full seed=1009 arm=0
+[2026-12-28T21:25:42Z] START E3-full seed=1009 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1009 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-28T21:27:36Z] END   rc=0 E3-full seed=1009 arm=1
+[2026-12-28T21:27:46Z] START E3-full seed=1009 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1009 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-28T21:29:41Z] END   rc=0 E3-full seed=1009 arm=2
+[2026-12-28T21:29:51Z] START E3-full seed=1009 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1009 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-28T21:31:45Z] END   rc=0 E3-full seed=1009 arm=3
+[2026-12-28T21:31:56Z] START E3-full seed=1009 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1009 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-28T21:33:51Z] END   rc=0 E3-full seed=1009 arm=4
+[2026-12-28T21:34:02Z] START E3-full seed=1010 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1010 --level 6
+[2026-12-28T21:37:34Z] END   rc=0 E3-full seed=1010 arm=0
+[2026-12-28T21:37:46Z] START E3-full seed=1010 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1010 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-28T21:40:09Z] END   rc=0 E3-full seed=1010 arm=1
+[2026-12-28T21:40:21Z] START E3-full seed=1010 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1010 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-28T21:42:43Z] END   rc=0 E3-full seed=1010 arm=2
+[2026-12-28T21:42:57Z] START E3-full seed=1010 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1010 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-28T21:45:19Z] END   rc=0 E3-full seed=1010 arm=3
+[2026-12-28T21:45:32Z] START E3-full seed=1010 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1010 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-28T21:47:55Z] END   rc=0 E3-full seed=1010 arm=4
+[2026-12-28T21:48:09Z] START E3-full seed=1011 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1011 --level 6
+[2026-12-28T21:50:19Z] END   rc=0 E3-full seed=1011 arm=0
+[2026-12-28T21:50:34Z] START E3-full seed=1011 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1011 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-28T21:52:15Z] END   rc=0 E3-full seed=1011 arm=1
+[2026-12-28T21:52:30Z] START E3-full seed=1011 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1011 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-28T21:54:24Z] END   rc=0 E3-full seed=1011 arm=2
+[2026-12-28T21:54:41Z] START E3-full seed=1011 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1011 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-28T21:56:22Z] END   rc=0 E3-full seed=1011 arm=3
+[2026-12-28T21:56:38Z] START E3-full seed=1011 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1011 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-28T21:58:33Z] END   rc=0 E3-full seed=1011 arm=4
+[2026-12-28T21:58:50Z] START E3-full seed=1012 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1012 --level 6
+[2026-12-28T22:02:20Z] END   rc=0 E3-full seed=1012 arm=0
+[2026-12-28T22:02:38Z] START E3-full seed=1012 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1012 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-28T22:04:58Z] END   rc=0 E3-full seed=1012 arm=1
+[2026-12-28T22:05:16Z] START E3-full seed=1012 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1012 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-28T22:07:37Z] END   rc=0 E3-full seed=1012 arm=2
+[2026-12-28T22:07:56Z] START E3-full seed=1012 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1012 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-28T22:10:16Z] END   rc=0 E3-full seed=1012 arm=3
+[2026-12-28T22:10:36Z] START E3-full seed=1012 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1012 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-28T22:12:56Z] END   rc=0 E3-full seed=1012 arm=4
+[2026-12-28T22:13:17Z] START E3-full seed=1013 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1013 --level 6
+[2026-12-28T22:15:50Z] END   rc=0 E3-full seed=1013 arm=0
+[2026-12-28T22:16:12Z] START E3-full seed=1013 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1013 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-28T22:18:04Z] END   rc=0 E3-full seed=1013 arm=1
+[2026-12-28T22:18:26Z] START E3-full seed=1013 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1013 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-28T22:20:32Z] END   rc=0 E3-full seed=1013 arm=2
+[2026-12-28T22:20:54Z] START E3-full seed=1013 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1013 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-28T22:22:47Z] END   rc=0 E3-full seed=1013 arm=3
+[2026-12-28T22:23:10Z] START E3-full seed=1013 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1013 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-28T22:25:17Z] END   rc=0 E3-full seed=1013 arm=4
+[2026-12-28T22:25:41Z] START E3-full seed=1014 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1014 --level 6
+[2026-12-28T22:28:28Z] END   rc=0 E3-full seed=1014 arm=0
+[2026-12-28T22:28:53Z] START E3-full seed=1014 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1014 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-28T22:30:53Z] END   rc=0 E3-full seed=1014 arm=1
+[2026-12-28T22:31:18Z] START E3-full seed=1014 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1014 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-28T22:33:24Z] END   rc=0 E3-full seed=1014 arm=2
+[2026-12-28T22:33:50Z] START E3-full seed=1014 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1014 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-28T22:35:50Z] END   rc=0 E3-full seed=1014 arm=3
+[2026-12-28T22:36:17Z] START E3-full seed=1014 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1014 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-28T22:38:23Z] END   rc=0 E3-full seed=1014 arm=4
+[2026-12-28T22:38:51Z] START E3-full seed=1015 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1015 --level 6
+[2026-12-28T22:41:29Z] END   rc=0 E3-full seed=1015 arm=0
+[2026-12-28T22:41:57Z] START E3-full seed=1015 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1015 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-28T22:43:47Z] END   rc=0 E3-full seed=1015 arm=1
+[2026-12-28T22:44:16Z] START E3-full seed=1015 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1015 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-28T22:46:24Z] END   rc=0 E3-full seed=1015 arm=2
+[2026-12-28T22:46:54Z] START E3-full seed=1015 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1015 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-28T22:48:44Z] END   rc=0 E3-full seed=1015 arm=3
+[2026-12-28T22:49:15Z] START E3-full seed=1015 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1015 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-28T22:51:25Z] END   rc=0 E3-full seed=1015 arm=4
+[2026-12-28T22:51:56Z] START E3-full seed=1016 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1016 --level 6
+[2026-12-28T22:54:40Z] END   rc=0 E3-full seed=1016 arm=0
+[2026-12-28T22:55:12Z] START E3-full seed=1016 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1016 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-28T22:57:06Z] END   rc=0 E3-full seed=1016 arm=1
+[2026-12-28T22:57:39Z] START E3-full seed=1016 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1016 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-28T22:59:50Z] END   rc=0 E3-full seed=1016 arm=2
+[2026-12-28T23:00:24Z] START E3-full seed=1016 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1016 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-28T23:02:18Z] END   rc=0 E3-full seed=1016 arm=3
+[2026-12-28T23:02:53Z] START E3-full seed=1016 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1016 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-28T23:05:05Z] END   rc=0 E3-full seed=1016 arm=4
+[2026-12-28T23:05:42Z] START E3-full seed=1017 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1017 --level 6
+[2026-12-28T23:08:15Z] END   rc=0 E3-full seed=1017 arm=0
+[2026-12-28T23:08:52Z] START E3-full seed=1017 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1017 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-28T23:10:46Z] END   rc=0 E3-full seed=1017 arm=1
+[2026-12-28T23:11:24Z] START E3-full seed=1017 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1017 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-28T23:13:39Z] END   rc=0 E3-full seed=1017 arm=2
+[2026-12-28T23:14:18Z] START E3-full seed=1017 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1017 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-28T23:16:12Z] END   rc=0 E3-full seed=1017 arm=3
+[2026-12-28T23:16:53Z] START E3-full seed=1017 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1017 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-28T23:19:09Z] END   rc=0 E3-full seed=1017 arm=4
+[2026-12-28T23:19:50Z] START E3-full seed=1018 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1018 --level 6
+[2026-12-28T23:22:53Z] END   rc=0 E3-full seed=1018 arm=0
+[2026-12-28T23:23:34Z] START E3-full seed=1018 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1018 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-28T23:25:38Z] END   rc=0 E3-full seed=1018 arm=1
+[2026-12-28T23:26:20Z] START E3-full seed=1018 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1018 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-28T23:28:41Z] END   rc=0 E3-full seed=1018 arm=2
+[2026-12-28T23:29:24Z] START E3-full seed=1018 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1018 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-28T23:31:29Z] END   rc=0 E3-full seed=1018 arm=3
+[2026-12-28T23:32:13Z] START E3-full seed=1018 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1018 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-28T23:34:34Z] END   rc=0 E3-full seed=1018 arm=4
+[2026-12-28T23:35:19Z] START E3-full seed=1019 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1019 --level 6
+[2026-12-28T23:38:18Z] END   rc=0 E3-full seed=1019 arm=0
+[2026-12-28T23:39:06Z] START E3-full seed=1019 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1019 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-28T23:41:12Z] END   rc=0 E3-full seed=1019 arm=1
+[2026-12-28T23:41:59Z] START E3-full seed=1019 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1019 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-28T23:44:50Z] END   rc=0 E3-full seed=1019 arm=2
+[2026-12-28T23:45:38Z] START E3-full seed=1019 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1019 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-28T23:47:45Z] END   rc=0 E3-full seed=1019 arm=3
+[2026-12-28T23:48:34Z] START E3-full seed=1019 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1019 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-28T23:51:33Z] END   rc=0 E3-full seed=1019 arm=4
+[2026-12-28T23:52:24Z] START E3-full seed=1020 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1020 --level 6
+[2026-12-28T23:55:13Z] END   rc=0 E3-full seed=1020 arm=0
+[2026-12-28T23:56:04Z] START E3-full seed=1020 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1020 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-28T23:58:01Z] END   rc=0 E3-full seed=1020 arm=1
+[2026-12-28T23:58:54Z] START E3-full seed=1020 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1020 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-29T00:01:49Z] END   rc=0 E3-full seed=1020 arm=2
+[2026-12-29T00:02:43Z] START E3-full seed=1020 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1020 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-29T00:04:40Z] END   rc=0 E3-full seed=1020 arm=3
+[2026-12-29T00:05:35Z] START E3-full seed=1020 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1020 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-29T00:08:31Z] END   rc=0 E3-full seed=1020 arm=4
+[2026-12-29T00:09:27Z] START E3-full seed=1021 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1021 --level 6
+[2026-12-29T00:12:14Z] END   rc=0 E3-full seed=1021 arm=0
+[2026-12-29T00:13:10Z] START E3-full seed=1021 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1021 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-29T00:15:15Z] END   rc=0 E3-full seed=1021 arm=1
+[2026-12-29T00:16:13Z] START E3-full seed=1021 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1021 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-29T00:19:14Z] END   rc=0 E3-full seed=1021 arm=2
+[2026-12-29T00:20:13Z] START E3-full seed=1021 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1021 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-29T00:22:18Z] END   rc=0 E3-full seed=1021 arm=3
+[2026-12-29T00:23:19Z] START E3-full seed=1021 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1021 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-29T00:26:23Z] END   rc=0 E3-full seed=1021 arm=4
+[2026-12-29T00:27:24Z] START E3-full seed=1022 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1022 --level 6
+[2026-12-29T00:30:07Z] END   rc=0 E3-full seed=1022 arm=0
+[2026-12-29T00:31:09Z] START E3-full seed=1022 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1022 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-29T00:33:15Z] END   rc=0 E3-full seed=1022 arm=1
+[2026-12-29T00:34:18Z] START E3-full seed=1022 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1022 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-29T00:37:24Z] END   rc=0 E3-full seed=1022 arm=2
+[2026-12-29T00:38:28Z] START E3-full seed=1022 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1022 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-29T00:40:35Z] END   rc=0 E3-full seed=1022 arm=3
+[2026-12-29T00:41:40Z] START E3-full seed=1022 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1022 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-29T00:44:47Z] END   rc=0 E3-full seed=1022 arm=4
+[2026-12-29T00:45:53Z] START E3-full seed=1023 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1023 --level 6
+[2026-12-29T00:49:32Z] END   rc=0 E3-full seed=1023 arm=0
+[2026-12-29T00:50:39Z] START E3-full seed=1023 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1023 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-29T00:53:12Z] END   rc=0 E3-full seed=1023 arm=1
+[2026-12-29T00:54:21Z] START E3-full seed=1023 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1023 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-29T00:57:36Z] END   rc=0 E3-full seed=1023 arm=2
+[2026-12-29T00:58:47Z] START E3-full seed=1023 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1023 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-29T01:01:20Z] END   rc=0 E3-full seed=1023 arm=3
+[2026-12-29T01:02:31Z] START E3-full seed=1023 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1023 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-29T01:05:48Z] END   rc=0 E3-full seed=1023 arm=4
+[2026-12-29T01:07:01Z] START E3-full seed=1024 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1024 --level 6
+[2026-12-29T01:10:23Z] END   rc=0 E3-full seed=1024 arm=0
+[2026-12-29T01:11:37Z] START E3-full seed=1024 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1024 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-29T01:13:56Z] END   rc=0 E3-full seed=1024 arm=1
+[2026-12-29T01:15:11Z] START E3-full seed=1024 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1024 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-29T01:18:28Z] END   rc=0 E3-full seed=1024 arm=2
+[2026-12-29T01:19:44Z] START E3-full seed=1024 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1024 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-29T01:22:05Z] END   rc=0 E3-full seed=1024 arm=3
+[2026-12-29T01:23:26Z] START E3-full seed=1024 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1024 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-29T01:26:44Z] END   rc=0 E3-full seed=1024 arm=4
+[2026-12-29T01:28:03Z] START E3-full seed=1025 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1025 --level 6
+[2026-12-29T01:30:42Z] END   rc=0 E3-full seed=1025 arm=0
+[2026-12-29T01:32:02Z] START E3-full seed=1025 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1025 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-29T01:34:10Z] END   rc=0 E3-full seed=1025 arm=1
+[2026-12-29T01:35:31Z] START E3-full seed=1025 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1025 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-29T01:38:51Z] END   rc=0 E3-full seed=1025 arm=2
+[2026-12-29T01:40:13Z] START E3-full seed=1025 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1025 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-29T01:42:21Z] END   rc=0 E3-full seed=1025 arm=3
+[2026-12-29T01:43:46Z] START E3-full seed=1025 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1025 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-29T01:47:06Z] END   rc=0 E3-full seed=1025 arm=4
+[2026-12-29T01:48:32Z] START E3-full seed=1026 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1026 --level 6
+[2026-12-29T01:51:01Z] END   rc=0 E3-full seed=1026 arm=0
+[2026-12-29T01:52:27Z] START E3-full seed=1026 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1026 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-29T01:54:37Z] END   rc=0 E3-full seed=1026 arm=1
+[2026-12-29T01:56:06Z] START E3-full seed=1026 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1026 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-29T01:59:29Z] END   rc=0 E3-full seed=1026 arm=2
+[2026-12-29T02:00:59Z] START E3-full seed=1026 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1026 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-29T02:03:10Z] END   rc=0 E3-full seed=1026 arm=3
+[2026-12-29T02:04:41Z] START E3-full seed=1026 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1026 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-29T02:08:07Z] END   rc=0 E3-full seed=1026 arm=4
+[2026-12-29T02:09:39Z] START E3-full seed=1027 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1027 --level 6
+[2026-12-29T02:12:46Z] END   rc=0 E3-full seed=1027 arm=0
+[2026-12-29T02:14:20Z] START E3-full seed=1027 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1027 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-29T02:16:36Z] END   rc=0 E3-full seed=1027 arm=1
+[2026-12-29T02:18:12Z] START E3-full seed=1027 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1027 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-29T02:21:41Z] END   rc=0 E3-full seed=1027 arm=2
+[2026-12-29T02:23:19Z] START E3-full seed=1027 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1027 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-29T02:25:35Z] END   rc=0 E3-full seed=1027 arm=3
+[2026-12-29T02:27:14Z] START E3-full seed=1027 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1027 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-29T02:30:45Z] END   rc=0 E3-full seed=1027 arm=4
+[2026-12-29T02:32:25Z] START E3-full seed=1028 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1028 --level 6
+[2026-12-29T02:35:14Z] END   rc=0 E3-full seed=1028 arm=0
+[2026-12-29T02:36:56Z] START E3-full seed=1028 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1028 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-29T02:39:13Z] END   rc=0 E3-full seed=1028 arm=1
+[2026-12-29T02:40:56Z] START E3-full seed=1028 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1028 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-29T02:44:31Z] END   rc=0 E3-full seed=1028 arm=2
+[2026-12-29T02:46:15Z] START E3-full seed=1028 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1028 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-29T02:48:33Z] END   rc=0 E3-full seed=1028 arm=3
+[2026-12-29T02:50:18Z] START E3-full seed=1028 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1028 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-29T02:53:55Z] END   rc=0 E3-full seed=1028 arm=4
+[2026-12-29T02:55:43Z] START E3-full seed=1029 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1029 --level 6
+[2026-12-29T02:59:28Z] END   rc=0 E3-full seed=1029 arm=0
+[2026-12-29T03:01:18Z] START E3-full seed=1029 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1029 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-29T03:04:01Z] END   rc=0 E3-full seed=1029 arm=1
+[2026-12-29T03:05:51Z] START E3-full seed=1029 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1029 --level 9 --routing qot_aware_k --spectrum least_loaded
+[2026-12-29T03:09:34Z] END   rc=0 E3-full seed=1029 arm=2
+[2026-12-29T03:11:26Z] START E3-full seed=1029 arm=3 :: run_campaign.py --catalog EXP-P10-003 --seed 1029 --level 9 --routing shortest_path --spectrum first_fit
+[2026-12-29T03:14:09Z] END   rc=0 E3-full seed=1029 arm=3
+[2026-12-29T03:16:03Z] START E3-full seed=1029 arm=4 :: run_campaign.py --catalog EXP-P10-003 --seed 1029 --level 9 --routing shortest_path --spectrum least_loaded
+[2026-12-29T03:19:47Z] END   rc=0 E3-full seed=1029 arm=4
+[2026-12-29T03:21:43Z] START E3-full seed=1030 arm=0 :: run_campaign.py --catalog EXP-P10-003 --seed 1030 --level 6
+[2026-12-29T03:25:11Z] END   rc=0 E3-full seed=1030 arm=0
+[2026-12-29T03:27:08Z] START E3-full seed=1030 arm=1 :: run_campaign.py --catalog EXP-P10-003 --seed 1030 --level 9 --routing qot_aware_k --spectrum first_fit
+[2026-12-29T03:29:36Z] END   rc=0 E3-full seed=1030 arm=1
+[2026-12-29T03:31:34Z] START E3-full seed=1030 arm=2 :: run_campaign.py --catalog EXP-P10-003 --seed 1030 --level 9 --routing qot_aware_k --spectrum least_loaded

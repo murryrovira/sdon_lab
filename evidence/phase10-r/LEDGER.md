@@ -152,3 +152,27 @@ checkout). Branch: `phase10-campaign-execution`.
   ran warm. NOT concluded: the 30-seed grid will decide (if p50 stays ~1.1 s
   across 30 seeds, December's 2.43 s was a post-restart artifact; record as
   such in RESULTS.md cross-check).
+
+### Machine reboot 2026-12-28 (~20:41-20:56Z) — grid killed mid-cell
+- Grid died during seed 1007 arm 4 (started 20:41:19Z): dir
+  p10-e003-s1007-a9-shortest-path-least-loaded-20261228T204119Z left
+  UNSEALED — preserved, never counted (protocol §4), re-runs with a new id.
+- State at relaunch: 34/150 E3 identities sealed (15 pilot + 19 grid:
+  seeds 1004-1006 complete + 1007 arms 0-2).
+- Relaunch 20:57:08Z (PID detached, setsid nohup): preamble cold-starts
+  (OVS modules reloaded post-reboot; doctor+up; adapter; reconcile +
+  reset_live_state clears stranded rows from the killed cell).
+- Reboot checkpoint committed: c7b4039.
+
+### Machine reboot #2 2026-12-29 (~03:31-11:5xZ) — grid killed mid-cell (final stretch)
+- Grid ran UNINTERRUPTED 02:21-03:31Z (log continuity verified, no HALT),
+  then the machine rebooted during seed 1030 arm 2 (started 03:31:34Z, never
+  ended). Killed dir p10-e003-s1030-a9-qot-aware-k-least-loaded-20261229T033134Z
+  has NO manifest/.sealed/SHA256SUMS (killed pre-finalize) — preserved
+  unsealed, never counted, identity re-runs with a new id.
+- State at assessment (11:55Z): E3 147/150 sealed (seeds 1001-1029 complete +
+  s1030 arms 0-1); total sealed identities 152 (E0x3 + E1 + E2 + E3x147);
+  NO duplicate identities (uniq -d empty).
+- Remaining: s1030 arm 2 (re-run) + arms 3, 4 = 3 cells (~7 min post-preamble).
+- Resumed as a background shell (completion-notified) instead of detached+
+  watcher; run-store durability identical if the session dies.
