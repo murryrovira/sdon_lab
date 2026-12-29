@@ -221,7 +221,34 @@ sidecars; SUCCESS RATE 1.0 over 5 runs).
 
 ## December Campaign 1 cross-check summary
 
-(to be finalized when all cells sealed)
+Authority: December's derived analysis artifacts (JSON/CSV with provenance
+sidecars), NOT hand-written report tables — F-1R.5 established that
+December's E3 report table disagrees with December's own analysis JSON.
+
+| exp | December headline | Campaign 1-R | verdict |
+|---|---|---|---|
+| E0 | physics identical across seeds; only setup_latency wall-jitters (F-10.1) | physics core byte-equal across s1-s3 (read-only field diff) | **AGREES** |
+| E1 layer a + 8 dB prediction | both routes feasible every level; divergence at 8.0 dB | identical sweep; identical 8 dB divergence; live selection matches | **AGREES** |
+| E1 layer b2 | via-r3 BLOCKED_QOT anomaly (F-10.2) | via-r3 ACTIVE — anomaly absent | **DIFFERS** (improvement; Dec root cause not re-derivable, run dirs gone) |
+| E2 offline RX margins | 3.86 / 9.14 / 8.18 dB | byte-identical | **AGREES** |
+| E2 QPSK-32GBd (non-RX) | `raw_snr_tot` AttributeError; row excluded | eval completed (feasible, nulls); row kept | **DIFFERS** (deviation did not reproduce) |
+| E3 blocking | all 5 arms 0/1500 (CORRECTED baseline) | all 5 arms 0/1500, all categories 0, 7500/7500 carried | **EXACT** |
+| E3 latency/util | structural ll>ff gap; sp×ll outliers (2.43 s / 0.565) | gap reproduces (+0.5 s); sp×ll outliers absent (1.89 s / 0.650); uniform +0.18 s host-timing shift (F-1R.5) | **PARTIAL** (structure yes, Dec sp×ll outlier campaign-specific) |
+| E4 restoration | 5/5 success; median 38 051 ms | 5/5; median 38 056.7 ms (Δ 5.7 ms) | **EXACT** |
+| E6 cross-model | OSNR −5.620 / gSNR −5.075 dB | (pending) | (pending) |
+
+Findings raised by the cross-check: F-1R.5 (December E3 report-table defects +
+sp×ll outlier non-reproduction), F-1R.6 (E4 seed-1 stranded-service poisoning,
+fixed in tooling). Findings raised by execution: F-1R.1-F-1R.4 (E1/E2 probes,
+expectation table, analysis dead column, ADR-002 release lag). All recorded in
+`FINDINGS.md`; none relabeled a run, none weakened a golden assertion.
+
+**Net:** every December CORRECTED headline that is a stable physical/algorithmic
+property reproduces exactly (E0, E1-a, E2-RX, E3-blocking, E4). The two E1/E2
+live-layer DIFFERENCES are December anomalies that did NOT reproduce (recorded
+as improvements, not regressions). The E3 latency/utilization PARTIAL is a
+host-timing shift plus a December-specific sp×ll outlier. No headline was
+contradicted by 1-R.
 
 ## Reproducibility statement
 
