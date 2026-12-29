@@ -1156,6 +1156,41 @@ class TestSealedCellsExclusion(unittest.TestCase):
                 mod.main(["--exclude-dir", str(Path(tmp) / "nope.txt")]), 2
             )
 
+    def test_root_selects_a_separate_run_store(self):
+        """Campaign 1-R2 / E3-R2: --root scans a SEPARATE run-store so a
+        fixed-driver re-run does not conflate with the 1-R sealed identities.
+        Backward-compatible: with no --root the scan uses the default RUNS."""
+        import io
+        from contextlib import redirect_stdout
+
+        mod = self._load_module()
+        with tempfile.TemporaryDirectory() as tmp:
+            default_runs = Path(tmp) / "default"
+            r2_runs = Path(tmp) / "r2"
+            default_runs.mkdir()
+            r2_runs.mkdir()
+            # a sealed E3 cell in EACH root (same identity key, different trees)
+            self._fake_runs(default_runs)
+            self._fake_runs(r2_runs)
+            # default scan (no --root) sees the default root only
+            mod.RUNS = default_runs
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                self.assertEqual(mod.main([]), 0)
+            self.assertIn("e003 1001 9 shortest_path least_loaded", buf.getvalue())
+            # --root selects the r2 root, independent of mod.RUNS
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                self.assertEqual(mod.main(["--root", str(r2_runs)]), 0)
+            self.assertIn("e003 1001 9 shortest_path least_loaded", buf.getvalue())
+            # --root on an empty/missing root yields nothing (rc 0)
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                self.assertEqual(
+                    mod.main(["--root", str(Path(tmp) / "does-not-exist")]), 0
+                )
+            self.assertEqual(buf.getvalue().strip(), "")
+
 
 class TestResetLiveState(unittest.TestCase):
     """F-1R.6 regression: reset_live_state must release stranded SERVICE rows

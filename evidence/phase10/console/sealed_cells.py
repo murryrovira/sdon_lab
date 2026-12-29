@@ -72,25 +72,41 @@ def cell_key(run_dir: Path, manifest: dict) -> str | None:
 
 def main(argv: list[str]) -> int:
     exclude: set[str] = set()
-    if argv and argv[0] == "--exclude-dir":
-        if len(argv) < 2:
-            print("sealed_cells: --exclude-dir needs a file path", file=sys.stderr)
+    runs = RUNS  # default: evidence/runs (Campaign 1 / 1-R); --root overrides
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--exclude-dir":
+            if i + 1 >= len(argv):
+                print("sealed_cells: --exclude-dir needs a file path", file=sys.stderr)
+                return 2
+            xpath = Path(argv[i + 1])
+            if not xpath.is_file():
+                print(
+                    f"sealed_cells: exclusion file not found: {xpath}", file=sys.stderr
+                )
+                return 2
+            for line in xpath.read_text().splitlines():
+                line = line.strip()
+                if line and not line.startswith("#"):
+                    exclude.add(line)
+            i += 2
+        elif a == "--root":
+            # Campaign 1-R2 / E3-R2: scan a SEPARATE run-store root so a fixed-
+            # driver re-run does not conflate with the 1-R sealed identities.
+            # Backward-compatible: absent => evidence/runs (unchanged 1-R/1 scan).
+            if i + 1 >= len(argv):
+                print("sealed_cells: --root needs a path", file=sys.stderr)
+                return 2
+            runs = Path(argv[i + 1])
+            i += 2
+        else:
+            print(f"sealed_cells: unknown args: {argv[i:]}", file=sys.stderr)
             return 2
-        xpath = Path(argv[1])
-        if not xpath.is_file():
-            print(f"sealed_cells: exclusion file not found: {xpath}", file=sys.stderr)
-            return 2
-        for line in xpath.read_text().splitlines():
-            line = line.strip()
-            if line and not line.startswith("#"):
-                exclude.add(line)
-    elif argv:
-        print(f"sealed_cells: unknown args: {argv}", file=sys.stderr)
-        return 2
-    if not RUNS.is_dir():
+    if not runs.is_dir():
         return 0
     seen: set[str] = set()
-    for d in sorted(RUNS.glob("p10-*")):
+    for d in sorted(runs.glob("p10-*")):
         if d.name in exclude:
             continue  # invalidated generation (TASK-A6-006): sealed, never counts
         mpath = d / "manifest.yaml"
