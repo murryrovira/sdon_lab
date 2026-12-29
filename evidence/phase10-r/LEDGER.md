@@ -273,3 +273,57 @@ the historical report (sealed; not edited).
   path_stretch null both campaigns (driver does not report; never fabricated).
 - Artifacts: evidence/phase10-r/analysis/e4/ (3 + sidecars).
 - E6 launched 13:16Z (PID 72265) — model consistency & sensitivity, ~1.5 h.
+- 2026-12-29T13:24:43Z | e6 | git f843230 | catalog fab31d2fdba340c9 | exit 0 | log evidence/phase10-r/logs/e6-20261229T131733Z.log | sealed_cells=161
+- 2026-12-29T13:35:15Z | preflight | git 473e0f0 | catalog fab31d2fdba340c9 | exit 0 | log evidence/phase10-r/logs/preflight-20261229T133259Z.log | sealed_cells=161
+- 2026-12-29T13:37:31Z | preflight | git 473e0f0 | catalog fab31d2fdba340c9 | exit 0 | log evidence/phase10-r/logs/preflight-20261229T133259Z.log | sealed_cells=161
+
+### E6 COMPLETE + cross-check — 2026-12-29T13:24:43Z, sealed PASSED, rc=0
+- Run p10-e006-s1-20261229T131953Z. NOT hollow (F-10.6 guard): mn monitors
+  bit-identical to Dec (osnr 27.526 / gosnr 26.799); GNPy 60 evals, canonical
+  baseline/via-r2/QPSK-32GBd-RX bit-identical to Dec. 18 s wall = warm start +
+  deterministic compute (Dec ~1.5 h spanned the F-10.6 fix lineage).
+- Cross-model residual (canonical matched pair): OSNR -5.620437 dB, gSNR
+  -5.074682 dB — EXACT vs Dec bundle CSV (also 1 data row). Unmatched
+  structure identical: 11 gnpy-only + 1 gnpy-excluded (count 48), key-for-key.
+- Sensitivity (fiber_loss +0.1dB/km L-R2-R4): 1-R 30 pairs vs Dec 27; all 27
+  common pairs match EXACTLY (0 value diffs); +3 1-R-only via-r2 QPSK-32GBd
+  (non-RX) pairs, valid deltas (osnr ~ -1.269, gsnr ~ -1.247..-1.251). Coverage
+  SUPERSET — consistent with the E2 non-RX deviation (Dec excluded, 1-R
+  completes). Sensitivity direction physical (+loss lowers OSNR/gSNR ~1.25 dB).
+- Reproducibility within 1-R: run's own derived/ artifacts byte-identical to
+  analysis/e6/ rollup (all 3). Provenance sidecars pin input sha256 both.
+- Artifacts: evidence/phase10-r/analysis/e6/ (3 + 3 sidecars; MATCHED 1,
+  unmatched 12, RC=0).
+
+## FINAL ACCEPTANCE — Campaign 1-R (Phase 10 / gate G10)
+
+Scope: fresh full re-execution of the optical campaign in the re-qualified
+host (Dec sealed run dirs absent). Authority: PROTOCOL.md rev 2 + CATALOG.yaml
+v2 (catalog sha256 prefix fab31d2fdba340c9, in every helper log header).
+
+| item | status | evidence |
+|---|---|---|
+| E0 baseline & repeatability (s1-s3) | SEALED PASSED x3; physics byte-equal across seeds | RESULTS.md E0; Dec AGREES |
+| E1 impairment-aware routing | SEALED PASSED; layer a + 8 dB reproduce; b2 Dec anomaly absent | RESULTS.md E1; F-1R.1/F-1R.2 |
+| E2 QoT / RX margins | SEALED PASSED; RX margins byte-identical; non-RX completes | RESULTS.md E2; F-1R.3/F-1R.4 |
+| E3 blocking grid (30 seeds x 5 arms) | SEALED PASSED 150/150; all arms 0/1500 (Dec CORRECTED exact) | RESULTS.md E3; F-1R.5 |
+| E4 fiber cut & restoration | SEALED PASSED 5/5; median 38056.7 ms (Dec 38051.0, delta 5.7 ms) | RESULTS.md E4; F-1R.6 |
+| E6 cross-model & sensitivity | SEALED PASSED; residual EXACT; sensitivity superset | RESULTS.md E6 |
+| E5 / E7 | OUT of scope per CATALOG | CATALOG.yaml |
+| December cross-check | every stable CORRECTED headline reproduces; no headline contradicted | RESULTS.md cross-check summary |
+| Reproducibility | RUNBOOK + helper + run_campaign; integrity + reanalysis spot-checks PASS | RESULTS.md reproducibility statement |
+| Findings register | F-1R.1-F-1R.6 recorded; F-1R.6 fixed in tooling (f843230) | FINDINGS.md |
+| Protected baselines | topology-v1 / reference-diamond / GNPy pin preserved; DB never wiped | (no changes to those paths) |
+| Campaign suite | 49/49 OK (incl. TestResetLiveState F-1R.6 regression) | experiments/campaign/tests |
+| Helper re-test | help + status + preflight all exit 0; single-file logging; services gate | preflight-20261229T133259Z.log |
+
+Sealed-cell total: 161 PASSED identities (E0x3 + E1 + E2 + E3x150 + E4x5 +
+E6x1). Preserved non-counted: 3 reboot-killed E3 pre-finalize dirs (unsealed)
++ 1 E4 seed-1 FAILED dir (F-1R.6). Environment survived 2 machine reboots +
+1 in-cell HALT with zero evidence loss.
+
+Analytical vs simulated: all QoT physics is GNPy pinned 3.0.1 (identity-verified
+worker); E6 mn side + all live provisioning are Mininet-Optical/OpenFlow
+emulation — simulated, not measured hardware. Course/exam numbers are
+course-exercise inputs, never normative ITU-T claims. Unsupported simulation
+mappings reported explicitly, never fabricated.

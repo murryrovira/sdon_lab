@@ -1,0 +1,19 @@
+{
+ "determinism": "no clock values; sorted keys; fixed field order \u2014 sealed-dir-alone reproduction (A7)",
+ "inputs": [
+  {
+   "path": "evidence/runs/p10-e006-s1-20261229T131953Z/raw/gnpy/evals.json",
+   "sha256": "415695bf3d46a40a582c41b1310c58450c069fbad742c905f5adfd904afe8fa2"
+  },
+  {
+   "path": "evidence/runs/p10-e006-s1-20261229T131953Z/raw/mnoptical/monitors.json",
+   "sha256": "110bb9f45b4466ce316092a607d2c90a844b9a6e19e6d6bb3ef7633a94737eee"
+  }
+ ],
+ "output": "evidence/phase10-r/analysis/e6/unmatched-keys.json",
+ "schema": "campaign-derived-provenance-v1",
+ "script": {
+  "path": "/workspaces/sdon_lab/experiments/campaign/analysis/e6_crossmodel.py",
+  "sha256": "062a8e870f53db43605f2bf90e57aff3973b162d3028ba63a78139165a274f2b"
+ }
+}

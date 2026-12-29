@@ -213,9 +213,71 @@ Analysis: `evidence/phase10-r/analysis/e4/` — restoration-timeline.csv,
 restoration-distribution.json, restoration-summary.json (+ provenance
 sidecars; SUCCESS RATE 1.0 over 5 runs).
 
-## E6 — EXP-P10-006 model consistency & sensitivity — PENDING
+## E6 — EXP-P10-006 model consistency & sensitivity — SEALED PASSED
 
-(pending)
+Run: `p10-e006-s1-20261229T131953Z` (seed 1; single cell per CATALOG).
+GNPy pinned 3.0.1 (identity-verified worker) vs Mininet-Optical @7ba048f
+(pinned emulator image), via-r2 + via-r3 bidirectional, 5 transceiver modes
+(QPSK-32GBd / -RX / -RX-HS, QAM16-32GBd / -RX), 3 spectral loadings
+(baseline / 1-active / 3-active), plus the fiber_loss +0.1 dB/km sensitivity
+on L-R2-R4.
+
+**Not hollow.** December's E6 had a hollow-PASS failure mode (empty monitors
+sealed PASSED, F-10.6). Verified this run produced real cross-model data
+before accepting the PASS: mn monitors bit-identical to December (osnr 27.526,
+gosnr 26.799), GNPy produced 60 evaluations with the canonical baseline/via-r2/
+QPSK-32GBd-RX values bit-identical to December. The 18 s wall time is warm
+start + fast deterministic compute; December's ~1.5 h spanned the three fix
+iterations of the F-10.6 lineage, not more physics.
+
+### Cross-model residuals (canonical matched pair)
+
+via-r2 / bidirectional / baseline loading / QPSK-32GBd-RX — the one key where
+both models produce a comparable value:
+
+| quantity | GNPy | mn | residual |
+|---|---|---|---|
+| OSNR | 21.905563 dB | 27.526 dB | **−5.620437 dB** |
+| gSNR | 21.724318 dB | 26.799 dB | **−5.074682 dB** |
+
+**December cross-check: EXACT.** December's canonical residual
+(`evidence/phase11/bundle/derived/g11-e6/cross-model-residuals.csv`, the one
+data row) is −5.620437 / −5.074682 — reproduced to the last decimal. December's
+report table and its bundle JSON agree for E6 (contrast F-1R.5's E3 table).
+
+### Unmatched keys — identical structure
+
+12 unmatched: 11 gnpy-only (1-active / 3-active loadings, for which mn has no
+monitor) + 1 gnpy-excluded (count 48, "non-canonical mode or errored eval —
+full set preserved in raw/gnpy/evals.json"). Key-for-key identical to
+December's `unmatched-keys.json`. The mn side only monitors the baseline
+loading; the loadings and excluded modes are declared, never fabricated.
+
+### Sensitivity (fiber_loss +0.1 dB/km on L-R2-R4)
+
+1-R produced **30 delta pairs**; December produced **27**. All 27 December
+pairs are present in 1-R and match **exactly** (0 value differences on
+osnr_delta_db / gsnr_delta_db). 1-R adds 3 pairs December lacks — via-r2
+QPSK-32GBd (non-RX) at baseline / 1-active / 3-active, valid deltas
+(osnr_delta ≈ −1.269 dB, gsnr_delta ≈ −1.247…−1.251 dB). This is a coverage
+**superset**, consistent with the E2 non-RX deviation (December excluded the
+QPSK-32GBd non-RX row; 1-R completes it). The sensitivity direction is
+physical: +0.1 dB/km fibre loss lowers both OSNR and gSNR by ≈1.25–1.27 dB.
+
+**December cross-check: residual EXACT; sensitivity a strict superset** (all
+December pairs reproduce; +3 coverage from the non-RX mode 1-R completes).
+
+### Reproducibility within 1-R
+
+The sealed run's own `derived/` artifacts (cross-model-residuals.csv,
+sensitivity-deltas.json, unmatched-keys.json) are **byte-identical** to the
+rollup in `evidence/phase10-r/analysis/e6/` — the versioned analysis script
+reproduces the run's derived output exactly. Provenance sidecars pin every
+input sha256 in both locations.
+
+Canonical dir: `p10-e006-s1-20261229T131953Z`. Analysis:
+`evidence/phase10-r/analysis/e6/` (3 artifacts + 3 provenance sidecars;
+MATCHED PAIRS 1, unmatched 12, RC=0).
 
 ---
 
@@ -235,7 +297,7 @@ December's E3 report table disagrees with December's own analysis JSON.
 | E3 blocking | all 5 arms 0/1500 (CORRECTED baseline) | all 5 arms 0/1500, all categories 0, 7500/7500 carried | **EXACT** |
 | E3 latency/util | structural ll>ff gap; sp×ll outliers (2.43 s / 0.565) | gap reproduces (+0.5 s); sp×ll outliers absent (1.89 s / 0.650); uniform +0.18 s host-timing shift (F-1R.5) | **PARTIAL** (structure yes, Dec sp×ll outlier campaign-specific) |
 | E4 restoration | 5/5 success; median 38 051 ms | 5/5; median 38 056.7 ms (Δ 5.7 ms) | **EXACT** |
-| E6 cross-model | OSNR −5.620 / gSNR −5.075 dB | (pending) | (pending) |
+| E6 cross-model | OSNR −5.620 / gSNR −5.075 dB; 27 sensitivity pairs | residual −5.620437 / −5.074682 (exact); 30 pairs ⊇ Dec 27 (all match, +3 non-RX coverage); unmatched identical | **EXACT** (residual + unmatched; sensitivity superset) |
 
 Findings raised by the cross-check: F-1R.5 (December E3 report-table defects +
 sp×ll outlier non-reproduction), F-1R.6 (E4 seed-1 stranded-service poisoning,
@@ -244,18 +306,20 @@ expectation table, analysis dead column, ADR-002 release lag). All recorded in
 `FINDINGS.md`; none relabeled a run, none weakened a golden assertion.
 
 **Net:** every December CORRECTED headline that is a stable physical/algorithmic
-property reproduces exactly (E0, E1-a, E2-RX, E3-blocking, E4). The two E1/E2
-live-layer DIFFERENCES are December anomalies that did NOT reproduce (recorded
-as improvements, not regressions). The E3 latency/utilization PARTIAL is a
-host-timing shift plus a December-specific sp×ll outlier. No headline was
-contradicted by 1-R.
+property reproduces exactly (E0, E1-a, E2-RX, E3-blocking, E4, E6 residual +
+unmatched). The E6 sensitivity is a strict superset (all 27 December pairs match;
++3 from the non-RX mode 1-R completes). The two E1/E2 live-layer DIFFERENCES are
+December anomalies that did NOT reproduce (recorded as improvements, not
+regressions). The E3 latency/utilization PARTIAL is a host-timing shift plus a
+December-specific sp×ll outlier. No headline was contradicted by 1-R.
 
 ## Reproducibility statement
 
-**Campaign identity.** Branch `phase10-campaign-execution`, HEAD
-`FINAL-COMMIT-SHA` (key commits: `6ad7262` deliverables+E0-E2+pilot,
-`c7b4039` reboot-1 checkpoint, `00dbf06` reboot-2 checkpoint,
-`4e25230` E3 grid+cross-check, `f843230` F-1R.6 tooling fix). Authority:
+**Campaign identity.** Branch `phase10-campaign-execution`; the final campaign
+state is the branch HEAD at completion (recoverable via `git log`). Key
+commits: `6ad7262` deliverables+E0-E2+pilot, `c7b4039`/`00dbf06` reboot
+checkpoints, `4e25230` E3 grid+cross-check, `f843230` F-1R.6 tooling fix,
+`3f851d9` E4, then E6 finalization. Authority:
 `experiments/campaign/PROTOCOL.md` rev 2 + `CATALOG.yaml` v2 (catalog
 sha256 prefix `fab31d2fdba340c9`, recorded in every helper log header).
 
@@ -281,7 +345,8 @@ input sha256. Spot-check: re-derivation over 2 dirs reproduced per-run values
 identically (PASS). E4/E6 rollups use the same versioned scripts
 (`e4_restoration.py`, `e6_crossmodel.py`) with sidecars.
 
-**Wholesale reproduction.** `git checkout FINAL-COMMIT-SHA`, then
+**Wholesale reproduction.** Check out branch `phase10-campaign-execution` at
+the final campaign commit (branch HEAD), then
 `./scripts/run-phase10.sh all` (+ §6.1 pilot review) `&& e3 && e4 && e6`,
 then diff the sealed dirs' physics fields against the December headlines in
 `evidence/phase10/CAMPAIGN-REPORT.md`. The system is deterministic: exact
