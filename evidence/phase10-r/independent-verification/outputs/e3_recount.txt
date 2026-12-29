@@ -1,0 +1,7 @@
+E3 dirs: 152, sealed: 150
+warmup counts distribution: {20: 150}
+measured terminal states (all 150 runs): {'ACTIVE': 7500}
+measured categories (all 150 runs): {'accepted': 7500}
+total measured requests: 7500
+runs without exactly 50/50 accepted: NONE
+carried (all accepted) by arm: {'A6.0|qot_aware_k|first_fit': 180.0, 'A9.0|qot_aware_k|first_fit': 270.0, 'A9.0|qot_aware_k|least_loaded': 270.0, 'A9.0|shortest_path|first_fit': 270.0, 'A9.0|shortest_path|least_loaded': 270.0}

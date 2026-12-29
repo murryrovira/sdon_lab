@@ -10,13 +10,16 @@ checkout). Branch: `phase10-campaign-execution`.
 - Ruling 1: Campaign 1 (Dec 2026, branch `a6-campaign-exec`, worktree
   `/workspaces/sdon_lab-wt/phase9-a6`) is COMPLETE per
   `evidence/phase10/{CAMPAIGN-REPORT,FINDINGS,HANDOFF}.md` (161/161 sealed
-  PASSED; E3 corrected by TASK-A6-006/A7; A7 G10 review done), but its 188
-  sealed run dirs are NOT in this checkout (`git log --all -- evidence/runs`
-  empty; worktree gone). User instruction "start phase 10" in this
-  freshly-re-qualified environment = fresh full execution (Campaign 1-R)
-  producing its own evidence tree, cross-checked against the December
-  headlines. — Why: the raw evidence is missing here and the user asked to
-  start; re-execution also re-validates the whole stack post-re-qualification.
+  PASSED; E3 corrected by TASK-A6-006/A7; A7 G10 review done). Its raw run dirs
+  are not in this checkout's `evidence/runs/` (`git log --all -- evidence/runs`
+  empty; the old worktree is gone), BUT December's evidence is preserved in the
+  Phase-11 bundle (full E0/E1/E2 dirs + payloads for E3/E4/E6; commit
+  `cf5e4e4`). User instruction "start phase 10" in this freshly-re-qualified
+  environment = fresh full execution (Campaign 1-R) producing its own evidence
+  tree, cross-checked against the December headlines. **[CORRECTION C2,
+  2026-12-29: the original ruling's "the raw evidence is missing here" was
+  FALSE — the bundle carries it; the re-execution decision itself stands as a
+  fresh-execution choice, not a necessity forced by missing data.]**
   — Cost if wrong: ~9-11 h host time duplicating a completed campaign.
 - Ruling 2: E3 full-grid approval. The user's "start phase 10 / document all
   results" is read as A0 approval of the full scope (December driver carried
@@ -191,10 +194,16 @@ checkout). Branch: `phase10-campaign-execution`.
 
 ### E3 cross-check vs December CORRECTED baseline (analysis-JSON authority)
 Source of truth for December = its analysis JSONs (evidence/phase10/analysis/e3-r2/),
-NOT the CAMPAIGN-REPORT table (whose 6-cell rows are malformed and whose util
-column disagrees with December's own JSON: report says A6 util 0.612, December
-JSON says 0.570; report qk|ll 0.743 vs JSON 0.676). Recorded as a finding on
-the historical report (sealed; not edited).
+NOT the CAMPAIGN-REPORT table. **[CORRECTION C1, 2026-12-29: the original note
+here claimed the report has a "util column" that disagrees with December's JSON
+(0.612/0.743); that is FALSE — December's E3 tables are 5-column blocking
+tables with no util column, and 0.612/0.743 are misattributed sp|ll/sp|ff
+run entries in utilization.json. F-1R.5(a) retracted.]**
+**[F-1R.7 (2026-12-29): BOTH this E3 cross-check and the grid above are
+physically VACUOUS — the driver never enforced hold times (absolute-vs-relative
+clock bug), true concurrency was 1, so "0/1500 blocked" reproduces
+December's equally-void 0/1500 exactly. "EXACT reproduction" here = a void
+measurement reproducing another void measurement. See FINDINGS.md F-1R.7.]**
 - BLOCKING: EXACT reproduction — 0/1500 every arm, every category, 7500/7500
   measured requests, carried A6=180.0 / A9=270.0 x4. (December headline holds.)
 - LATENCY (submit->active, W4 serialization included):
@@ -297,8 +306,19 @@ the historical report (sealed; not edited).
 
 ## FINAL ACCEPTANCE — Campaign 1-R (Phase 10 / gate G10)
 
+> **CORRECTIONS (independent verification A5, 2026-12-29; see FINDINGS.md
+> "Corrections"):** (C1) F-1R.5(a) retracted — December's report has no E3 util
+> column. (C2) December's E1/E2 run dirs were NOT absent — the Phase-11 bundle
+> carries them (commit `cf5e4e4`, ancestor of this branch); the "absent"
+> statements elsewhere are corrected there. (C3) preserved-killed count is 2,
+> not 3. (C4 / **F-1R.7**) the E3 blocking headline is physically **VACUOUS** in
+> both campaigns (hold times never enforced; absolute-vs-relative clock bug;
+> true concurrency 1); a fixed-driver E3 re-run (Campaign 1-R2 / E3-R2) is
+> commissioned. Every other experiment's numerical results stand.
+
 Scope: fresh full re-execution of the optical campaign in the re-qualified
-host (Dec sealed run dirs absent). Authority: PROTOCOL.md rev 2 + CATALOG.yaml
+host (Dec raw run dirs not in `evidence/runs/`; the Phase-11 bundle preserves
+them — Corrections C2). Authority: PROTOCOL.md rev 2 + CATALOG.yaml
 v2 (catalog sha256 prefix fab31d2fdba340c9, in every helper log header).
 
 | item | status | evidence |
@@ -306,20 +326,21 @@ v2 (catalog sha256 prefix fab31d2fdba340c9, in every helper log header).
 | E0 baseline & repeatability (s1-s3) | SEALED PASSED x3; physics byte-equal across seeds | RESULTS.md E0; Dec AGREES |
 | E1 impairment-aware routing | SEALED PASSED; layer a + 8 dB reproduce; b2 Dec anomaly absent | RESULTS.md E1; F-1R.1/F-1R.2 |
 | E2 QoT / RX margins | SEALED PASSED; RX margins byte-identical; non-RX completes | RESULTS.md E2; F-1R.3/F-1R.4 |
-| E3 blocking grid (30 seeds x 5 arms) | SEALED PASSED 150/150; all arms 0/1500 (Dec CORRECTED exact) | RESULTS.md E3; F-1R.5 |
+| E3 blocking grid (30 seeds x 5 arms) | SEALED PASSED 150/150; all arms 0/1500 (Dec CORRECTED exact) — **physically VACUOUS (F-1R.7): holds never enforced, concurrency 1, 0-blocked structural**; fixed-driver E3-R2 commissioned | RESULTS.md E3; F-1R.7; FINDINGS C4 |
 | E4 fiber cut & restoration | SEALED PASSED 5/5; median 38056.7 ms (Dec 38051.0, delta 5.7 ms) | RESULTS.md E4; F-1R.6 |
 | E6 cross-model & sensitivity | SEALED PASSED; residual EXACT; sensitivity superset | RESULTS.md E6 |
 | E5 / E7 | OUT of scope per CATALOG | CATALOG.yaml |
-| December cross-check | every stable CORRECTED headline reproduces; no headline contradicted | RESULTS.md cross-check summary |
+| December cross-check | every stable CORRECTED headline reproduces; no headline contradicted (E3 reproduced-but-void, F-1R.7) | RESULTS.md cross-check summary |
 | Reproducibility | RUNBOOK + helper + run_campaign; integrity + reanalysis spot-checks PASS | RESULTS.md reproducibility statement |
-| Findings register | F-1R.1-F-1R.6 recorded; F-1R.6 fixed in tooling (f843230) | FINDINGS.md |
+| Findings register | F-1R.1-F-1R.7 recorded; F-1R.6 fixed (f843230); F-1R.7 (E3 hold-truncation) fix + E3-R2 re-run in progress | FINDINGS.md |
 | Protected baselines | topology-v1 / reference-diamond / GNPy pin preserved; DB never wiped | (no changes to those paths) |
-| Campaign suite | 49/49 OK (incl. TestResetLiveState F-1R.6 regression) | experiments/campaign/tests |
+| Campaign suite | 49/49 OK (incl. TestResetLiveState F-1R.6 regression); E3-hold regression added with the F-1R.7 fix | experiments/campaign/tests |
 | Helper re-test | help + status + preflight all exit 0; single-file logging; services gate | preflight-20261229T133259Z.log |
 
 Sealed-cell total: 161 PASSED identities (E0x3 + E1 + E2 + E3x150 + E4x5 +
-E6x1). Preserved non-counted: 3 reboot-killed E3 pre-finalize dirs (unsealed)
-+ 1 E4 seed-1 FAILED dir (F-1R.6). Environment survived 2 machine reboots +
+E6x1). Preserved non-counted: **2** reboot-killed E3 pre-finalize dirs
+(unsealed) [C3: was "3" — the E4 seed-1 dir is sealed-FAILED, not killed] +
+1 E4 seed-1 FAILED dir (F-1R.6). Environment survived 2 machine reboots +
 1 in-cell HALT with zero evidence loss.
 
 Analytical vs simulated: all QoT physics is GNPy pinned 3.0.1 (identity-verified

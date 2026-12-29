@@ -140,6 +140,27 @@ def now_mono() -> float:
     return time.monotonic()
 
 
+def hold_expiry_abs(t0: float, active_wall_s: float, hold_s: float) -> float:
+    """Absolute-monotonic expiry instant for a holding that went ACTIVE at
+    wall-time ``active_wall_s`` (seconds since ``t0``) and is held ``hold_s``.
+
+    F-1R.7 fix: the E3 release loop compares this against ``now = now_mono()``
+    (an ABSOLUTE monotonic timestamp). The expiry MUST therefore be on the same
+    absolute base — ``t0 + active_wall_s + hold_s`` — NOT the relative
+    ``active_wall_s + hold_s`` it was before, which is always < now and made the
+    release condition permanently true (holds never enforced; concurrency 1).
+    """
+    return t0 + active_wall_s + hold_s
+
+
+def release_expired(live: list[dict], now: float) -> list[dict]:
+    """Return the live holdings whose absolute expiry has passed (now >= expiry),
+    in list order. Pure; the caller performs the actual release. F-1R.7: with a
+    correct absolute expiry this is empty until the hold elapses; with the old
+    relative expiry it returned every holding on every call."""
+    return [svc for svc in live if now >= svc["expiry"]]
+
+
 def sh(argv, timeout=300):
     import subprocess
 
@@ -698,21 +719,22 @@ def e3_traffic_run(
         live: list[dict] = []
         t0 = now_mono()
         for i in range(wl["n_arrivals"]):
-            # 1) driver-enforced release of expired holdings (W5/C12)
+            # 1) driver-enforced release of expired holdings (W5/C12; F-1R.7
+            #    fix: expiry is absolute-monotonic, so this is empty until the
+            #    declared hold actually elapses — real concurrency, real blocking)
             now = now_mono()
-            for svc in list(live):
-                if now >= svc["expiry"]:
-                    rc = release_request(svc["rid"])
-                    releases.append(
-                        {
-                            "request_id": svc["rid"],
-                            "expiry_s": round(svc["expiry"] - t0, 4),
-                            "release_s": round(now - t0, 4),
-                            "release_latency_s": round(now - svc["expiry"], 4),
-                            "rc": rc,
-                        }
-                    )
-                    live.remove(svc)
+            for svc in release_expired(live, now):
+                rc = release_request(svc["rid"])
+                releases.append(
+                    {
+                        "request_id": svc["rid"],
+                        "expiry_s": round(svc["expiry"] - t0, 4),
+                        "release_s": round(now - t0, 4),
+                        "release_latency_s": round(now - svc["expiry"], 4),
+                        "rc": rc,
+                    }
+                )
+                live.remove(svc)
             # 2) pacing: sequential; late arrivals recorded, never hidden
             target = t0 + wl["scheduled_s"][i]
             wait = target - now_mono()
@@ -725,7 +747,13 @@ def e3_traffic_run(
             row = build_outcome_row(i, wl, rid, submit_wall, active_wall, res)
             outcomes.append(row)
             if row["terminal_state"] == "ACTIVE":
-                live.append({"rid": rid, "expiry": active_wall + wl["hold_s"][i]})
+                live.append(
+                    {
+                        "rid": rid,
+                        # F-1R.7 fix: ABSOLUTE monotonic expiry (matches now_mono)
+                        "expiry": hold_expiry_abs(t0, active_wall, wl["hold_s"][i]),
+                    }
+                )
             # incremental persistence (crash-resilient: last write survives;
             # a hard crash leaves an unsealed dir for reconciliation)
             _write_csv_rs(rs, "raw/outcomes.csv", OUTCOME_FIELDS, outcomes)

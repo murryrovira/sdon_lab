@@ -1,0 +1,14 @@
+1-R: 150 sealed E3 runs; runs with >=1 negative expiry_s: 150
+1-R: total release rows 10500, with negative expiry_s: 10500 (100.0%)
+
+scheduled_s: n=70 first=2.65 last=111.63 window=109.0s
+inter-arrival gaps: mean=1.58s min=0.01 max=7.42
+declared hold_s: mean=14.4s min=1 max=67
+
+December bundle E3 run dirs: 205
+December: 205 E3 dirs have release-log.csv; rows=11624, negative expiry_s=11624 (100.0% if dec_tot else 'n/a')
+
+December sample (p10-e003-s1001-a6-qot-aware-k-first-fit-20261217T141426Z) first 3 release rows:
+  expiry_s=-4977.6207 release_s=5.0874 release_latency_s=4982.7081 rc=0
+  expiry_s=-4999.3558 release_s=6.3518 release_latency_s=5005.7076 rc=0
+  expiry_s=-4976.8954 release_s=8.8123 release_latency_s=4985.7077 rc=0

@@ -4,15 +4,40 @@
 (`experiments/campaign/PROTOCOL.md` rev 2, `CATALOG.yaml` v2) in the
 re-qualified host environment, 2026-12-28.
 **Why re-execution:** December Campaign 1 (`evidence/phase10/`, branch
-`a6-campaign-exec`) completed and passed A7 G10 review, but its 188 sealed
-run dirs are not present in this checkout (git history: no `evidence/runs`;
-the old worktree is gone). Campaign 1-R produces its own evidence tree and
-cross-checks every headline against December.
+`a6-campaign-exec`) completed and passed A7 G10 review. Its raw run dirs are
+not in `evidence/runs/` (gitignored; the old worktree is gone), though the
+Phase-11 bundle preserves December's evidence (full dirs for E0/E1/E2,
+payload-only for E3/E4/E6 — Corrections C2). Campaign 1-R produces a fresh
+evidence tree in the re-qualified host and cross-checks every headline against
+December's derived analysis artifacts.
 **Branch:** `phase10-campaign-execution`. **Helper:** `scripts/run-phase10.sh`
 (**runbook:** `experiments/campaign/RUNBOOK.md`). **Ledger:**
 `evidence/phase10-r/LEDGER.md`. **Findings:** `evidence/phase10-r/FINDINGS.md`.
 
-Status: **IN PROGRESS** — E0/E1/E2 sealed; E3 pilot running; E3-full/E4/E6 pending.
+Status: **COMPLETE** — E0/E1/E2/E3/E4/E6 sealed (161 PASSED identities);
+independent adversarial verification (A5) run at close-out; E3 fixed-driver
+re-run commissioned (Campaign 1-R2 / E3-R2).
+
+> **Corrections & material note (independent verification, 2026-12-29; full
+> detail in FINDINGS.md "Corrections" + `independent-verification/REPORT.md`).**
+> **(1) E3 is physically vacuous (F-1R.7).** The driver never enforced hold
+> times — an absolute-vs-relative monotonic-clock bug (`run_campaign.py:704`
+> compares absolute `now` to `:728`'s relative `expiry`) released every service
+> ~1 s after ACTIVE, so true spectrum concurrency was 1 and "0/1500 blocked in
+> all five arms" is STRUCTURALLY GUARANTEED, not a capacity result. This applies
+> to December equally (pre-existing bug). The E3 cells below are preserved
+> sealed and untouched, but their blocking/utilization INTERPRETATION is void;
+> utilization (0.57-0.73, `peak_slots`>8) is a declared-interval artifact. A
+> fixed-driver E3 re-run is commissioned as a distinct follow-on (Campaign
+> 1-R2 / E3-R2) — a NEW measurement, not a December reproduction.
+> **(2) December's E1/E2 run dirs were NOT absent.** The Phase-11 bundle carries
+> them (170 git-tracked files with live results, commit `cf5e4e4`, an ancestor
+> of this branch); the "absent/gone/unverifiable" statements elsewhere in this
+> file are corrected in FINDINGS.md (C2). December's E2 *analysis* under
+> `evidence/phase10/analysis/` is genuinely absent, but the run dirs were
+> available. **(3) F-1R.5(a) is RETRACTED** (December's report has no E3 util
+> column; 0.612/0.743 were misattributed sp|ll/sp|ff run entries). The
+> campaign's numerical cross-checks are unaffected and stand.
 
 ---
 
@@ -69,8 +94,9 @@ R1-R3-R4 (via-r3); shortest_path selected R1-R2-R4 (via-r2) — live selection
 matches the derived 8 dB divergence prediction exactly.
 
 December cross-check: **AGREES on layers a + prediction; DIFFERS on b2**
-(December's F-10.2 anomaly absent — recorded as an improvement, root cause
-of December's anomaly unknown since its run dirs are gone).
+(December's F-10.2 anomaly absent — recorded as an improvement. Correction
+C2: December's run dirs are in the Phase-11 bundle, not "gone"; the F-10.2
+root cause was simply not re-derived in 1-R).
 
 ## E2 — EXP-P10-002 modulation adaptation — SEALED PASSED
 
@@ -88,8 +114,9 @@ QPSK-32GBd-RX-HS (9.14), QAM16-32GBd (osnr 21.91, nulls), QAM16-32GBd-RX
 EXCLUDED the row; this run's sweep executor completed the eval (feasible,
 null margin/BER) and KEPT the row. The raw_snr_tot deviation did not
 reproduce in this run's mode evals (manifest deviations empty) — worker
-behavior on non-RX modes differs from December; root cause of December's
-crash is not re-derivable (its run dirs are gone). Recorded, not relabeled.
+behavior on non-RX modes differs from December. Correction C2: December's run
+dirs are in the Phase-11 bundle (not "gone"); its crash root cause was not
+re-derived in 1-R. Recorded, not relabeled.
 
 **Live fixed-mode runs:** QPSK-32GBd ACTIVE, QAM16-32GBd ACTIVE; the 3 RX
 modes BLOCKED_QOT — **finding F-1R.4** (ADR-002 mixed-receiver constraint +
@@ -101,14 +128,28 @@ spectrum state, not physics).
 feasible live) — behavior correct; the recorded finding is an analysis
 artifact — **finding F-1R.3** (`e2_modes.py` reads `path_id`, the executor
 stores `route`; the prediction lookup misses structurally, predicted=null
-always; December's "6/6 match" is unverifiable from artifacts and consistent
-with a degenerate None==None comparison).
+always; December's "6/6 match" is checkable from the bundle's
+`adaptive-check.json` (Corrections C2) and shows the same degenerate
+predicted-null / vacuous-match signature).
 
 December cross-check: **PARTIAL** — offline table margins agree; live-layer
 findings are new (December's live artifacts absent); the raw_snr_tot
 deviation did not reproduce.
 
 ## E3 — EXP-P10-003 contention & blocking — SEALED PASSED 150/150
+
+> **⚠ PHYSICALLY VACUOUS — F-1R.7 (independent verification, 2026-12-29).**
+> The driver's hold-expiry comparison (`run_campaign.py:704`, absolute `now` vs
+> `:728` relative `expiry`) was always true, so hold times were never enforced
+> and true spectrum concurrency was 1 in every run. The "0/1500 blocked" below
+> is STRUCTURALLY GUARANTEED — not evidence about the 8-slot ceiling or the
+> blocking policy — and the utilization below is a declared-interval artifact
+> (true occupancy: one service). December's E3 is equally vacuous (same
+> pre-existing bug). These 150 cells are preserved sealed and untouched; their
+> blocking/utilization interpretation is VOID. A fixed-driver re-run
+> (Campaign 1-R2 / E3-R2) is commissioned to recover a valid measurement. The
+> setup-latency figures remain a real host-timing property but were measured
+> under concurrency = 1.
 
 Pilot: seeds 1001-1003 × 5 arms (A=6 reference + A=9 4-cell grid), 15/15
 sealed. §6.1 variance review: COMPLETE with zero red flags — every arm 0%
@@ -291,7 +332,7 @@ December's E3 report table disagrees with December's own analysis JSON.
 |---|---|---|---|
 | E0 | physics identical across seeds; only setup_latency wall-jitters (F-10.1) | physics core byte-equal across s1-s3 (read-only field diff) | **AGREES** |
 | E1 layer a + 8 dB prediction | both routes feasible every level; divergence at 8.0 dB | identical sweep; identical 8 dB divergence; live selection matches | **AGREES** |
-| E1 layer b2 | via-r3 BLOCKED_QOT anomaly (F-10.2) | via-r3 ACTIVE — anomaly absent | **DIFFERS** (improvement; Dec root cause not re-derivable, run dirs gone) |
+| E1 layer b2 | via-r3 BLOCKED_QOT anomaly (F-10.2) | via-r3 ACTIVE — anomaly absent | **DIFFERS** (improvement; Dec run dirs present in the Phase-11 bundle — Corrections C2; F-10.2 root cause not re-derived in 1-R) |
 | E2 offline RX margins | 3.86 / 9.14 / 8.18 dB | byte-identical | **AGREES** |
 | E2 QPSK-32GBd (non-RX) | `raw_snr_tot` AttributeError; row excluded | eval completed (feasible, nulls); row kept | **DIFFERS** (deviation did not reproduce) |
 | E3 blocking | all 5 arms 0/1500 (CORRECTED baseline) | all 5 arms 0/1500, all categories 0, 7500/7500 carried | **EXACT** |
@@ -299,11 +340,21 @@ December's E3 report table disagrees with December's own analysis JSON.
 | E4 restoration | 5/5 success; median 38 051 ms | 5/5; median 38 056.7 ms (Δ 5.7 ms) | **EXACT** |
 | E6 cross-model | OSNR −5.620 / gSNR −5.075 dB; 27 sensitivity pairs | residual −5.620437 / −5.074682 (exact); 30 pairs ⊇ Dec 27 (all match, +3 non-RX coverage); unmatched identical | **EXACT** (residual + unmatched; sensitivity superset) |
 
-Findings raised by the cross-check: F-1R.5 (December E3 report-table defects +
-sp×ll outlier non-reproduction), F-1R.6 (E4 seed-1 stranded-service poisoning,
-fixed in tooling). Findings raised by execution: F-1R.1-F-1R.4 (E1/E2 probes,
-expectation table, analysis dead column, ADR-002 release lag). All recorded in
-`FINDINGS.md`; none relabeled a run, none weakened a golden assertion.
+> **E3 caveat (F-1R.7):** the E3-blocking "EXACT" and E3-latency/util rows are
+> numerically exact against December's CORRECTED baseline, but BOTH measurements
+> are physically vacuous (hold times never enforced; true concurrency 1;
+> F-1R.7). "Reproduces December exactly" on E3 means "reproduces a void
+> measurement exactly." A fixed-driver re-run (E3-R2) is commissioned.
+
+Findings raised by the cross-check: F-1R.5 — **(a) RETRACTED 2026-12-29**
+(December's report has no E3 util column; the 0.612/0.743 values were
+misattributed sp|ll/sp|ff run entries — Corrections C1), (b)/(c) stand;
+F-1R.6 (E4 seed-1 stranded-service poisoning, fixed in tooling); **F-1R.7 (new,
+independent verification): E3 hold-truncation makes the blocking headline
+physically vacuous in both campaigns.** Findings raised by execution: F-1R.1-
+F-1R.4 (E1/E2 probes, expectation table, analysis dead column, ADR-002 release
+lag). All recorded in `FINDINGS.md`; none relabeled a run, none weakened a
+golden assertion.
 
 **Net:** every December CORRECTED headline that is a stable physical/algorithmic
 property reproduces exactly (E0, E1-a, E2-RX, E3-blocking, E4, E6 residual +

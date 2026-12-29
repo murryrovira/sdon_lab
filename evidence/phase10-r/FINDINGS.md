@@ -4,6 +4,51 @@ Register convention: `F-1R.n`, recorded-not-relabeled (PROTOCOL.md §4).
 December Campaign 1's register (`evidence/phase10/FINDINGS.md`, F-10.x) is
 the cross-check baseline and is NOT modified.
 
+## Corrections — independent adversarial verification (A5, 2026-12-29)
+
+Campaign 1-R's close-out ran an independent adversarial verification
+(`evidence/phase10-r/independent-verification/REPORT.md`; 56/56 golden values
+re-derived from raw run dirs + December analysis JSONs, never from 1-R rollups).
+It confirms the campaign's NUMBERS are honest and exact (E0/E1/E2/E4/E6 physics,
+the E3-vs-December arithmetic, the F-1R.6 fix, reproducibility, protected
+baselines) but caught three errors in this record and one scientifically
+material gap. Original findings below are PRESERVED unmodified
+(recorded-not-relabeled); these corrections are additive and authoritative.
+Full evidence + commands: the report and its `outputs/`.
+
+- **C1 — F-1R.5(a) RETRACTED (false premise).** December's CAMPAIGN-REPORT has
+  NO E3 "util column": both E3 tables (`CAMPAIGN-REPORT.md:107-113`,
+  `:167-173`) are 5-column blocking tables (`arm | blocked/requests | run-mean
+  | run-sd | Wilson`), and `0.612`/`0.743` appear in NO December markdown.
+  Those values are individual-run `e3-r2/utilization.json` entries owned by
+  **sp|ll** (`:733`, `s1021-a9-shortest-path-least-loaded`) and **sp|ff**
+  (`:585`, `s1017-a9-shortest-path-first-fit`) — not the A6/qk|ll arms
+  F-1R.5(a) named. 1-R's per-arm JSON means (A6 0.570, qk|ll 0.676, sp|ll
+  0.565) are correct; only the "report" side of the comparison was fabricated.
+  F-1R.5(b) and (c) stand.
+- **C2 — "December E1/E2 artifacts absent / unverifiable" is FALSE** (F-1R.3
+  `:63-65`, `:86`; F-1R.4 `:122`; mirrored in RESULTS.md/LEDGER.md). The
+  Phase-11 bundle carries December's E1/E2 run dirs — 170 git-tracked files
+  with LIVE results (`raw/mode-evals/`, `raw/qot-sweep/`,
+  `derived/adaptive-check.json`) — committed `cf5e4e4` (2026-12-20), an
+  ancestor of this branch's first commit `6ad7262`, present for the entire
+  campaign; 1-R used the same bundle for E6. December's bundle
+  `adaptive-check.json` shows `predicted_first_feasible: null` with `match:
+  true` and `findings: []` — the same degenerate signature F-1R.3 describes —
+  so the data to check December's "6/6 match" WAS available and the
+  "unverifiable" claim was wrong. (December's E2 *analysis* under
+  `evidence/phase10/analysis/` is genuinely absent — only e0/e3/e3-r2/e4 — but
+  the run dirs were not.) The E1/E2 numerical cross-checks stand; the
+  availability claims do not.
+- **C3 — preserved-killed count is 2, not 3** (LEDGER final-acceptance table).
+  Killed unsealed E3 dirs: `p10-e003-s1007-…20261228T204119Z`,
+  `p10-e003-s1030-…20261229T033134Z`. The E4 seed-1 dir is SEALED FAILED, not
+  killed; it is counted separately under F-1R.6.
+- **C4 — see F-1R.7 (below, new): the E3 blocking headline is physically
+  vacuous** for BOTH campaigns — a pre-existing hold-truncation driver bug.
+  This is the one scientifically material finding; it does not affect any other
+  experiment, any sealed cell, any physics value, or the reproducibility claims.
+
 ## F-1R.1 — E1-b1 policy-override probe cannot fire the QoT-margin threshold (2026-12-28, E1 seed 1)
 
 **Observation.** E1 layer b1 submits a request with the declared policy
@@ -134,7 +179,11 @@ submit, or group submissions by receiver class. NOT applied mid-campaign
 Three observations from the E3 150-cell cross-check (authority: the analysis
 JSONs with provenance sidecars, not hand-written report tables):
 
-(a) **December's CAMPAIGN-REPORT E3-correction table is malformed and
+(a) **[RETRACTED 2026-12-29 — correction C1 above: December's report has NO
+E3 util column, and 0.612/0.743 are misattributed sp|ll/sp|ff entries in
+`utilization.json`, not report values. Original text preserved for the record.]**
+
+Original text (preserved): **December's CAMPAIGN-REPORT E3-correction table is malformed and
 inconsistent with December's own analysis artifacts.** The table rows carry 6
 cells under a 7-column header, and its util column disagrees with
 `evidence/phase10/analysis/e3-r2/utilization.json` computed from December's
@@ -214,5 +263,51 @@ rows survive, and now does not.
 counted — sealed_cells.py counts PASSED only); E4 re-runs from seed 1 with a
 fresh run id. The re-run records the fixed git SHA in its log header; the
 failed run's header records the pre-fix SHA. Both preserved.
+
+## F-1R.7 — E3 hold time was never enforced; the "0 blocked" headline is physically vacuous (pre-existing driver bug; 2026-12-29, found by independent verification)
+
+**Observation (independent verification; confirmed in code + sealed data).**
+The E3 driver's "driver-enforced release of expired holdings"
+(`run_campaign.py:701-715`) releases a holding when `now >= svc["expiry"]`
+(`:704`), where `now = now_mono()` is an ABSOLUTE monotonic timestamp (system
+uptime, ~10^4 s) but `svc["expiry"]` is stored at `:728` as
+`active_wall + hold_s`, with `active_wall = now_mono() - t0` RELATIVE (seconds
+since run start, ~10^1 s). The comparison is therefore ALWAYS true: every
+ACTIVE service is released on the next loop iteration (~0.2-1.1 s after ACTIVE)
+despite its declared hold (1-67 s per arm). True spectrum concurrency is 1 in
+every run; no contention ever occurs.
+
+**Evidence.** Every release row carries a negative `expiry_s`: 1-R
+10500/10500, December 11624/11624 (`independent-verification/outputs/
+e3_recount.txt`); sample row `expiry_s = -19771.7688`, `release_s = 5.0868`,
+`release_latency_s = 19776.8556` (the huge "latency" is the sign-error
+artifact). Events-DB sweep (RESOURCE_RESERVED→RELEASED): max concurrency = 1
+in all sampled runs. Consequence: `0/1500 blocked` in all five arms is
+STRUCTURALLY GUARANTEED — it is not evidence about the 8-slot ceiling or the
+blocking policy. The reported utilization (mean 0.57-0.73, `peak_slots` up to
+10 > 8) integrates the DECLARED `(active_s, expiry_s)` intervals
+(`analysis/e3_blocking.py:104,127-153`), so it overstates true occupancy and is
+a declared-interval artifact, not physics.
+
+**Provenance.** PRE-EXISTING driver bug — the identical code path is in the
+December baseline. 1-R faithfully reproduced December's E3 (numerically exact);
+neither campaign flagged it. This invalidates the E3 *interpretation* for BOTH
+campaigns; it is NOT a 1-R integrity failure (no sealed cell, physics value, or
+reproducibility claim is affected). December's corrected "all arms 0%" baseline
+is equally vacuous.
+
+**Disposition (A0-approved, 2026-12-29).**
+1. Disclose + annotate the E3 cells/results as physically vacuous (RESULTS.md
+   E3 + cross-check; LEDGER.md).
+2. Fix the driver: store `expiry` on the same absolute base as `now`
+   (`t0 + active_wall + hold_s`), extracted into `hold_expiry_abs()` /
+   `release_expired()` (the code `e3_traffic_run` actually calls) with a
+   non-tautological regression test `TestE3HoldEnforcement` that fails if
+   either half reverts to a relative base.
+3. Re-run the E3 grid (30 seeds × 5 arms) with the fixed driver as a distinct,
+   clearly-labelled follow-on (Campaign 1-R2 / E3-R2) to recover a valid
+   measurement. The vacuous 1-R E3 cells stay sealed and untouched. The re-run
+   is a NEW measurement (holds enforced → true concurrency → the 8-slot ceiling
+   is actually exercised), not a reproduction of December.
 
 ## (placeholder — E4/E6 findings appended as they arise)

@@ -1,0 +1,12 @@
+# TASK-LE-IV-C1R — Independent adversarial verification of Campaign 1-R (Phase 10 / gate G10)
+
+- **Role:** A0 (lead architect) delegating to the `independent-verification` reviewer.
+- **Status:** DELEGATED (running in background).
+- **Prerequisites:** Campaign 1-R complete & committed — branch `phase10-campaign-execution`, HEAD `f0e6967`, working tree clean. Nothing pushed.
+- **Scope:** adversarial verification of the Campaign 1-R deliverables (E0–E6 sealed results, December cross-check, reproducibility/evidence chain, F-1R.6 tooling fix). Reviewer independently derives golden expectations; must NOT copy them from Campaign 1-R output; must NOT modify implementation code or weaken assertions.
+- **Writable paths (reviewer):** `evidence/phase10-r/independent-verification/` ONLY. Remainder of repo READ-ONLY.
+- **Authoritative inputs:** `AI_AGENT_PLAN_OPTICAL_LINK_ENGINEERING.md`; `experiments/campaign/PROTOCOL.md` rev 2; `experiments/campaign/CATALOG.yaml` v2; course/exercise material cited therein (course values ≠ normative ITU-T); December CORRECTED baseline (`evidence/phase10/analysis/`, `evidence/phase10/CAMPAIGN-REPORT.md`, `evidence/phase11/bundle/derived/g11-e6/`, `evidence/phase11/bundle/runs/`).
+- **Acceptance criteria:** A1 golden values independently derived (not copied); A2 cross-check honesty withstands scrutiny; A3 F-1R.6 fix sound (root cause + meaningful regression test); A4 reproducibility claims hold (integrity, reanalysis, rollups, preserved killed/FAILED dirs); A5 no fabricated/substituted physics, scope claims accurate. Every finding severity-classified (CRITICAL/HIGH/MEDIUM/LOW) with evidence.
+- **Evidence destination:** `evidence/phase10-r/independent-verification/REPORT.md` (+ any scripts/outputs in that dir).
+- **Handoff format:** verdict per A1–A5 (PASS/FAIL/CONDITIONAL); severity-classified findings with file:line + command/output evidence; independently-derived golden values vs 1-R; commands run + outcomes; unresolved issues/limitations. No self-certification of unrun checks.
+- **Guardrails:** no push, no destructive git/docker commands, no DB wipe, preserve protected baselines (topology-v1, reference-diamond, GNPy pin), preserve all existing evidence/test output.

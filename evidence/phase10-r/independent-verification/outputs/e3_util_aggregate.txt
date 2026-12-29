@@ -1,0 +1,15 @@
+sample per_run entry key: p10-e003-s1001-a6-qot-aware-k-first-fit-20261217T141426Z
+sample value: {
+ "mean_utilization": 0.6014044259101726,
+ "peak_slots": 10,
+ "peak_utilization": 1.25,
+ "slots": 8,
+ "window_s": 140.7123
+}
+
+Per-arm utilization aggregates (December, from per_run):
+  a6|qot-aware-k|first-fit: n=30 mean=1.2292 min=1.0000 max=1.6250
+  a9|qot-aware-k|first-fit: n=30 mean=1.5417 min=1.2500 max=2.0000
+  a9|qot-aware-k|least-loaded: n=30 mean=1.4042 min=0.8750 max=2.0000
+  a9|shortest-path|first-fit: n=30 mean=1.5417 min=1.2500 max=2.0000
+  a9|shortest-path|least-loaded: n=30 mean=1.1125 min=0.7500 max=1.5000

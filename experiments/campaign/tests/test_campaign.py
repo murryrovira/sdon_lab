@@ -1248,5 +1248,70 @@ class TestResetLiveState(unittest.TestCase):
                 orch_config.DEFAULT_DB_PATH = old_db
 
 
+class TestE3HoldEnforcement(unittest.TestCase):
+    """F-1R.7 regression: the E3 hold-expiry comparison must use a SINGLE
+    monotonic time base. The bug was storing expiry as RELATIVE
+    (active_wall + hold) while comparing against ABSOLUTE now = now_mono()
+    (~10^4 s of uptime), so `now >= expiry` was ALWAYS true and every holding
+    was released ~1 s after ACTIVE — holds never enforced, true spectrum
+    concurrency 1, the E3 "0/1500 blocked" headline structurally vacuous.
+
+    This exercises the real helpers run_e3 calls (hold_expiry_abs for storage,
+    release_expired for the comparison) with a fake clock. It FAILS if either
+    half reverts to a relative base: a holding held `hold_s` must NOT be in
+    release_expired() before the hold elapses, and MUST be after."""
+
+    def test_holding_is_not_released_before_its_hold_elapses(self):
+        import run_campaign as rc
+
+        t0 = 100_000.0  # a large absolute base, like real monotonic uptime
+        active_wall = 5.0  # went ACTIVE 5 s after run start
+        hold = 30.0  # declared hold
+        expiry = rc.hold_expiry_abs(t0, active_wall, hold)
+        live = [{"rid": "req-0", "expiry": expiry}]
+
+        # Just after ACTIVE (absolute now = t0 + active_wall + 1): hold NOT up.
+        now_early = t0 + active_wall + 1.0
+        self.assertEqual(
+            rc.release_expired(live, now_early),
+            [],
+            "holding released before its hold elapsed (F-1R.7)",
+        )
+        # Mid-hold (now = t0 + active_wall + 20): still held.
+        self.assertEqual(rc.release_expired(live, t0 + active_wall + 20.0), [])
+        # After the hold elapses (now = t0 + active_wall + hold + 0.5): released.
+        released = rc.release_expired(live, t0 + active_wall + hold + 0.5)
+        self.assertEqual(
+            [s["rid"] for s in released], ["req-0"], "expired holding not released"
+        )
+
+    def test_expiry_is_absolute_not_relative(self):
+        """The stored expiry must be on the absolute base (comparable to
+        now_mono), i.e. >= t0 + hold, NOT the small relative active_wall+hold."""
+        import run_campaign as rc
+
+        t0, active_wall, hold = 50_000.0, 2.0, 10.0
+        expiry = rc.hold_expiry_abs(t0, active_wall, hold)
+        # absolute: t0 + active_wall + hold
+        self.assertEqual(expiry, t0 + active_wall + hold)
+        # the OLD relative base would have been active_wall + hold = 12.0,
+        # which is < any realistic now_mono() and is exactly the bug.
+        self.assertGreater(
+            expiry, active_wall + hold, "expiry looks relative (F-1R.7 base bug)"
+        )
+
+    def test_no_hold_is_immediately_releasable_only_when_hold_elapsed(self):
+        """A 0-hold is releasable at/after its ACTIVE instant; a positive hold
+        is not. Guards against an off-by-one that releases active services."""
+        import run_campaign as rc
+
+        t0 = 9_000.0
+        zero = [{"rid": "z", "expiry": rc.hold_expiry_abs(t0, 0.0, 0.0)}]
+        self.assertEqual(rc.release_expired(zero, t0), zero)  # expiry == now
+        pos = [{"rid": "p", "expiry": rc.hold_expiry_abs(t0, 0.0, 5.0)}]
+        self.assertEqual(rc.release_expired(pos, t0 + 4.999), [])
+        self.assertEqual(rc.release_expired(pos, t0 + 5.0), pos)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

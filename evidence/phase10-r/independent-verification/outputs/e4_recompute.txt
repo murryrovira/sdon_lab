@@ -1,0 +1,97 @@
+=== 1-R E4 dirs + manifest status ===
+  p10-e004-s1-20261229T123836Z: sealed=True status=FAILED
+  p10-e004-s1-20261229T125439Z: sealed=True status=PASSED
+  p10-e004-s2-20261229T125753Z: sealed=True status=PASSED
+  p10-e004-s3-20261229T130108Z: sealed=True status=PASSED
+  p10-e004-s4-20261229T130427Z: sealed=True status=PASSED
+  p10-e004-s5-20261229T130747Z: sealed=True status=PASSED
+
+PASSED sealed E4 dirs: 5
+
+=== 1-R raw intervals (ms) per PASSED dir ===
+  -s1-20261229T125439Z seed=s1 success=True path_stretch=None
+     detection=500.341 computation=0.155 provisioning=37451.833 total=38056.703 interruption_probe=716.943
+  -s2-20261229T125753Z seed=s2 success=True path_stretch=None
+     detection=500.224 computation=0.132 provisioning=37451.635 total=38056.232 interruption_probe=714.967
+  -s3-20261229T130108Z seed=s3 success=True path_stretch=None
+     detection=501.522 computation=0.154 provisioning=37446.467 total=38063.035 interruption_probe=718.863
+  -s4-20261229T130427Z seed=s4 success=True path_stretch=None
+     detection=500.551 computation=0.159 provisioning=37449.021 total=38054.416 interruption_probe=715.292
+  -s5-20261229T130747Z seed=s5 success=True path_stretch=None
+     detection=500.323 computation=0.124 provisioning=37452.311 total=38056.922 interruption_probe=715.589
+
+=== 1-R recomputed: n_ok=5 total median=38056.703 mean=38057.4616 ===
+all totals sorted: [38054.416, 38056.232, 38056.703, 38056.922, 38063.035]
+
+=== interval arithmetic: total vs detection+computation+provisioning ===
+  -s1-20261229T125439Z: det+comp+prov=37952.329 total=38056.703 diff=104.374 | interruption_probe=716.943
+  -s2-20261229T125753Z: det+comp+prov=37951.991 total=38056.232 diff=104.241 | interruption_probe=714.967
+  -s3-20261229T130108Z: det+comp+prov=37948.143 total=38063.035 diff=114.892 | interruption_probe=718.863
+  -s4-20261229T130427Z: det+comp+prov=37949.731 total=38054.416 diff=104.685 | interruption_probe=715.292
+  -s5-20261229T130747Z: det+comp+prov=37952.758 total=38056.922 diff=104.164 | interruption_probe=715.589
+
+=== December restoration-summary.json ===
+{
+ "bindings": {
+  "intervals": "DATA_DICTIONARY \u00a72.5",
+  "path_stretch": "DATA_DICTIONARY \u00a72.3",
+  "probe_quantization": "0.1 s cadence -> \u00b1100 ms (DD \u00a73.2, A0-ratified)",
+  "success_criteria": "A5 criteria R-1..R-3 (run pass criteria)"
+ },
+ "n_runs": 5,
+ "note": "5 independent physical runs (fresh stack each); no RNG consumed \u2014 seed_label is run identity (manifest random_seed null).",
+ "success_rate": 1.0,
+ "total_ms_median": 38050.989
+}
+
+=== December restoration-distribution.json (total) ===
+total_restoration: {
+ "max_ms": 38064.707,
+ "mean_ms": 38053.9186,
+ "median_ms": 38050.989,
+ "min_ms": 38048.861,
+ "n": 5,
+ "p95_ms": 38064.707
+}
+intervals: {
+ "computation": {
+  "max_ms": 0.154,
+  "mean_ms": 0.1296,
+  "median_ms": 0.124,
+  "min_ms": 0.121,
+  "n": 5,
+  "p95_ms": 0.154
+ },
+ "detection": {
+  "max_ms": 500.516,
+  "mean_ms": 500.35119999999995,
+  "median_ms": 500.389,
+  "min_ms": 500.187,
+  "n": 5,
+  "p95_ms": 500.516
+ },
+ "interruption_probe": {
+  "max_ms": 713.726,
+  "mean_ms": 652.3536,
+  "median_ms": 612.485,
+  "min_ms": 611.078,
+  "n": 5,
+  "p95_ms": 713.726
+ },
+ "provisioning": {
+  "max_ms": 37464.332,
+  "mean_ms": 37452.9014,
+  "median_ms": 37450.542,
+  "min_ms": 37445.732,
+  "n": 5,
+  "p95_ms": 37464.332
+ },
+ "total": {
+  "max_ms": 38064.707,
+  "mean_ms": 38053.9186,
+  "median_ms": 38050.989,
+  "min_ms": 38048.861,
+  "n": 5,
+  "p95_ms": 38064.707
+ }
+}

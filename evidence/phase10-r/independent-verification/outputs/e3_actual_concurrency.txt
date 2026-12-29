@@ -1,0 +1,12 @@
+TRUE concurrency (RESOURCE_RESERVED->RELEASED) for sample 1-R runs:
+  6-qot-aware-k-first-fit-20261228T192233Z: reserved=70 released=70 intervals=70 TRUE_max_concurrency=1
+  9-qot-aware-k-first-fit-20261228T192523Z: reserved=70 released=70 intervals=70 TRUE_max_concurrency=1
+  ot-aware-k-least-loaded-20261228T192721Z: reserved=70 released=70 intervals=70 TRUE_max_concurrency=1
+  shortest-path-first-fit-20261228T192919Z: reserved=70 released=70 intervals=70 TRUE_max_concurrency=1
+  rtest-path-least-loaded-20261228T193116Z: reserved=70 released=70 intervals=70 TRUE_max_concurrency=1
+  6-qot-aware-k-first-fit-20261228T193315Z: reserved=70 released=70 intervals=70 TRUE_max_concurrency=1
+
+Max TRUE concurrency across sample: 1  (declared ceiling=8; declared-interval peak was 9-16)
+
+--- One run: declared vs actual hold ---
+declared [active,expiry] (first 5): [(5.0854, 29.0854), (6.363, 7.363), (8.8094, 29.8094), (13.7678, 43.7678), (15.0574, 16.0574)]

@@ -1,0 +1,58 @@
+[PASS] inventory: total run dirs: got=164 want=164
+[PASS] inventory: sealed dirs: got=162 want=162
+[PASS] inventory: sealed PASSED: got=161 want=161
+[PASS] inventory: sealed FAILED: got=1 want=1
+[PASS] inventory: unsealed (killed, preserved): got=2 want=2
+[PASS] E0[92150Z] osnr_db: got=21.90556317230515 want=21.90556317230515
+[PASS] E0[92150Z] gsnr_db: got=21.72431839679117 want=21.72431839679117
+[PASS] E0[92150Z] pre_fec_ber: got=0.010004065133007996 want=0.010004065133007996
+[PASS] E0[92150Z] q_margin_db: got=3.86422521907568 want=3.86422521907568
+[PASS] E0[92150Z] received_power_dbm: got=-20.0 want=-20.0
+[PASS] E0[92150Z] gnpy_version: got='3.0.1' want='3.0.1'
+[PASS] E0[92150Z] model_sha256: got='7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217' want='7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217'
+[PASS] E0[92152Z] osnr_db: got=21.90556317230515 want=21.90556317230515
+[PASS] E0[92152Z] gsnr_db: got=21.72431839679117 want=21.72431839679117
+[PASS] E0[92152Z] pre_fec_ber: got=0.010004065133007996 want=0.010004065133007996
+[PASS] E0[92152Z] q_margin_db: got=3.86422521907568 want=3.86422521907568
+[PASS] E0[92152Z] received_power_dbm: got=-20.0 want=-20.0
+[PASS] E0[92152Z] gnpy_version: got='3.0.1' want='3.0.1'
+[PASS] E0[92152Z] model_sha256: got='7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217' want='7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217'
+[PASS] E0[92154Z] osnr_db: got=21.90556317230515 want=21.90556317230515
+[PASS] E0[92154Z] gsnr_db: got=21.72431839679117 want=21.72431839679117
+[PASS] E0[92154Z] pre_fec_ber: got=0.010004065133007996 want=0.010004065133007996
+[PASS] E0[92154Z] q_margin_db: got=3.86422521907568 want=3.86422521907568
+[PASS] E0[92154Z] received_power_dbm: got=-20.0 want=-20.0
+[PASS] E0[92154Z] gnpy_version: got='3.0.1' want='3.0.1'
+[PASS] E0[92154Z] model_sha256: got='7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217' want='7b2b6ee29b70c9820905becd732440d2a69fd3f0788775e31c6a34c01ff8d217'
+[PASS] E0: all 3 seeds physically identical: got=1 want=1
+[PASS] E1 via-r2 level-0 q_margin: got=3.86422521907568 want=3.86422521907568
+[PASS] E1 via-r2 level-8 q_margin: got=3.83714548741692 want=3.83714548741692
+[PASS] E1 via-r3 constant across levels: got=1 want=1
+[PASS] E1 via-r3 q_margin (all levels): got=3.8426090260298778 want=3.8426090260298778
+[PASS] E1 8dB divergence via-r2 < via-r3: got=True want=True
+[PASS] E2 QPSK-32GBd-RX margin: got=3.86422521907568 want=3.86422521907568
+[PASS] E2 QPSK-32GBd-RX-HS margin: got=9.137767811780067 want=9.137767811780067
+[PASS] E2 QAM16-32GBd-RX margin: got=8.181627417451889 want=8.181627417451889
+[PASS] E4: PASSED sealed dirs: got=5 want=5
+[PASS] E4 path_stretch null (honest, both campaigns): got=True want=True
+[PASS] E4 median total_ms: got=38056.703 want=38056.703
+[PASS] E4 Dec median total_ms: got=38050.989 want=38050.989
+[PASS] E4 delta total_ms: got=5.713999999999942 want=5.714
+[PASS] E4 delta detection: got=-0.04800000000000182 want=-0.048
+[PASS] E4 delta computation: got=0.03 want=0.03
+[PASS] E4 delta provisioning: got=1.0930000000007567 want=1.093
+[PASS] E4 delta interruption_probe: got=103.10400000000004 want=103.104
+[PASS] E4 residual (DEGRADED->QoT-ready gap) ~104-115 ms [LOW finding]: got=True want=True
+[PASS] E6 osnr_residual_db: got=-5.620437 want=-5.620437
+[PASS] E6 gsnr_residual_db: got=-5.074682 want=-5.074682
+[PASS] E6 residual = gnpy - mn (osnr): got=-5.620437 want=-5.620437
+[PASS] E6 sensitivity: Dec key count: got=27 want=27
+[PASS] E6 sensitivity: 1-R key count: got=30 want=30
+[PASS] E6 sensitivity: 1-R superset of Dec: got=True want=True
+[PASS] E6 sensitivity: common-key value mismatches: got=0 want=0
+[PASS] E3: sealed dirs: got=150 want=150
+[PASS] E3: 100% release rows have NEGATIVE expiry_s (time-base bug): got=10500 want=10500
+[PASS] E3: December also 100% negative expiry_s (pre-existing): got=11624 want=11624
+[PASS] E3: TRUE max concurrency == 1 (no contention ever): got=1 want=1
+
+===== SUMMARY: 56 PASS / 0 FAIL over 56 checks =====

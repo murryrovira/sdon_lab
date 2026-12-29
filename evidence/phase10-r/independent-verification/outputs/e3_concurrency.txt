@@ -1,0 +1,27 @@
+Per-route max concurrent occupancy (sweep-line over accepted intervals):
+  A6|qot_aware_k|first_fit | R1-R2-R4: 13
+  A9|qot_aware_k|first_fit | R1-R2-R4: 16
+  A9|qot_aware_k|least_loaded | R1-R2-R4: 15
+  A9|shortest_path|first_fit | R1-R2-R4: 16
+  A9|shortest_path|least_loaded | R1-R2-R4: 15
+
+Global max concurrent per arm:
+  A6|qot_aware_k|first_fit: 13
+  A9|qot_aware_k|first_fit: 16
+  A9|qot_aware_k|least_loaded: 15
+  A9|shortest_path|first_fit: 16
+  A9|shortest_path|least_loaded: 15
+
+Routes used per arm: {'A6|qot_aware_k|first_fit': ['R1-R2-R4'], 'A9|qot_aware_k|first_fit': ['R1-R2-R4'], 'A9|qot_aware_k|least_loaded': ['R1-R2-R4'], 'A9|shortest_path|first_fit': ['R1-R2-R4'], 'A9|shortest_path|least_loaded': ['R1-R2-R4']}
+
+Runs with global concurrency > 8: 139
+   ('p10-e003-s1001-a6-qot-aware-k-first-fit-20261228T192233Z', 10)
+   ('p10-e003-s1001-a9-qot-aware-k-first-fit-20261228T192523Z', 11)
+   ('p10-e003-s1001-a9-qot-aware-k-least-loaded-20261228T192721Z', 11)
+   ('p10-e003-s1001-a9-shortest-path-first-fit-20261228T192919Z', 11)
+   ('p10-e003-s1001-a9-shortest-path-least-loaded-20261228T193116Z', 11)
+   ('p10-e003-s1002-a6-qot-aware-k-first-fit-20261228T193315Z', 9)
+   ('p10-e003-s1002-a9-qot-aware-k-first-fit-20261228T193619Z', 11)
+   ('p10-e003-s1002-a9-qot-aware-k-least-loaded-20261228T193823Z', 12)
+   ('p10-e003-s1002-a9-shortest-path-first-fit-20261228T194027Z', 11)
+   ('p10-e003-s1002-a9-shortest-path-least-loaded-20261228T194231Z', 12)
